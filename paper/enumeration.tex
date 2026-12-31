@@ -1,0 +1,200 @@
+\section{Enumerating the admissible rows}\label{sec:enumeration}
+
+Let \(\mc H_m\) be the compatible rows and \(h_m=\card{\mc H_m}\).
+For the two-vertex multigraph set \(h_2=1\), using a pair of parallel
+edges as a cycle. The unrestricted numbers have several interpretations.
+The value \(h_{16}=198\,144\) occurs for sequential pure 8-opt moves
+\cite[Table~2]{Helsgaun2009}. The general number \(h_{2n}\) is the
+signed Hultman number with indices \(n-1,1\)
+\cite[Sec.~5]{GruseaLabarre2013}, with an earlier matching formula in
+\cite{HanlonStanleyStembridge1992}. Related compatible-cycle
+counts occur in \cite{CachazoGomez2016,CachazoYeatsYusim2019}.
+We refine \(h_m\) by the two statistics of Section~\ref{sec:chords}.
+
+\begin{theorem}[Marked intervals]\label{thm:marked}
+For even \(m\ge8\), define the formal series \(F(x)=
+\sum_{r\ge2,\ r\ {\rm even}}h_r x^r/r\). Then
+\begin{equation}\label{eq:composition}
+ \Phi_m(z,w)=\sum_{C\in\mc H_m}z^{\tau(C)}w^{\nu(C)}
+   =m[x^m]F\bigl(x+(z-1)x^3+(w-1)x^5\bigr).
+\end{equation}
+Equivalently, with \(r=m-2k-4\ell\), the coefficient of
+\((z-1)^k(w-1)^\ell\) is
+\begin{equation}\label{eq:marked}
+ \frac{m}{r}\binom{r}{k,\ell,m-3k-5\ell}h_r
+ \qquad (3k+5\ell\le m),
+\end{equation}
+and vanishes for the other nonnegative indices.
+\end{theorem}
+
+\begin{proof}
+Expanding each weight about 1 marks an arbitrary subset of the
+occurrences. Unmarked patterns impose no conditions.
+
+\emph{Marked intervals are disjoint.}
+For two intervals of length three the possible overlapping start
+offsets, after interchanging them if necessary, are 1 and 2.
+At offset 2 the shared endpoint is assigned two mates. At offset 1
+the chords \(02,13\) close a 4-cycle with \(01,23\) of one fixed colour.
+We use \(ij\) for an edge in local coordinates.
+
+For two intervals of length five the offsets are 1 through 4.
+At offsets \(2,3,4\) there are conflicting mates at \(3,3,4\),
+respectively. At offset 1 the chords \(03,14,25\) close the 6-cycle
+\(0,1,4,5,2,3,0\) with a single fixed colour. Both premature cycles
+contradict compatibility. Finally, if the five-point interval is
+\(0,\ldots,4\), an overlapping three-point interval starts at one of
+\(-2,-1,0,1,2,3,4\). One of its endpoints is already assigned a
+distance-three chord, incompatible with distance two. The argument uses
+cyclic coordinates and includes overlaps across the origin.
+
+\emph{Contraction.}
+Treat every unused vertex as a singleton interval. Each of the resulting
+\(r\) intervals has odd length and just one vertex still free for \(C\),
+its centre. Shrink each interval to this centre, retaining the colours
+of the boundary edges. They alternate on the contracted cycle.
+For an interval whose first internal edge has colour \(A\), the paths
+from the centre to the respective boundary endpoints are
+\[
+\begin{array}{c@{\qquad}c@{\qquad}c@{\qquad}c}
+ \text{length}& C\text{-chords}& A\text{ and chords}& B\text{ and chords}\\ \hline
+ 1&\varnothing&0&0\\
+ 3&02&1,0,2&1,2,0\\
+ 5&03,\ 14&2,3,0,1,4&2,1,4,3,0 .
+\end{array}
+\]
+Interchange the colour names for the other parity. Each path uses all
+vertices of the interval. For either fixed colour separately, expansion
+therefore subdivides the edges of its matching, while the matching of
+free centres is unchanged. Both Hamiltonian requirements hold before
+contraction if and only if they hold afterwards. This also applies when
+marked intervals abut. For \(r=2\) each contracted union is a parallel
+pair. The cases \(3+5=8\) and \(5+5=10\) explain why \(h_2\) matters.
+
+\emph{Labelled placements.}
+Mark a boundary of the partition. It has \(m\) possible starting labels,
+followed by a word of \(r\) lengths with multiplicities
+\(k,\ell,m-3k-5\ell\). Each placement has exactly \(r\) marked
+boundaries, even for periodic words. There are \(h_r\) choices on the
+contracted cycle. This gives \eqref{eq:marked} and hence
+\eqref{eq:composition}.
+\end{proof}
+
+\subsection{A check at order 19}
+The accepted row count is \(N_m=\Phi_m(0,0)\).
+For example \(\Phi_8=12z^2+8zw\) and
+\(\Phi_{10}=33+5w^2+30zw+70z^2+10z^3\).
+At \(m=16\), equation~\eqref{eq:marked} gives
+\begin{align*}
+N_{16}
+ &=h_{16}-16h_{14}+72h_{12}-48h_{10}-140h_8-16h_6+8h_4\\
+ &=198\,144-241\,664+97\,056-7\,104-2\,800-64+8\\
+ &=43\,576 .
+\end{align*}
+For a short independent computation of the \(h_r\)'s, keep two
+matchings of \emph{endpoints} of the current alternating paths.
+They start at \(A,B\). With more than two free endpoints choose the
+least free \(x\). For every free \(y\) other than \(x\) and its two
+current mates, add the chord \(xy\). In each endpoint matching replace
+the two pairs involving \(x,y\) by a pair joining their other endpoints.
+The omitted choices would close a proper component. With two remaining
+endpoints the last chord is forced. This is a disjoint recursion over
+all completions. Its unrestricted subproblems can be memoized by the
+multiset of alternating component sizes, including size two.
+
+\begin{table}[tb]
+\centering
+\caption{Three compatible matchings on 16 points. A class permits one
+global permutation of the colours. Labels fix the first two matchings.
+The two columns count different objects.}
+\label{tab:census}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Triangles & Open twins & Labelled rows & Classes\\
+\midrule
+Present & Absent & \(134\,104\) & \(1\,481\)\\
+Present & Present & \(14\,616\) & \(166\)\\
+Absent & Present & \(5\,848\) & \(71\)\\
+Absent & Absent & \(\mathbf{43\,576}\) & \(\mathbf{498}\)\\
+\midrule
+Total && \(198\,144\) & \(2\,216\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For each row, ordering the three colours and choosing a starting
+vertex gives \(6m\) descriptions. Two descriptions give the same
+row precisely when an automorphism takes one frame to the other.
+The action on frames is free since the first two colours and the
+start determine the whole traversal. A class with automorphism
+group \(G\) therefore contributes \(6m/\card G\) different rows.
+These groups respect the three colour classes up to global
+permutation. Forgetting the factorization could give a different group.
+
+Table~\ref{tab:census} reports the computation. The first two entries
+in its last column sum to \(1\,647\), in agreement with the classes
+containing a triangle used by Gill and Wanless
+\cite[Sec.~2]{GillWanless2020}. For the last row of the table before
+the total, the respective numbers of classes of sizes
+\(16,24,32,48,96\) are \(2,3,1,79,413\). Their sum is 498 and their
+weighted sum is \(43\,576\). Expanding the actual case boards gives
+these same disjoint classes. An independent C program visits all
+\(15!!=2\,027\,025\) matchings, checks both Hamiltonian conditions,
+and tests each of the 171 pairs in every compatible row. A separate
+Python program uses the endpoint recursion and compares the minimum
+words literally. The \(498\) classes describe partial systems about
+one block. They do not count full triple systems.
+
+\input{orbits}
+
+\subsection{Beyond the finite census}\label{sec:limits}
+
+The marked formula allows an asymptotic question even when no triple
+system of the required order exists. Select a row uniformly in
+\(\mc H_m\). Put \(a_m\) for the number of admissible classes. All
+limits below are along even \(m\).
+
+\begin{theorem}\label{thm:asymptotics}
+The two obstructions obey the weighted estimate
+\begin{equation}\label{eq:weighted}
+ \sum_{i,j\ge0}
+ \left| m^j\pr(\tau=i,\nu=j)-\frac{\ee^{-1}}{i!\,j!}\right|
+    = O(m^{-1}).
+\end{equation}
+In particular \(\tau\) tends to a Poisson variable of mean 1 and
+\(\pr(\nu>0)=m^{-1}+O(m^{-2})\). Moreover
+\begin{align}
+ \frac{N_m}{h_m}
+  &=\ee^{-1}\left(1-\frac{11}{2m}-\frac{111}{8m^2}
+         +O(m^{-3})\right),\label{eq:N}\\
+ a_m&=\frac{\pi(m-1)!!}{12\ee\,m^2}
+    \left(1-\frac{11}{2m}-\frac{119}{8m^2}+O(m^{-3})\right).
+ \label{eq:classes}
+\end{align}
+Both expansions extend to every fixed order in \(1/m\).
+\end{theorem}
+
+\begin{theorem}\label{thm:sym}
+For sufficiently large even \(m\), let \(P_h,P_N\) be the probabilities
+of a nonidentity symmetry of a uniform compatible and a uniform
+admissible row, respectively.
+Write \(D_m=m(\ee/m)^{m/4}\exp(\sqrt m/2)\). Then
+\[
+ P_h\sim \frac{3\ee^{-1/8}}{2\sqrt{2\pi}}D_m,
+ \qquad
+ P_N\sim \frac{3\ee^{3/8}}{2\sqrt{2\pi}}D_m .
+\]
+In fact \(6m\,a_m/N_m-1\sim P_N\).
+\end{theorem}
+
+The proofs are in Appendices~\ref{app:asymptotics} and
+\ref{app:symmetry}. The principal symmetry comes from a reflection
+that exchanges two factors. Related actions arise on ordinary chord
+diagrams \cite{Khruzin2000} and diagrams of maximal genus
+\cite{Krasko2019}. For the nonorientable subclass without either
+filter, Kadubovskyi \cite[Propositions~4.4 and 4.14]{Kadubovskyi2015}
+already obtained a colour-preserving class count asymptotic to
+\(h_{2n}/(2n)\) at \(m=2n\). Here we impose the two filters,
+allow all permutations of the three colours and compute the leading
+symmetry correction. Dividing the labelled count by \(6m\) would
+give a poor exact count at \(m=16\).

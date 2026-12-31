@@ -1,0 +1,1 @@
+{"checker": "nanoda", "start": "2026-12-31T07:17:26.484+00:00", "end": "2026-12-31T07:17:58.199+00:00", "exit": 3221226505, "timed_out": false, "seconds": 31.715, "cpu_s_sample": 60.203125, "peak_rss_bytes": 2038149120}

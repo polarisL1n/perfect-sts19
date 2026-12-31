@@ -1,0 +1,487 @@
+{
+  "maximum": 32,
+  "direct_through": 18,
+  "counts": {
+    "8": {
+      "neither": {
+        "rows": 0,
+        "nontrivial_kernel": 0,
+        "one_transposition": 0,
+        "one_three_cycle": 0,
+        "classes": 0
+      },
+      "twins_only": {
+        "rows": 0,
+        "nontrivial_kernel": 0,
+        "one_transposition": 0,
+        "one_three_cycle": 0,
+        "classes": 0
+      },
+      "triangles_only": {
+        "rows": 12,
+        "nontrivial_kernel": 12,
+        "one_transposition": 8,
+        "one_three_cycle": 0,
+        "classes": 1
+      },
+      "both": {
+        "rows": 8,
+        "nontrivial_kernel": 0,
+        "one_transposition": 8,
+        "one_three_cycle": 8,
+        "classes": 1
+      },
+      "compatible": {
+        "rows": 20,
+        "nontrivial_kernel": 12,
+        "one_transposition": 16,
+        "one_three_cycle": 8,
+        "classes": 2
+      }
+    },
+    "10": {
+      "neither": {
+        "rows": 33,
+        "nontrivial_kernel": 57,
+        "one_transposition": 30,
+        "one_three_cycle": 0,
+        "classes": 3
+      },
+      "twins_only": {
+        "rows": 5,
+        "nontrivial_kernel": 5,
+        "one_transposition": 10,
+        "one_three_cycle": 10,
+        "classes": 1
+      },
+      "triangles_only": {
+        "rows": 80,
+        "nontrivial_kernel": 30,
+        "one_transposition": 50,
+        "one_three_cycle": 20,
+        "classes": 5
+      },
+      "both": {
+        "rows": 30,
+        "nontrivial_kernel": 0,
+        "one_transposition": 10,
+        "one_three_cycle": 0,
+        "classes": 1
+      },
+      "compatible": {
+        "rows": 148,
+        "nontrivial_kernel": 92,
+        "one_transposition": 100,
+        "one_three_cycle": 30,
+        "classes": 10
+      }
+    },
+    "12": {
+      "neither": {
+        "rows": 237,
+        "nontrivial_kernel": 63,
+        "one_transposition": 60,
+        "one_three_cycle": 12,
+        "classes": 7
+      },
+      "twins_only": {
+        "rows": 18,
+        "nontrivial_kernel": 18,
+        "one_transposition": 12,
+        "one_three_cycle": 0,
+        "classes": 1
+      },
+      "triangles_only": {
+        "rows": 889,
+        "nontrivial_kernel": 71,
+        "one_transposition": 120,
+        "one_three_cycle": 24,
+        "classes": 19
+      },
+      "both": {
+        "rows": 204,
+        "nontrivial_kernel": 0,
+        "one_transposition": 36,
+        "one_three_cycle": 24,
+        "classes": 5
+      },
+      "compatible": {
+        "rows": 1348,
+        "nontrivial_kernel": 152,
+        "one_transposition": 228,
+        "one_three_cycle": 60,
+        "classes": 32
+      }
+    },
+    "14": {
+      "neither": {
+        "rows": 3176,
+        "nontrivial_kernel": 590,
+        "one_transposition": 490,
+        "one_three_cycle": 70,
+        "classes": 64
+      },
+      "twins_only": {
+        "rows": 560,
+        "nontrivial_kernel": 42,
+        "one_transposition": 98,
+        "one_three_cycle": 14,
+        "classes": 11
+      },
+      "triangles_only": {
+        "rows": 9996,
+        "nontrivial_kernel": 518,
+        "one_transposition": 714,
+        "one_three_cycle": 98,
+        "classes": 153
+      },
+      "both": {
+        "rows": 1372,
+        "nontrivial_kernel": 0,
+        "one_transposition": 112,
+        "one_three_cycle": 28,
+        "classes": 21
+      },
+      "compatible": {
+        "rows": 15104,
+        "nontrivial_kernel": 1150,
+        "one_transposition": 1414,
+        "one_three_cycle": 210,
+        "classes": 249
+      }
+    },
+    "16": {
+      "neither": {
+        "rows": 43576,
+        "nontrivial_kernel": 840,
+        "one_transposition": 1088,
+        "one_three_cycle": 64,
+        "classes": 498
+      },
+      "twins_only": {
+        "rows": 5848,
+        "nontrivial_kernel": 72,
+        "one_transposition": 256,
+        "one_three_cycle": 64,
+        "classes": 71
+      },
+      "triangles_only": {
+        "rows": 134104,
+        "nontrivial_kernel": 984,
+        "one_transposition": 2160,
+        "one_three_cycle": 304,
+        "classes": 1481
+      },
+      "both": {
+        "rows": 14616,
+        "nontrivial_kernel": 24,
+        "one_transposition": 368,
+        "one_three_cycle": 96,
+        "classes": 166
+      },
+      "compatible": {
+        "rows": 198144,
+        "nontrivial_kernel": 1920,
+        "one_transposition": 3872,
+        "one_three_cycle": 528,
+        "classes": 2216
+      }
+    },
+    "18": {
+      "neither": {
+        "rows": 724482,
+        "nontrivial_kernel": 12096,
+        "one_transposition": 10458,
+        "one_three_cycle": 288,
+        "classes": 7116
+      },
+      "twins_only": {
+        "rows": 83346,
+        "nontrivial_kernel": 624,
+        "one_transposition": 1458,
+        "one_three_cycle": 216,
+        "classes": 822
+      },
+      "triangles_only": {
+        "rows": 2014050,
+        "nontrivial_kernel": 8592,
+        "one_transposition": 13626,
+        "one_three_cycle": 612,
+        "classes": 19118
+      },
+      "both": {
+        "rows": 176778,
+        "nontrivial_kernel": 108,
+        "one_transposition": 1494,
+        "one_three_cycle": 306,
+        "classes": 1685
+      },
+      "compatible": {
+        "rows": 2998656,
+        "nontrivial_kernel": 21420,
+        "one_transposition": 27036,
+        "one_three_cycle": 1422,
+        "classes": 28741
+      }
+    },
+    "20": {
+      "neither": {
+        "rows": 12999809,
+        "nontrivial_kernel": 18751,
+        "one_transposition": 28560,
+        "one_three_cycle": 720,
+        "classes": 109214
+      },
+      "twins_only": {
+        "rows": 1223995,
+        "nontrivial_kernel": 1065,
+        "one_transposition": 5020,
+        "one_three_cycle": 280,
+        "classes": 10339
+      },
+      "triangles_only": {
+        "rows": 34473292,
+        "nontrivial_kernel": 15408,
+        "one_transposition": 47660,
+        "one_three_cycle": 2140,
+        "classes": 288633
+      },
+      "both": {
+        "rows": 2593400,
+        "nontrivial_kernel": 360,
+        "one_transposition": 5880,
+        "one_three_cycle": 740,
+        "classes": 21774
+      },
+      "compatible": {
+        "rows": 51290496,
+        "nontrivial_kernel": 35584,
+        "one_transposition": 87120,
+        "one_three_cycle": 3880,
+        "classes": 429960
+      }
+    },
+    "22": {
+      "neither": {
+        "rows": 260263320,
+        "nontrivial_kernel": 266554,
+        "one_transposition": 267718,
+        "one_three_cycle": 2596,
+        "classes": 1979835
+      },
+      "twins_only": {
+        "rows": 21125016,
+        "nontrivial_kernel": 8800,
+        "one_transposition": 28292,
+        "one_three_cycle": 1276,
+        "classes": 160767
+      },
+      "triangles_only": {
+        "rows": 655619492,
+        "nontrivial_kernel": 195778,
+        "one_transposition": 320386,
+        "one_three_cycle": 6600,
+        "classes": 4975679
+      },
+      "both": {
+        "rows": 42724396,
+        "nontrivial_kernel": 3454,
+        "one_transposition": 28006,
+        "one_three_cycle": 2024,
+        "classes": 324363
+      },
+      "compatible": {
+        "rows": 979732224,
+        "nontrivial_kernel": 474586,
+        "one_transposition": 644402,
+        "one_three_cycle": 12496,
+        "classes": 7440644
+      }
+    },
+    "24": {
+      "neither": {
+        "rows": 5671928292,
+        "nontrivial_kernel": 411276,
+        "one_transposition": 836736,
+        "one_three_cycle": 7416,
+        "classes": 39408782
+      },
+      "twins_only": {
+        "rows": 399197112,
+        "nontrivial_kernel": 14664,
+        "one_transposition": 116304,
+        "one_three_cycle": 2952,
+        "classes": 2774768
+      },
+      "triangles_only": {
+        "rows": 13793635492,
+        "nontrivial_kernel": 343724,
+        "one_transposition": 1265952,
+        "one_three_cycle": 18264,
+        "classes": 95818150
+      },
+      "both": {
+        "rows": 796697792,
+        "nontrivial_kernel": 8224,
+        "one_transposition": 122832,
+        "one_three_cycle": 7512,
+        "classes": 5535344
+      },
+      "compatible": {
+        "rows": 20661458688,
+        "nontrivial_kernel": 777888,
+        "one_transposition": 2341824,
+        "one_three_cycle": 36144,
+        "classes": 143537044
+      }
+    },
+    "26": {
+      "neither": {
+        "rows": 134726156160,
+        "nontrivial_kernel": 7240742,
+        "one_transposition": 7911410,
+        "one_three_cycle": 27482,
+        "classes": 863828116
+      },
+      "twins_only": {
+        "rows": 8396639316,
+        "nontrivial_kernel": 193934,
+        "one_transposition": 689546,
+        "one_three_cycle": 11102,
+        "classes": 53839257
+      },
+      "triangles_only": {
+        "rows": 317390146112,
+        "nontrivial_kernel": 5050942,
+        "one_transposition": 9020102,
+        "one_three_cycle": 64194,
+        "classes": 2034758883
+      },
+      "both": {
+        "rows": 16423825132,
+        "nontrivial_kernel": 81042,
+        "one_transposition": 648778,
+        "one_three_cycle": 18460,
+        "classes": 105294163
+      },
+      "compatible": {
+        "rows": 476936766720,
+        "nontrivial_kernel": 12566660,
+        "one_transposition": 18269836,
+        "one_three_cycle": 121238,
+        "classes": 3057720419
+      }
+    },
+    "28": {
+      "neither": {
+        "rows": 3456225026312,
+        "nontrivial_kernel": 11159664,
+        "one_transposition": 27982920,
+        "one_three_cycle": 79856,
+        "classes": 20573335086
+      },
+      "twins_only": {
+        "rows": 192615493140,
+        "nontrivial_kernel": 324576,
+        "one_transposition": 3184244,
+        "one_three_cycle": 32592,
+        "classes": 1146579974
+      },
+      "triangles_only": {
+        "rows": 7938448207220,
+        "nontrivial_kernel": 8648088,
+        "one_transposition": 39117708,
+        "one_three_cycle": 210728,
+        "classes": 47253420416
+      },
+      "both": {
+        "rows": 372454706288,
+        "nontrivial_kernel": 167664,
+        "one_transposition": 3156552,
+        "one_three_cycle": 68432,
+        "classes": 2217050479
+      },
+      "compatible": {
+        "rows": 11959743432960,
+        "nontrivial_kernel": 20299992,
+        "one_transposition": 73441424,
+        "one_three_cycle": 391608,
+        "classes": 71190385955
+      }
+    },
+    "30": {
+      "neither": {
+        "rows": 95409512901520,
+        "nontrivial_kernel": 219881330,
+        "one_transposition": 268245390,
+        "one_three_cycle": 265740,
+        "classes": 530058544725
+      },
+      "twins_only": {
+        "rows": 4809524304148,
+        "nontrivial_kernel": 4764752,
+        "one_transposition": 19860000,
+        "one_three_cycle": 113280,
+        "classes": 26719938197
+      },
+      "triangles_only": {
+        "rows": 214351855176052,
+        "nontrivial_kernel": 153519938,
+        "one_transposition": 293697690,
+        "one_three_cycle": 636030,
+        "classes": 1190849394784
+      },
+      "both": {
+        "rows": 9194008932840,
+        "nontrivial_kernel": 2303280,
+        "one_transposition": 18110760,
+        "one_three_cycle": 220080,
+        "classes": 51078144492
+      },
+      "compatible": {
+        "rows": 323764901314560,
+        "nontrivial_kernel": 380469300,
+        "one_transposition": 599913840,
+        "one_three_cycle": 1235130,
+        "classes": 1798706022198
+      }
+    },
+    "32": {
+      "neither": {
+        "rows": 2819213373637856,
+        "nontrivial_kernel": 337830240,
+        "one_transposition": 1049087488,
+        "one_three_cycle": 913568,
+        "classes": 14683421148738
+      },
+      "twins_only": {
+        "rows": 129588504549856,
+        "nontrivial_kernel": 7845792,
+        "one_transposition": 100757888,
+        "one_three_cycle": 322720,
+        "classes": 674941746431
+      },
+      "triangles_only": {
+        "rows": 6216232534188768,
+        "nontrivial_kernel": 258552288,
+        "one_transposition": 1380832384,
+        "one_three_cycle": 2338176,
+        "classes": 32376234062055
+      },
+      "both": {
+        "rows": 245612703972960,
+        "nontrivial_kernel": 4470048,
+        "one_transposition": 95721728,
+        "one_three_cycle": 685152,
+        "classes": 1279234359263
+      },
+      "compatible": {
+        "rows": 9410647116349440,
+        "nontrivial_kernel": 608698368,
+        "one_transposition": 2626399488,
+        "one_three_cycle": 4259616,
+        "classes": 49013831316487
+      }
+    }
+  }
+}

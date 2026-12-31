@@ -1,0 +1,62 @@
+{
+  "format": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "version": "4.36.0"
+    }
+  },
+  "sha256": "37f68922aaab4e38198d2aafbeb018615532fecf2c0c1f33eb2af3e87be0837b",
+  "bytes": 29568330,
+  "counts": {
+    "names": 41972,
+    "levels": 319,
+    "expressions": 513195,
+    "inductive_blocks": 300,
+    "types": 300,
+    "ctors": 345,
+    "recs": 302,
+    "def": 2261,
+    "thm": 4249,
+    "axiom": 3,
+    "quot": 4,
+    "opaque": 1
+  },
+  "declarations": 7465,
+  "targets": {
+    "Seed.Triple.after_exterior": "thm",
+    "Seed.Triple.mixed_flag": "thm",
+    "Seed.Triple.Flag.support": "thm",
+    "Seed.Triple.extend_iff": "thm",
+    "Seed.Triple.Flag.unique_colour": "thm",
+    "Seed.Triple.identify_other": "thm",
+    "Seed.Triple.one_or_three": "thm",
+    "Seed.Triple.pentagon_count": "thm",
+    "Seed.Triple.hexagon_count": "thm",
+    "Seed.Triple.failure_count": "thm",
+    "Seed.Triple.independent_count": "thm",
+    "Seed.Triple.extension_formula": "thm",
+    "Seed.Triple.extension_count": "thm",
+    "Seed.Triple.extension_count_16": "thm",
+    "Seed.Triple.domain_iff": "thm",
+    "Seed.Triple.domain_cases": "thm",
+    "Seed.Triple.domain_bounds": "thm",
+    "Seed.Triple.domain_16": "thm",
+    "Seed.Triple.exists_third": "thm"
+  },
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "opaque": [
+    "String.Internal.append"
+  ],
+  "non_safe": []
+}

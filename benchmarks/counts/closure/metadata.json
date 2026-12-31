@@ -1,0 +1,23 @@
+{
+  "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "module": "Counted.Closed",
+  "declarations": [
+    "Counted.archive_reads",
+    "Counted.archive_ledger",
+    "Counted.archive_optimum",
+    "Counted.archive_capped",
+    "Counted.archive_original_charge",
+    "Counted.archive_order",
+    "Counted.archive_words"
+  ],
+  "threads": 1,
+  "axioms_allowed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "hard_limit": null,
+  "con_jobs": null,
+  "bytes": 58147233,
+  "sha256": "8fbcaba4d464324323c55eb5f98fb8e3d4cdf667a4c57b49631af2c1e55acfb2"
+}

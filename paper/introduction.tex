@@ -1,0 +1,114 @@
+\section{Introduction}
+\label{sec:intro}
+
+Fix a block of a Steiner triple system and erase all triples disjoint from
+that block. At order 19, this leaves 25 of the 57 triples. How much of
+perfection can already be tested on those 25? And if the partial system
+cannot be completed, what evidence suffices to check that conclusion
+without trusting a search program?
+
+A Steiner triple system of order \(v\), written \(\STS(v)\), has a
+three-element block through every pair of distinct points, uniquely.
+For two points, delete their common block's three points. The remaining
+blocks through the first and through the second point induce two matchings
+on the \(v-3\) survivors. Perfection requires their union to be a single
+cycle for every pair. The main formal result of this paper is the following
+known exclusion.
+
+\begin{theorem}[Kaski {\cite{Kaski2005}}, formalized here]\label{thm:main}
+No perfect Steiner triple system exists on a set of cardinality \(19\).
+\end{theorem}
+
+\noindent
+Kaski's conference abstract \cite{KaskiAbstract2005} explains that it
+suffices to check the \(2\,591\) anti-Pasch systems of this order.
+The classification by Kaski and \"Osterg{\aa}rd \cite{KaskiOstergard2004}
+contains \(11\,084\,874\,829\) isomorphism classes in all.
+The cycle-vector data in Colbourn et al.\ \cite[Sec.~2.4, Table~6]{ColbournEtAl2010}
+also imply Theorem~\ref{thm:main}. The formal proof below uses no input
+list of complete systems.
+
+\subsection{From a four-design to a triple system}
+The starting point is the author's earlier Lean submission to
+Goldbach Proofs under the account \texttt{polarisL1n}
+\cite{Goldbach2026}. Its stated goal was to exclude minimum cycle
+type~7 in a Steiner \(4\)-\((21,5,1)\) design. Fixing two points of
+such a design and deleting them from the blocks containing both gives
+a triple system on the remaining 19 points. This explains the
+order and the use of 21 storage locations in the original code.
+
+Two intermediate results have wider scope than that application.
+One chooses a minimal frame for a finite table. The other excludes
+every such frame. Neither takes a four-design as an argument.
+The earlier submission supplied the normalization, bit-level
+interpreter, soundness proof and search data. We retain 60 of
+its modules with their original import names.
+
+What remains is a question of mathematical scope. Does every perfect
+\(\STS(19)\) supply just such a table? Are its 21 storage locations,
+diagonal values or short-cycle tests extra restrictions? We answer by
+defining the incidence structure first and giving a bidirectional
+representation proof in Lean before importing the exclusion. Positive
+examples test the quantifiers. The final statement works for any type of
+cardinality 19.
+
+\subsection{What the search reveals}
+Three results complement the formal exclusion.
+\begin{enumerate}
+\item
+The three matchings at a distinguished block form a properly
+edge-coloured cubic graph. Section~\ref{sec:seed} characterizes precisely
+when the known triples already contain a forbidden cycle. The criterion
+has a Lean proof for all even exterior sizes \(m\ge8\).
+We also characterize the first block disjoint from the distinguished
+one. The only new obstruction is a mixed 6-cycle. Counting how often
+different tests detect the same triple leads to the pentagon and
+hexagon terms in Theorem~\ref{thm:first}. Theorem~\ref{thm:branch}
+shows why the first step must branch even at the best chosen pair
+at order 19. Theorem~\ref{thm:spectrum} proves sharpness for every
+even \(m\ge12\) by replacing a vertex at which a new block is allowed.
+\item
+For two fixed alternating matchings we mark the triangles and pairs of
+equal open neighbourhoods contributed by a third matching. The marked
+structures occupy disjoint intervals. Contracting them gives a
+two-variable enumerator, a limiting law and an estimate of the
+contribution of symmetries. At \(m=16\) this accounts for every one of
+the \(498\) starting rows up to colour-permuting isomorphism.
+\item
+The completion search is a refutation tree. Many rejected branches have
+several short cycles that could explain the rejection. Exploiting this
+freedom shortens the case records by \(17.60\%\). We prove the
+interpreter sound for \emph{arbitrary} decoding functions. A single
+order of witnesses realizes all 57 maximum coverages simultaneously,
+even though one size admits two optimal sets. This gives an optimal
+prefix code. A second proof bounds the cost directly from incidence
+counts. We prove in Lean how to obtain the
+counts from a traversal and how to assemble accepted words of the
+stated lengths. The exact gaps are 341 bits without a length cap
+and \(1\,114\) bits under a cap of seven.
+\end{enumerate}
+The analytic enumeration is an ordinary mathematical proof. Sections
+\ref{sec:verification}--\ref{sec:experiments} specify which claims are
+formalized, which were measured and which serve as independent checks.
+We make no priority claim about formalizing the exclusion.
+
+\subsection{Related formal work}
+Edmonds and Paulson \cite{EdmondsPaulson2021} develop combinatorial design
+theory in Isabelle. Lean developments include Bruck--Ryser--Chowla
+\cite{WangUskuplu2026}, libraries of Steiner quasigroups
+\cite{FormalPapersSTS}, work on existence \cite{Wilder2026} and selected
+results on alternating cycles \cite{ShaoEtAl2026}. A closely related
+formal calculation concerns the unrestricted matching recurrence
+\cite{Damred2026}. The search in this article uses the finite refutation
+from the author's earlier submission \cite{Goldbach2026}.
+
+For certification of exhaustive search, precedents include a verified
+checker for sorting networks \cite{CruzFilipeSchneiderKamp2015},
+a SAT-based treatment of Lam's problem \cite{BrightEtAl2021}, a formal
+Ramsey calculation \cite{GauthierBrown2024} and end-to-end verification
+of Keller's conjecture \cite{GallicchioEtAl2026}. Work on proof
+skeletons \cite{ReevesEtAl2023} and streaming LRAT in Lean
+\cite{Szeider2026} addresses the cost of communicating evidence.
+Here a few bits specify a pair or a local obstruction. The verifier
+reconstructs the candidate set and its own proof obligations directly
+from the combinatorics.

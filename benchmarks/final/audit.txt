@@ -1,0 +1,31 @@
+structure SteinerTripleSystem.{u} (V : Type u) : Type u
+number of parameters: 1
+fields:
+  SteinerTripleSystem.blocks : Set (Finset V)
+  SteinerTripleSystem.size : ∀ B ∈ self.blocks, B.card = 3
+  SteinerTripleSystem.pair : ∀ (x y : V), x ≠ y → ∃! B, B ∈ self.blocks ∧ x ∈ B ∧ y ∈ B
+constructor:
+  SteinerTripleSystem.mk.{u} {V : Type u} (blocks : Set (Finset V)) (size : ∀ B ∈ blocks, B.card = 3)
+    (pair : ∀ (x y : V), x ≠ y → ∃! B, B ∈ blocks ∧ x ∈ B ∧ y ∈ B) : SteinerTripleSystem V
+def SteinerTripleSystem.Perfect.{u} : {V : Type u} → SteinerTripleSystem V → Prop :=
+fun {V} S => ∀ (x y : V) (h : x ≠ y), ∃ a p, p.IsHamiltonianCycle
+SteinerTripleSystem.adj_iff_blocks.{u} {V : Type u} (S : SteinerTripleSystem V) {x y : V} (h : x ≠ y)
+  (a b : ↑(S.outside x y)) : (S.cycleGraph h).Adj a b ↔ {x, ↑a, ↑b} ∈ S.blocks ∨ {y, ↑a, ↑b} ∈ S.blocks
+no_perfect_steiner_triple_system_19 : ¬∃ S, S.Perfect
+no_perfect_steiner_triple_system_of_card_19.{u} (V : Type u) (h : Nat.card V = 19) : ¬∃ S, S.Perfect
+'SteinerTripleSystem.equivOperation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingPair.component_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingPair.closed_iff_union' depends on axioms: [propext, Quot.sound]
+'MatchingPair.singleCycle_iff_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteinerTripleSystem.perfect_iff_sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteinerTripleSystem.perfect_iff_representable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sts19.Space.decode_perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteinerTripleSystem.encode_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sts19.Frame.exists_canon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sts19.verify_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sts19.prune_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sts19.noCanon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sts19.noPerfectSTS19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'no_perfect_steiner_triple_system_19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'no_perfect_steiner_triple_system_of_card_19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'exists_disconnected_pair_of_card_19' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,29 @@
+{
+  "ledger": {
+    "masks": 47378,
+    "sites": 2037386,
+    "valid": true,
+    "maximum": 198363,
+    "peripheral": 51445,
+    "essential": 157815,
+    "redundant": 112176,
+    "base": 1074346,
+    "swap": 1190787,
+    "win": 1191128,
+    "both": 1305869,
+    "middle": 1415240,
+    "centre": 76425,
+    "extra": 21612,
+    "short": 1724682,
+    "floor": 15209,
+    "ceiling": 13069,
+    "single": 7046,
+    "deficit": 681
+  },
+  "critical_values": {
+    "F": 383146,
+    "F+55": 384387,
+    "F+56": 384728,
+    "F+55+56": 384269
+  }
+}

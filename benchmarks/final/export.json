@@ -1,0 +1,18 @@
+{
+  "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "module": "PerfectSTS19.Main",
+  "declarations": [
+    "no_perfect_steiner_triple_system_19",
+    "no_perfect_steiner_triple_system_of_card_19"
+  ],
+  "threads": 1,
+  "axioms_allowed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "hard_limit": null,
+  "con_jobs": null,
+  "bytes": 54409093,
+  "sha256": "1fb588495f149384548bc64662d847db16065fcd47b2bdaf815bd1bd7461957a"
+}

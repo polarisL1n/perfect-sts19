@@ -1,0 +1,250 @@
+\section{The symmetry correction}\label{app:symmetry}
+
+We prove Theorem~\ref{thm:sym}. Write \(m=2n\ge4\), so all three
+colours in a compatible row are distinct. A vertex permutation
+preserving the set of matchings induces an element of the symmetric
+group on the three colours. Its action on the entire cycle is determined
+by the colour permutation and the image of one vertex. Consequently
+\(\card{\Aut}\le6m\). We first count the dominant symmetries, then
+bound the exceptional groups.
+
+\subsection{A pairing calculation}
+Pair the \(2p\) sides of a labelled polygon uniformly, choosing one of
+the two endpoint identifications independently at each pair. Let \(q_p\)
+be the probability of a single resulting vertex, and set \(q_0=1\).
+The estimate we need is
+\begin{equation}\label{eq:polygon}
+ q_p=\sqrt{\pi/(8p)}\,(1+O(p^{-1})).
+\end{equation}
+
+Here is a short derivation with the normalization explicit. Write
+\(a_p(N),b_p(N)\) for the unitary and orthogonal Gaussian moments of
+Ledoux \cite[Theorems~1 and 3]{Ledoux2009}. In the real symmetric model
+the covariance
+\(\Ex X_{ij}X_{kl}=\delta_{ik}\delta_{jl}+\delta_{il}\delta_{jk}\)
+gives the two endpoint choices in each Wick pairing of the factors of
+\(\operatorname{Tr}(X^{2p})\). Each resulting vertex contributes a
+factor \(N\), so
+\[
+ q_p=\frac{[N]b_p(N)}{2^p(2p-1)!!}.
+\]
+The unitary recurrence gives \([N]a_p(N)/(2p-1)!!=1/(p+1)\) for
+even \(p\) and zero for odd \(p\). All constant terms vanish. Taking
+the linear term in Ledoux's coupled recurrence, with
+\(W_p=q_p+q_{p-1}\), now gives \(W_1=3/2\) and, for \(p\ge2\),
+\[
+ (2p-1)W_p=(2p-2)W_{p-1}+s_p,\qquad
+ s_p=\begin{cases}
+ 3\,2^{-p}/p & p\text{ odd},\\
+ -3\,2^{-p}/(p+1)&p\text{ even}.
+ \end{cases}
+\]
+Put \(J_p=(2p-2)!!/(2p-1)!!=\int_0^1(1-y^2)^{p-1}\,\dd y\).
+Take the same definition of \(s_p\) at \(p=1\), giving \(s_1=W_1\).
+Iteration yields
+\(W_p=J_p\sum_{j=1}^p s_j4^{1-j}\binom{2j-2}{j-1}\).
+The infinite sum is
+\[
+ \frac34\int_{-1}^1\frac{1-t}{\sqrt{1-t/2}}\,\dd t=\sqrt2 ,
+\]
+by uniform convergence of the binomial expansion for \(|t/2|\le1/2\).
+Since \(4^{1-j}\binom{2j-2}{j-1}\le1\) and \(|s_j|\le3\cdot2^{-j}\),
+we have \(W_p=\sqrt2 J_p+O(2^{-p})\). Now \(0\le q_p\le W_p\to0\), so
+\(q_p=\sum_{k\ge0}(-1)^k W_{p+1+k}\).
+The errors are absolutely summable. For the integrals, partial sums of
+the geometric series with ratio \(-(1-y^2)\) are bounded by one
+and converge for \(0<y\le1\). Dominated convergence gives
+\[
+ q_p=\sqrt2\int_0^1\frac{(1-y^2)^p}{2-y^2}\,\dd y+O(2^{-p}).
+\]
+Replacing the denominator's reciprocal by \(1/2+O(y^2)\) and using
+\(\int_0^1 y^2(1-y^2)^p\,\dd y=J_{p+1}/(2p+3)\) proves
+\eqref{eq:polygon} by Stirling's formula.
+
+The leading estimate is also a consequence of a recent preprint
+\cite[Theorem~8.1]{Vine2026}. On the \(4p\) side endpoints, join each
+side's own endpoints by \(U\), consecutive sides at corners by \(V\),
+and the endpoints identified by gluing by \(W\).
+Then \(U+V\) is Hamiltonian, \(U+W\) consists of 4-cycles, and the
+one-vertex event is Hamiltonicity of \(V+W\). For fixed \(U\) its
+stabilizer acts transitively on either family of choices for \(V,W\).
+Counting pairs in the reverse order fixes \(W\) and takes \(V\)
+uniform conditioned on \(U+V\) Hamiltonian. In the cited estimate
+the disjoint fixed pair is \(U,W\). No disjointness of \(V,W\)
+is imposed in the sampling. The derivation above uses the
+published moment recurrences independently.
+
+\subsection{Reflections interchanging the first two colours}
+Consider \(g:i\mapsto-i\) on the fixed \(2n\)-cycle. In an invariant
+\(C\) the two fixed vertices \(0,n\) must pair together. Call the
+\(t=n-1\) two-element orbits \emph{sites}. Either a site is paired
+internally or it is paired with another site by one of two bijections.
+With \(s\) internal sites and \(s+2p=t\) there are \(t!/(s!p!)\)
+possibilities. Their total satisfies
+\begin{equation}\label{eq:involutions}
+ I(t)=t![z^t]\exp(z+z^2)
+ \sim \frac{\ee^{-1/8}}{\sqrt2}(2t/\ee)^{t/2}\exp(\sqrt{t/2}).
+\end{equation}
+
+For a direct estimate let \(x=\sqrt{t/2}\), and let \(U,V\) be
+independent Poisson variables of means \(x,x^2\), respectively.
+Then
+\[
+ I(t)=t!\,\ee^{x+x^2}x^{-t}\pr(U+2V=t).
+\]
+For \(|h|\le1\) we have
+\(\log\Ex\ee^{h(U-x)}=x(\ee^h-1-h)\le xh^2\).
+Applying Markov's inequality at \(h=\pm x^{-1/3}/2\) gives
+\[
+ \pr\bigl(|U-x|\ge x^{2/3}\bigr)\le2\exp(-x^{1/3}/4).
+\]
+The required parity of \(U\) has probability \(1/2+o(1)\), since
+\(\Ex[(-1)^U]=\ee^{-2x}\). In this window, for the required parity,
+\((t-U)/2=x^2-x/2+O(x^{2/3})\). Stirling's formula gives the point
+probability for \(V\) there as
+\((1+o(1))\ee^{-1/8}/\sqrt{\pi t}\) uniformly. Substitution proves
+\eqref{eq:involutions}. In the count \(I(t)\), the distribution
+of \(s\) is the law of \(U\) conditional on \(U+2V=t\).
+Dividing the displayed tail bound by \(\pr(U+2V=t)=\Theta(t^{-1/2})\)
+shows that the relative tail is \(o(t^{-D})\) for every fixed \(D>0\).
+This remains negligible when the central summands are weighted by
+a probability of order \(t^{-1/2}\).
+
+With every site internally paired, \(A+C\) is a single cycle. Between
+each two consecutive orbits along \(0,1,\ldots,n\) there is exactly one
+\(A\)-edge, as the reflection swaps \(A,B\). The internal edges join
+them into a path and \(0n\) closes it. Remove the internal edges at
+\(2p\) specified sites. The resulting paths pair the exposed endpoints
+in a cyclic order of sites. Contracting the paths gives exactly the
+corners of the polygon model. Thus a uniform pairing of those sites
+with random endpoint choices yields a Hamiltonian \(A+C\) with
+probability \(q_p\). Reflection then gives Hamiltonicity of \(B+C\).
+The number of fixed compatible rows is
+\begin{equation}\label{eq:R}
+ R_n=\sum_{s+2p=n-1}\frac{(n-1)!}{s!\,p!}q_p
+ \sim\frac{\sqrt\pi}{2\sqrt{n-1}}I(n-1).
+\end{equation}
+The estimate follows from \eqref{eq:polygon} uniformly in the central
+window above. In particular \(R_{n-j}/R_n\sim(2n)^{-j/2}\) for fixed \(j\).
+If \(n\) is odd, the half-turn also swaps \(A,B\), now with \(n\) sites
+and no fixed vertices. The projection of the \(A\)-edges goes once
+around the quotient cycle. At each site the two incident projected
+edges use different vertices, since \(A\) is a matching. Alternating
+them with the internal edges therefore gives one cycle visiting
+both vertices at every site. The same construction gives \(R_{n+1}\)
+fixed rows.
+
+\subsection{Survival under the reflection}
+Let \(n\ge4\). Mark whole reflection orbits of the intervals in
+Theorem~\ref{thm:marked}, whose proof gives disjointness. The chord
+\(0n\) has length \(n\), whereas each noncentral vertex in a marked
+interval has a chord of length two or three. Thus an interval
+containing a fixed vertex is centred there. Other intervals occur in
+pairs, one in each open half.
+
+Reversal preserves both prescriptions. Contracting a fixed interval
+or a reflected pair shortens the two open halves equally. The resulting
+cycle still alternates, with a reflection interchanging the colours
+and with two opposite fixed vertices. Either starting colour gives
+the same count. The free chord of each contracted interval attaches
+to its centre on expansion, even if its other end is another such
+centre. Hence the bijection of Theorem~\ref{thm:marked} restricts to
+the fixed rows. The artifact gives the full fixed-row polynomials.
+
+Let \(Y\) count two-element orbits of triangles, in a uniform
+reflection-fixed compatible row. Choose \(j\) disjoint intervals of
+length three on a line of \(n-1\) positions on one side, and mark their
+images on the other. For fixed \(j\ge1\) and \(n\ge3j+1\),
+contraction gives
+\[
+ \Ex\binom{Y}{j}=\binom{n-1-2j}{j}\frac{R_{n-2j}}{R_n}
+       \longrightarrow \frac{(1/2)^j}{j!}.
+\]
+The alternating inclusion--exclusion bounds at fixed even and odd orders
+give \(\pr(Y=0)\to\ee^{-1/2}\). The expected number of fixed triangles is
+\(2R_{n-1}/R_n\). There are two positions for a fixed twin
+pattern and \(n-5\) for a paired twin orbit on one side. The union
+bound therefore gives, for \(n\ge6\),
+\[
+ 0\le \pr(Y=0)-\pr(\text{admissible})
+ \le\frac{2R_{n-1}+2R_{n-2}+(n-5)R_{n-4}}{R_n}=o(1).
+\]
+Thus the admissible fraction of the fixed rows tends to \(\ee^{-1/2}\).
+
+\subsection{Controlling all other colour actions}
+We use the averaging argument of Proposition~\ref{prop:orbits}.
+There are \((m-1)!\) ordered Hamiltonian matching pairs on labelled
+vertices. Starting at vertex zero with the first colour prescribed,
+one may order all remaining vertices arbitrarily. Thus counts
+invariant under vertex relabelling can be obtained in our fixed
+coordinates by dividing the all-labelled count by \((m-1)!\).
+
+A nonidentity permutation fixing every colour acts dihedrally on
+\(A+B\). A rotation of order \(d\ge3\) has \(t=m/d\) orbits.
+An internally matched orbit allows at most the antipodal pairing.
+Two orbits can pair equivariantly in \(d\) ways. Choosing the internally
+matched orbits first leaves \(2p\le t\) orbits with at most
+\((2p-1)!!\,d^p\le(dt)^{t/2}\) pairings. There are at most \(2^t\)
+choices of the internal subset.
+Summed over rotations, this is at most
+\(\exp((m/6)\log m+O(m))\).
+A colour-preserving symmetry fixing a vertex fixes the whole alternating
+cycle pointwise. Thus a nonidentity involution preserving all colours has
+\(n\) two-point orbits. Its action on the Hamilton
+cycle \(A+C\) is a half-turn or a reflection through two edges.
+Hence at most two sites can be internally paired in \(C\).
+The sum of \(n!/(s!p!)\) over \(s+2p=n\), \(s\le2\), is
+\((1+n/4)n!/(n/2)!\) for even \(n\), and \(n!/((n-1)/2)!\) for
+odd \(n\). By Stirling and \eqref{eq:involutions}, even after
+summing over the dihedral choices there are at most
+\(I(n)\exp(-\sqrt{n/2}+O(\log n))\) such rows.
+
+If the colours are cycled and the cube of the permutation is nontrivial,
+the preceding bound applies to its cube. For permutations of order
+three there are at most \(2^m m^{2m/3}\) choices. Indeed, on a chosen
+support of size \(3b\) one has \((3b)!/(3^b b!)\le m^{2b}\).
+In the all-labelled model the choice of the first matching then forces
+the other two, taking the inverse permutation if necessary. Dividing by
+the number of ordered Hamiltonian pairs leaves at most
+\[
+ 2^m m^{2m/3}(m-1)!!/(m-1)!
+     =\exp((m/6)\log m+O(m))
+\]
+rows in the fixed coordinates.
+
+Let \(E\) consist of all rows with a nontrivial kernel on colours
+or an element inducing a 3-cycle. This includes groups of order two
+that fix all colours. Since \(\log I(n)=(m/4)\log m+O(m)\), the
+preceding bounds give \(6m\card E=o(I(n)/n^D)\) for every fixed \(D\).
+Outside \(E\) the group embeds in \(S_3\) and contains no 3-cycle,
+so a nontrivial symmetry is a unique involution transposing two colours.
+
+For the swap of \(A,B\), the \(n\) reflections \(i\mapsto 2k-i\)
+are conjugate by rotations preserving \(\{A,B\}\). Let \(\alpha_n\)
+be one for compatible rows and the fraction surviving a specified
+reflection's local tests for admissible rows. Write \(S\) for the
+number of rows of the chosen kind outside \(E\) with this swap.
+Their reflection classes are disjoint outside \(E\), so
+\[
+ n\alpha_n R_n-6m\card E \le S
+ \le n\alpha_n R_n+\mathbf{1}_{n\ {\rm odd}}R_{n+1}.
+\]
+By \eqref{eq:involutions}--\eqref{eq:R},
+\(I(n)/I(n-1)\sim\sqrt{2n}\),
+\(nR_n\sim\sqrt{\pi/8}\,I(n)\) and \(R_{n+1}=o(nR_n)\).
+The three transposition counts agree by the all-labelled argument.
+For \(\alpha=\lim\alpha_n=1\) or \(\ee^{-1/2}\) respectively,
+the count of symmetric rows is therefore asymptotic to
+\[
+ 3n\alpha R_n\ \sim\
+ \frac{3\sqrt\pi}{4}\,\alpha\ee^{-1/8}
+       (m/\ee)^{m/4}\exp(\sqrt m/2).
+\]
+Dividing by \(h_m\) or \(N_m\), using \eqref{eq:Euler},
+\eqref{eq:N} and Stirling's formula, gives the two constants in
+Theorem~\ref{thm:sym}. Finally \(6m\,a_m/N_m\) is the mean order of
+the automorphism group under row sampling. Outside \(E\) the order
+minus one is the indicator of a nontrivial symmetry. Hence
+\[
+ 0\le 6m\,a_m/N_m-1-P_N\le 6m\card E/N_m=o(P_N).
+\]

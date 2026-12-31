@@ -1,0 +1,69 @@
+{
+  "rotated": {
+    "compact": {
+      "n": 3,
+      "median_wall_s": 676.083,
+      "min_wall_s": 563.895,
+      "max_wall_s": 686.83,
+      "median_cpu_s": 668.1875,
+      "max_rss_bytes": 2468540416
+    },
+    "selected": {
+      "n": 3,
+      "median_wall_s": 546.63,
+      "min_wall_s": 540.782,
+      "max_wall_s": 620.968,
+      "median_cpu_s": 569.296875,
+      "max_rss_bytes": 2483412992
+    },
+    "greedy": {
+      "n": 3,
+      "median_wall_s": 900.092,
+      "min_wall_s": 881.99,
+      "max_wall_s": 988.529,
+      "median_cpu_s": 917.640625,
+      "max_rss_bytes": 2784600064
+    }
+  },
+  "headtohead": {
+    "eight": {
+      "n": 4,
+      "median_wall_s": 675.4465,
+      "min_wall_s": 590.815,
+      "max_wall_s": 703.457,
+      "median_cpu_s": 683.0703125,
+      "max_rss_bytes": 2450952192
+    },
+    "compact": {
+      "n": 4,
+      "median_wall_s": 644.4784999999999,
+      "min_wall_s": 596.353,
+      "max_wall_s": 690.433,
+      "median_cpu_s": 656.5703125,
+      "max_rss_bytes": 2452074496
+    }
+  },
+  "readers": {
+    "original": {
+      "lean": 602.44,
+      "nanoda": 614.312,
+      "lean4lean": 913.437,
+      "lean-paranoid": 813.049,
+      "con-ron": 195.725
+    },
+    "compact": {
+      "nanoda": 708.965,
+      "lean-paranoid": 628.86,
+      "con-ron": 1293.003,
+      "lean": 539.107,
+      "lean4lean": 828.876
+    },
+    "eight": {
+      "lean": 544.946,
+      "nanoda": 621.435,
+      "lean4lean": 903.462,
+      "lean-paranoid": 776.934,
+      "con-ron": 1407.28
+    }
+  }
+}

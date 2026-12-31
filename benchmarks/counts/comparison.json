@@ -1,0 +1,28 @@
+[
+  {
+    "generator": "counted",
+    "start": "2026-12-31T06:49:31.827+00:00",
+    "end": "2026-12-31T06:49:52.282+00:00",
+    "wall_s": 20.125,
+    "identical_lean": 49,
+    "old_upstream_lf_sha256": "up116",
+    "new_upstream_lf_sha256": "37cbef24110abbdd81610091aa82c0368d03d3385c507a9517587ed505899251",
+    "differing_fields": [
+      "upstream_lf_sha256"
+    ]
+  },
+  {
+    "generator": "six",
+    "start": "2026-12-31T06:49:52.282+00:00",
+    "end": "2026-12-31T06:50:11.299+00:00",
+    "wall_s": 18.918,
+    "identical_lean": 49,
+    "old_upstream_lf_sha256": "up116",
+    "new_upstream_lf_sha256": "37cbef24110abbdd81610091aa82c0368d03d3385c507a9517587ed505899251",
+    "differing_fields": [
+      "price_per_label",
+      "prices177000",
+      "upstream_lf_sha256"
+    ]
+  }
+]

@@ -1,0 +1,6 @@
+{"checker": "leanexport", "start": "2026-12-31T03:35:28.978+00:00", "end": "2026-12-31T03:36:01.921+00:00", "exit": 0, "timed_out": false, "seconds": 32.943, "cpu_s_sample": 31.265625, "peak_rss_bytes": 1274564608}
+{"checker": "nanoda", "start": "2026-12-31T03:36:01.999+00:00", "end": "2026-12-31T03:47:50.964+00:00", "exit": 0, "timed_out": false, "seconds": 708.965, "cpu_s_sample": 667.1875, "peak_rss_bytes": 519225344}
+{"checker": "lean-paranoid", "start": "2026-12-31T04:12:41.942+00:00", "end": "2026-12-31T04:23:10.802+00:00", "exit": 0, "timed_out": false, "seconds": 628.86, "cpu_s_sample": 618.609375, "peak_rss_bytes": 575176704}
+{"checker": "con-ron", "start": "2026-12-31T04:15:26.052+00:00", "end": "2026-12-31T04:36:59.055+00:00", "exit": 0, "timed_out": false, "seconds": 1293.003, "cpu_s_sample": 1269.609375, "peak_rss_bytes": 990494720, "memory_stop": false}
+{"checker": "lean", "start": "2026-12-31T04:23:10.804+00:00", "end": "2026-12-31T04:32:09.910+00:00", "exit": 0, "timed_out": false, "seconds": 539.107, "cpu_s_sample": 528.6875, "peak_rss_bytes": 520294400}
+{"checker": "lean4lean", "start": "2026-12-31T04:32:09.912+00:00", "end": "2026-12-31T04:45:58.788+00:00", "exit": 0, "timed_out": false, "seconds": 828.876, "cpu_s_sample": 787.828125, "peak_rss_bytes": 500424704}

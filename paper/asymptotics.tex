@@ -1,0 +1,132 @@
+\section{The marked distribution}\label{app:asymptotics}
+
+\subsection{An integral with an exponentially small error}
+For \(n\ge1\), put \(H_n=h_{2n}\) and \(p_n=H_n/(2n-1)!!\).
+The leading limit \(p_n\sim\pi/(4n)\) follows from Kim and Wormald
+\cite[Theorem~4]{KimWormald2001}. In their theorem the two prescribed
+matchings have one joint component and no common edge for \(n\ge2\),
+so the component bound holds for all sufficiently large \(n\).
+The probability of a single Hamiltonian union is
+\(2^{n-1}(n-1)!/(2n-1)!!\), obtained by ordering and orienting the fixed
+pairs around the cycle up to reversal. Squaring this and using Stirling's
+formula gives the stated equivalent.
+
+For the finer terms specialize the recurrence of Bonzom, Chapuy and
+Do\l\k{e}ga \cite[Theorem~4.7, Eq.~(31)]{BonzomChapuyDolega2022}
+to one white and one black vertex. To see the correspondence, start with
+a \(2n\)-gon with alternating corner colours and a distinguished
+oriented black corner.
+The matching \(C\) pairs sides, with endpoints identified by colour.
+Corners of each colour join the sides by one of \(A,B\). Hence the vertex
+counts after gluing are the numbers of components of \(A+C\) and \(B+C\).
+Reading the single rooted face in the opposite construction recovers the
+matching. Both surface types are allowed. The root fixes the order of
+the sides. This gives \(H_1=H_2=1,H_3=4\), and for \(n\ge4\)
+\begin{align*}
+(n+1)H_n={}&-(4n-1)H_{n-1}+(5n^3-16n^2+13n-1)H_{n-2}\\
+ &+(10n^3-68n^2+150n-107)H_{n-3}\\
+ &-(n-4)(2n-7)^2(n-2)^2H_{n-4},
+\end{align*}
+omitting the last term at \(n=4\).
+
+Define \(w_n=(2n-1)(p_n+p_{n-1})\) for \(n\ge2\)
+and \(d_n=w_n-w_{n-1}\) for \(n\ge3\). Upon substitution,
+\[
+ (n+1)d_n+d_{n-1}
+  =\frac{(n-4)(n-2)^2}{(2n-3)(2n-5)}d_{n-2},\qquad n\ge5 .
+\]
+This reduction is useful because the new recurrence contracts. Indeed,
+\[
+ (n-1)(2n-3)(2n-5)-4(n-4)(n-2)^2=(3n-7)(4n-7)>0 ,
+\]
+so \(2^n|d_n|\) is bounded inductively by the maximum of its first two
+values. The leading limit fixes \(w_n\to\pi\), whence
+\(w_n=\pi+O(2^{-n})\).
+
+Let \(I_n=\int_0^1 t^{2n}/(1+t^2)\,\dd t\).
+Then \(I_n+I_{n-1}=1/(2n-1)\). Since \(p_n,I_n\) tend to zero,
+alternating summation of the differences of these two consecutive-sum
+formulas gives
+\[
+ |p_n-\pi I_n|\le\sum_{j>n}\frac{|w_j-\pi|}{2j-1}=O(2^{-n}/n).
+\]
+Substitution \(t=\exp(-u/m)\) for \(m=2n\) gives
+\(I_n=(2m)^{-1}\int_0^\infty \ee^{-u}\sech(u/m)\,\dd u\).
+All derivatives of sech of fixed order are bounded on the nonnegative
+axis. Taylor expansion with remainder and integration against
+\(\ee^{-u}\) therefore give, for every fixed \(L\),
+\begin{equation}\label{eq:Euler}
+ h_m=\frac{\pi(m-1)!!}{2m}
+ \left(\sum_{j=0}^L\frac{E_{2j}}{m^{2j}}+O_L(m^{-2L-2})\right),
+\end{equation}
+where \(E_j\) are defined by \(\sech x=\sum_j E_j x^j/j!\)
+near zero. The first four terms in parentheses are
+\(1-m^{-2}+5m^{-4}-61m^{-6}\).
+
+\subsection{A uniform expansion at the scale of the rare obstruction}
+Set \(G_m(u,v)=\Phi_m(1+u,1+mv)/h_m\). We prove, uniformly on each
+fixed bounded complex bidisc, that
+\begin{equation}\label{eq:full}
+ G_m(u,v)=\ee^{u+v}
+ \left(1+\sum_{j=1}^L P_j(u,v)m^{-j}+O_L(m^{-L-1})\right)
+\end{equation}
+for rational polynomials \(P_j\) of degree at most \(2j\). The constants
+may depend on the bidisc.
+
+Write \(s=k+2\ell,\ a=k+\ell,\ d=2s,\ r=m-d\), and
+\(S_r=2rh_r/(\pi(r-1)!!)\). From \eqref{eq:marked}, the coefficient of
+\(u^k v^\ell/(k!\ell!)\) for a feasible marked family equals
+\begin{equation}\label{eq:product}
+ \frac{S_r}{S_m}(1-d/m)^{-2}
+ \prod_{i=0}^{a-1}\left(1-\frac{d+i}{m}\right)
+ \prod_{i=1}^s\left(1-\frac{2i-1}{m}\right)^{-1}.
+\end{equation}
+Here \(r\ge m/5\), because the \(r\) intervals each have length at
+most five. Equation~\eqref{eq:Euler} bounds \(S_r\) above and away from
+zero for large even \(r\). Expression~\eqref{eq:product} is thus
+bounded by a constant times \(5^{k+2\ell}\). On bounded bidiscs the
+factorial denominators make the tail \(k+\ell>\lfloor\log m\rfloor\)
+smaller than any fixed inverse power of \(m\), even with any fixed
+polynomial factor in \(k,\ell\).
+
+For the retained terms all placements fit when \(m\) is large. Use
+\eqref{eq:Euler} through order \(L\) in \(S_r,S_m\), with arguments
+\(x/(1-dx)\) and \(x\), where \(x=1/m\). This costs a uniform
+\(O_L(m^{-L-1})\) error. In the resulting rational expression the
+coefficient \(B_j(k,\ell)\) of \(x^j\) is a polynomial of degree at
+most \(2j\). Indeed the formal logarithm in degree \(i\ge1\) uses power
+sums of degree at most \(i+1\), and the contribution of the normalized
+series has degree at most \(i\). Exponentiation gives the degree bound.
+
+For completeness, the rational expression stays bounded on the
+disc \(|x|\le c_L/(1+k+\ell)^2\) for \(c_L>0\) sufficiently small.
+Each of the \(O(1+k+\ell)\) linear factors differs from one by
+\(O(c_L/(1+k+\ell))\), and the truncated denominator stays close to
+one. The evaluation point lies within half this radius for the
+retained terms. Cauchy's estimate bounds the Taylor remainder by
+\(O_L((1+k+\ell)^{2L+2}m^{-L-1})\). This error is summable after
+division by the two factorials.
+
+Summing the coefficients amounts to replacing every falling power
+\((k)_i(\ell)_j\) by \(u^iv^j\) after taking out \(\ee^{u+v}\).
+This proves \eqref{eq:full}. For example
+\[
+ B_1=2d-ad-\tfrac12a(a-1)+s^2,\qquad
+ P_1=3u+8v-\tfrac32 u^2-3uv-\tfrac12 v^2 .
+\]
+To check the next coefficient, the logarithm of \eqref{eq:product}
+in degree two is
+\[
+ B_2-\tfrac12 B_1^2
+  =d^2-\tfrac12\sum_{i=0}^{a-1}(d+i)^2
+       +\tfrac12\sum_{i=1}^s(2i-1)^2 .
+\]
+In particular \(P_2(-1,0)=-63/8\).
+Setting \(u=-1,v=-1/m\) gives \eqref{eq:N}. Multiplication by
+\eqref{eq:Euler} and the class estimate in Theorem~\ref{thm:sym} gives
+\eqref{eq:classes}. For the distribution, set \(u=z-1,v=w-1/m\).
+Then \(\Ex[z^\tau(mw)^\nu]=\ee^{z-1+w}+O(m^{-1})\) for
+\(|z|,|w|\le2\). Cauchy's bounds on the two circles of radius two
+give coefficient errors \(O(2^{-i-j}/m)\). Summation proves
+\eqref{eq:weighted}, including the stated marginal estimates.
+This proves Theorem~\ref{thm:asymptotics} subject to the class estimate.

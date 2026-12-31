@@ -1,0 +1,174 @@
+\section{From block systems to finite tables}\label{sec:specification}
+
+\subsection{A public specification}
+A system \(S=(V,\mc B)\) has \(\mc B\subseteq\binom V3\), and each
+two-element subset of \(V\) lies in exactly one member of \(\mc B\).
+In Lean the field \lean{blocks} has type \lean{Set (Finset V)}. The
+other two fields assert block size and unique coverage. No finiteness
+or inhabitance assumption is built into the structure. The order
+hypothesis is stated separately.
+
+For \(x\ne y\), let \(x*y\) be the third point. Put \(x*x=x\).
+
+\begin{proposition}\label{prop:operation}
+On a fixed type the block structures are in bijection with operations
+satisfying
+\[
+ x*x=x,\qquad x*y=y*x,\qquad x*(x*y)=y.
+\]
+\end{proposition}
+\begin{proof}
+In the block model the same three-element block proves commutativity
+and the last identity off the diagonal. Conversely these identities
+make left translation by \(x\) an involution fixing \(x\). If
+\(x*y=x\), applying it again gives \(y=x\). Commutativity deals with
+\(x*y=y\). Take all triples \(\{x,y,x*y\}\) with \(x\ne y\). Any two
+members of such a triple multiply to the remaining member. Thus every
+pair determines its block, independently of the choice of generators
+of the triple. The operations agree on rebuilding, and every original
+block is recovered from any of its pairs.
+\end{proof}
+
+The equivalence \lean{SteinerTripleSystem.equivOperation} proves both
+inverse laws. For distinct \(x,y\) write
+\(X_{xy}=V\setminus\{x,y,x*y\}\), and put \(M_x(t)=x*t\),
+\(M_y(t)=y*t\) on \(X_{xy}\). Left translations by \(x,y\) preserve the
+deleted triple, so the restrictions are well defined. Both are
+fixed-point-free. If \(M_x(t)=M_y(t)\), the pair formed by \(t\) and
+that common value has two completions, a contradiction.
+
+The \emph{cycle graph} \(L_{xy}\) is the simple graph on \(X_{xy}\)
+with these two matchings as edges. Equivalently, \(u,v\) are adjacent if
+\(\{x,u,v\}\in\mc B\) or \(\{y,u,v\}\in\mc B\).
+The latter characterization is \lean{adj_iff_blocks}. We call \(S\)
+\emph{perfect} if each \(L_{xy}\) admits a Hamilton cycle. This is the
+definition in Lean, using a closed Mathlib walk satisfying
+\lean{IsHamiltonianCycle}. The multiset of component orders is the
+\emph{cycle type}, with repetitions retained.
+
+\begin{lemma}\label{lem:closed}
+Let \(f,g\) be fixed-point-free involutions on a nonempty finite set \(X\),
+with \(f(t)\ne g(t)\) everywhere. Their simple union is a disjoint union
+of even cycles, each of length at least four. Its closed subsets, meaning
+sets invariant under both \(f,g\), are exactly the unions of components.
+The graph is Hamiltonian if and only if it is connected. When
+\(\card X=16\) these conditions are equivalent to the absence of a
+closed subset of size \(4,6\) or \(8\).
+\end{lemma}
+\begin{proof}
+Every vertex has exactly two distinct neighbours. Within a component
+follow edges without immediately backtracking. A repeated vertex closes
+a cycle, and degree two leaves no edge from that cycle to any further
+vertex of the component. The edges alternate in colour, and there is
+no parallel pair. Closure propagates along each walk, and the component
+of any vertex is itself closed. Thus disconnectedness gives a nonempty
+closed component of size at most half the order, and any nonempty proper
+closed set prevents connectedness. On 16 vertices the possible sizes of
+the smaller component are \(4,6,8\). A spanning cycle uses both incident
+edges everywhere and hence uses every edge.
+\end{proof}
+
+In the formal proof \lean{MatchingPair.component_cycle} works on an
+arbitrary finite type. The parity argument restricts one of the perfect
+matchings to a component. The general half-order criterion has an
+explicit nonempty hypothesis. The special case at 16 follows from the
+cardinality equation, so an empty graph cannot supply a spurious
+witness. The seven cycle types in \cite{ColbournEtAl2010} are the
+partitions of 16 into even parts at least four. The lemma
+\lean{cycleType_options} lists them explicitly,
+\[
+ (4,4,4,4),\ (4,4,8),\ (4,6,6),\ (4,12),\ (6,10),\ (8,8),\ (16).
+\]
+By \lean{perfect_iff_cycleType_16}, perfection is equivalent to the
+last type at \emph{every} pair. Both proofs precede the inclusion of
+any search code.
+
+\begin{figure}[tb]
+\centering
+\input{figures/links}
+\caption{Two links in the same cyclic system. Solid edges come from
+point \(0\), dashed edges from the other point of the chosen pair.
+The two different omitted blocks explain the change of vertex labels.}
+\label{fig:links}
+\end{figure}
+
+\begin{example}\label{ex:cyclic}
+Develop \(\{0,1,4\},\{0,2,9\},\{0,5,11\}\) by translation in
+\(\Z/19\Z\). Their ordered differences cover the 18 nonzero residues
+exactly once, giving an \(\STS(19)\). The set
+\(\{7,17,16,15\}\) is closed at \(0,1\), but the graph at \(0,3\) is a
+16-cycle (Figure~\ref{fig:links}). The example module constructs
+the system, proves failure of perfection and certifies an explicit
+alternating tour at the latter pair. It also constructs the Fano plane
+using binary addition on nonzero three-bit vectors and proves every
+system of order 7 or 9 perfect by the component-size bound.
+\end{example}
+
+\subsection{The table representation in the four-design proof}
+
+The storage type of \lean{Sts19.Space} is \(P=\lean{Fin 21}\).
+An instance \(D\) supplies a 19-element subset \(Y\subseteq P\)
+and a total function \(f:P^2\longrightarrow P\). On distinct points of
+\(Y\) it requires commutativity, membership and distinctness of the
+third point, and \(f(x,f(x,y))=y\). Its final field, \lean{barrier},
+forbids a set of size \(4,6,8\) in
+\(Y\setminus\{x,y,f(x,y)\}\) closed under \(f(x,-),f(y,-)\).
+The separate predicate \lean{Whole} requires \(f(Y,Y)\subseteq Y\).
+Only inclusion of the diagonal values adds anything.
+
+\begin{proposition}[Representation]\label{prop:bridge}
+Suppose \(\card V=19\). A fixed block system \(S\) on \(V\) is perfect
+if and only if there exist a space \(D=(Y,f)\) and an injection
+\(j:V\hookrightarrow P\) with image \(Y\) such that
+\[
+ f(jx,jy)=j(x*y)\quad(x\ne y),\qquad \lean{Whole}\ D.
+\]
+For the forward construction one may prescribe any injection and arbitrary
+filler values outside \(Y^2\). In the converse, \lean{Whole} is unnecessary.
+\end{proposition}
+\begin{proof}
+For a chosen \(j\) transport the operation along the bijection to its
+image, including the idempotent diagonal. Extend elsewhere by the
+prescribed values. Mapping sets by \(j\) gives a cardinality-preserving
+correspondence of the two residual vertex sets and of their closed
+subsets. In fact every pair used in testing closure is off the
+diagonal in \(Y^2\), so agreement on these pairs suffices in both
+directions. Lemma~\ref{lem:closed} proves exactly the required equivalence.
+
+Conversely any space can be decoded on the subtype \(Y\) by retaining
+all off-diagonal entries and replacing \(f(x,x)\) by \(x\). This is
+an operation of Proposition~\ref{prop:operation}. The same transport of
+closed sets proves its perfection. Re-encoding retains \(Y\) and every
+specified off-diagonal entry. Decoding an encoding gives an operation
+isomorphic to the original one by \(j\).
+\end{proof}
+
+In Lean, \lean{barrier_transport} supplies the closure argument for
+\lean{perfect_iff_representable}. The reverse construction is verified
+by \lean{decode_perfect}. The round trip in \lean{encode_decode} is up
+to the displayed equivalence of points. Literal equality of the padding, or of an
+arbitrary input diagonal, is neither required nor true in general.
+The local import closure of \lean{PerfectSTS19.Equivalence} contains
+eleven modules. None imports a case record, the catalogue or either
+nonexistence statement.
+
+\subsection{Canonicalization}\label{sec:frame}
+
+A frame assigns labels \(17,18,19\) to the points of an ordered block.
+Starting at any exterior point and following the first and second links
+alternately assigns labels \(1,\ldots,16\). Perfection makes this a
+bijection. Reading the third matching gives a word of length 16, whose
+\(i\)-th letter is the label of the mate of \(i\) at centre 19.
+The earlier theorem \lean{Sts19.Frame.exists_canon} chooses a
+lexicographically least word among all frames of a hypothetical system.
+Existence suffices even if several frames yield the same word.
+
+At the chosen block, reordering its three points in six ways and
+choosing one of sixteen starts gives 96 possible comparison frames. A reordering
+fixes which edge is followed first. There is no further factor of two
+for orientation. Each comparison is with a genuine frame of the same
+system. A partial comparison rules out a branch only when the common
+prefix and a strictly smaller next entry are already forced. This
+is the reason that using comparisons at just the chosen block is
+sound even though the initial minimization ranged over all blocks.
+Section~\ref{sec:verification} explains the checked implementation.

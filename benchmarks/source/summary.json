@@ -1,0 +1,159 @@
+{
+  "lf_counts": {
+    "checks": {
+      "modules": 4,
+      "lines": 94,
+      "bytes": 3286,
+      "kernel_decisions": 0
+    },
+    "new_library": {
+      "modules": 25,
+      "lines": 3173,
+      "bytes": 125735,
+      "kernel_decisions": 32
+    },
+    "upstream_core": {
+      "modules": 4,
+      "lines": 1312,
+      "bytes": 50182,
+      "kernel_decisions": 2
+    },
+    "upstream_generated": {
+      "modules": 56,
+      "lines": 6744,
+      "bytes": 6220081,
+      "kernel_decisions": 616
+    },
+    "all": {
+      "modules": 89,
+      "lines": 11323,
+      "bytes": 6399284,
+      "kernel_decisions": 650
+    },
+    "library": {
+      "modules": 85,
+      "lines": 11229,
+      "bytes": 6395998,
+      "kernel_decisions": 650
+    },
+    "PerfectSTS19": {
+      "modules": 85,
+      "lines": 11229,
+      "bytes": 6395998,
+      "kernel_decisions": 650
+    },
+    "PerfectSTS19.Main": {
+      "modules": 69,
+      "lines": 9063,
+      "bytes": 6308471,
+      "kernel_decisions": 618
+    },
+    "PerfectSTS19.Internal": {
+      "modules": 61,
+      "lines": 8071,
+      "bytes": 6270732,
+      "kernel_decisions": 618
+    },
+    "PerfectSTS19.Equivalence": {
+      "modules": 11,
+      "lines": 2270,
+      "bytes": 86499,
+      "kernel_decisions": 2
+    },
+    "PerfectSTS19.Restriction": {
+      "modules": 7,
+      "lines": 1090,
+      "bytes": 41271,
+      "kernel_decisions": 2
+    },
+    "PerfectSTS19.Examples": {
+      "modules": 6,
+      "lines": 765,
+      "bytes": 28918,
+      "kernel_decisions": 10
+    },
+    "PerfectSTS19.Compact": {
+      "modules": 3,
+      "lines": 545,
+      "bytes": 22154,
+      "kernel_decisions": 0
+    },
+    "PerfectSTS19.Pricing": {
+      "modules": 1,
+      "lines": 198,
+      "bytes": 8663,
+      "kernel_decisions": 0
+    },
+    "PerfectSTS19.Eight": {
+      "modules": 4,
+      "lines": 581,
+      "bytes": 23905,
+      "kernel_decisions": 0
+    },
+    "PerfectSTS19.Unbounded": {
+      "modules": 2,
+      "lines": 694,
+      "bytes": 30946,
+      "kernel_decisions": 0
+    },
+    "PerfectSTS19.Coverage": {
+      "modules": 2,
+      "lines": 269,
+      "bytes": 11461,
+      "kernel_decisions": 0
+    },
+    "PerfectSTS19.Code": {
+      "modules": 7,
+      "lines": 1423,
+      "bytes": 60754,
+      "kernel_decisions": 11
+    },
+    "PerfectSTS19.CycleType": {
+      "modules": 5,
+      "lines": 690,
+      "bytes": 26730,
+      "kernel_decisions": 0
+    },
+    "PerfectSTS19.Prefix": {
+      "modules": 8,
+      "lines": 1490,
+      "bytes": 63071,
+      "kernel_decisions": 11
+    },
+    "PerfectSTS19.Interval": {
+      "modules": 3,
+      "lines": 800,
+      "bytes": 34982,
+      "kernel_decisions": 0
+    },
+    "PerfectSTS19.Short": {
+      "modules": 10,
+      "lines": 1761,
+      "bytes": 73164,
+      "kernel_decisions": 20
+    },
+    "checks.Reference": {
+      "modules": 5,
+      "lines": 616,
+      "bytes": 23458,
+      "kernel_decisions": 0
+    }
+  },
+  "boundary": [
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Combinatorics.SimpleGraph.Hamiltonian",
+    "Mathlib.Combinatorics.SimpleGraph.Matching",
+    "Mathlib.Data.Finset.Basic",
+    "Mathlib.Data.Finset.Card",
+    "Mathlib.Data.Finset.SDiff",
+    "Mathlib.Data.Fintype.EquivFin",
+    "Mathlib.Data.Fintype.Sum",
+    "Mathlib.Data.Nat.Bitwise",
+    "Mathlib.Data.Set.Basic",
+    "Mathlib.Tactic.IntervalCases"
+  ],
+  "flags": {},
+  "upstream_commit": "a6197383764eb2246f2756d5c4d0f464b9fc71ec",
+  "upstream_blobs_equal": 60
+}

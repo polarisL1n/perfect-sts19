@@ -1,0 +1,64 @@
+\subsection{An exact count by the action on colours}\label{sec:orbits}
+
+There is another way to obtain the last column of Table~\ref{tab:census}
+which does not list the ordinary rows. It separates the few highly
+symmetric cases from the principal term in the asymptotic analysis.
+Let \(\mathcal U\subseteq\mc H_m\) be any union of classes, for instance
+the admissible rows. Regard a matching also as a permutation of the
+vertices. For a vertex permutation \(g\), write \(g.M=gMg^{-1}\).
+Let \(D\) be the dihedral group of \(A+B\) and \(D_0\) its subgroup
+preserving both colours individually.
+
+\begin{proposition}\label{prop:orbits}
+Let \(u\) count pairs \((C,g)\) with \(C\in\mathcal U\),
+\(g\in D_0\setminus\{1\}\) and \(g.C=C\). Let \(v\) count the
+corresponding pairs with \(g\in D\setminus D_0\).
+Finally put
+\[
+ w=\sum_{h\in D_0}\card{\{g\in S_m:g^3=h,\quad
+       gA=Bg,\quad g.B\in\mathcal U\}} .
+\]
+The number of classes in \(\mathcal U\) is
+\[
+ \frac{\card{\mathcal U}+u+3v+2w}{6m}.
+\]
+\end{proposition}
+\begin{proof}
+Each class contributes exactly \(6m\) to the sum of automorphism
+group orders over its rows. Group the summands by the induced
+permutation of the colours. To see why conjugate actions contribute
+equally, first let all three matchings vary on the labelled vertices.
+Permuting colours conjugates their actions. Every ordered Hamiltonian
+pair has the same contribution, by relabelling vertices, so equality
+persists on fixing \(A,B\).
+
+The action fixing every colour contributes \(\card{\mathcal U}+u\).
+Interchanging \(A,B\) while fixing \(C\) contributes \(v\).
+For the cycle \(A\mapsto B\mapsto C\mapsto A\), we must have
+\(g^3\in D_0\), \(g.A=B\) and \(C=g.B\).
+Conversely, given such a cube root, \(g.C=g^3.A=A\).
+Both remaining pairs are Hamiltonian as images of \(A+B\).
+Thus \(w\) counts exactly the required pairs for one 3-cycle.
+The three transpositions and two cycles give the formula.
+\end{proof}
+
+For \(u,v\), take the first unmatched vertex, choose its mate and
+impose the entire orbit of that edge under \(g\), rejecting conflicts.
+For \(w\), build a partial bijection for each \(h\). A choice \(gx=y\)
+forces \(g(Ax)=By\) and \(g(hx)=hy\). Every path
+\(x\mapsto y\mapsto z\) forces \(gz=hx\). Branch on one unassigned
+image only after closing under these implications. No full solution
+is lost, and two children at a branch disagree on an image.
+The obstruction test is applied to the resulting row.
+
+At \(m=16\) the admissible class count is
+\[
+ \frac{43\,576+840+3(1\,088)+2(64)}{96}=498.
+\]
+The calculation separates contributions with multiplicity.
+For example, \(840\) counts nonidentity colour-preserving
+automorphisms over all admissible rows. An individual row may
+contribute several. The artifact compares all six contributions with
+a direct change of frame on every compatible row through \(m=18\).
+For \(m=20,22,24\) the same calculation gives
+\(109\,214\), \(1\,979\,835\) and \(39\,408\,782\) admissible classes.

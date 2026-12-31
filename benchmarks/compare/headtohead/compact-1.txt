@@ -1,0 +1,5 @@
+'Sts19.Decoder.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sts19.Decoder.legacy_eq' depends on axioms: [propext]
+'Sts19.compactCertified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'no_perfect_steiner_triple_system_19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'no_perfect_steiner_triple_system_of_card_19' depends on axioms: [propext, Classical.choice, Quot.sound]

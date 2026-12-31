@@ -1,0 +1,65 @@
+{
+  "PerfectSTS19.Basic": [],
+  "PerfectSTS19.Matching": [],
+  "PerfectSTS19.CycleGraph": [
+    "PerfectSTS19.Matching"
+  ],
+  "PerfectSTS19.Perfect": [
+    "PerfectSTS19.Basic",
+    "PerfectSTS19.CycleGraph"
+  ],
+  "PerfectSTS19.Seed": [
+    "PerfectSTS19.Perfect"
+  ],
+  "PerfectSTS19.Obstructions": [
+    "PerfectSTS19.Seed"
+  ],
+  "First.Block": [
+    "PerfectSTS19.Obstructions"
+  ],
+  "First.Links": [
+    "First.Block"
+  ],
+  "First.Criterion": [
+    "First.Links"
+  ],
+  "First.Flags": [
+    "First.Criterion"
+  ],
+  "First.Hexagon": [
+    "First.Flags"
+  ],
+  "First.Polygons": [
+    "First.Hexagon"
+  ],
+  "First.Counting": [
+    "First.Block"
+  ],
+  "First.Neighbours": [
+    "First.Polygons",
+    "First.Counting"
+  ],
+  "First.Triples": [
+    "First.Neighbours"
+  ],
+  "First.Multiplicity": [
+    "First.Polygons",
+    "First.Counting"
+  ],
+  "First.Formula": [
+    "First.Triples",
+    "First.Multiplicity"
+  ],
+  "First.Domains": [
+    "First.Formula"
+  ],
+  "First.NewPoint": [
+    "First.Domains"
+  ],
+  "First.Double": [
+    "First.NewPoint"
+  ],
+  "First.Branching": [
+    "First.Double"
+  ]
+}

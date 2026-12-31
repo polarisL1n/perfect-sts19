@@ -1,0 +1,115 @@
+\section{What a single block determines}\label{sec:seed}
+
+Let \(D=\{a,b,c\}\) be disjoint from a set \(X\) of even cardinality
+\(m\ge8\). Take three pairwise edge-disjoint perfect matchings
+\(M_i\) on \(X\), one for each \(i\in D\). The \emph{seed} consists of
+\(D\) and all \(\{i,x,M_i(x)\}\), once per edge. These are exactly
+the blocks meeting \(D\) when the seed comes from a full system.
+The exterior graph \(H\) is cubic, with the three matchings as its colour
+classes. The use of such graphs and of seeds in classification has
+precedents \cite{KaskiOstergard2004,GoedgebeurOstergard2022}.
+The following local test addresses perfection.
+
+For distinct \(p,q\), take the known triples containing exactly one of
+\(p,q\) and delete that point from each. These edges form the partial
+two-link graph at \(p,q\). Any common third point already known is
+isolated. A \emph{short cycle} in this section means a cycle of length
+strictly less than \(m\). A seed is \emph{admissible} if no pair has such
+a cycle. This terminology imposes no extendibility requirement.
+
+\begin{theorem}[Local criterion]\label{thm:local}
+The seed is admissible if and only if
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item each union of two colour classes is Hamiltonian,
+\item \(H\) is triangle-free, and
+\item distinct exterior vertices have different open neighbourhoods in \(H\).
+\end{enumerate}
+In particular these conditions are necessary at each block of a perfect
+triple system of order \(m+3\).
+\end{theorem}
+
+\begin{proof}
+The two partial matchings at a pair are disjoint. Every cycle alternates
+and is saturated in both colours. Its vertices and edges persist in any
+completion. In particular no such vertex can be selected later as the
+third point for the pair, since it already has a known mate in each link.
+
+For two centres \(i,j\), the graph on \(X\) is exactly \(M_i\cup M_j\).
+This proves (i) is necessary and sufficient for those pairs. Assume (i)
+in the remaining cases.
+
+For a centre \(i\) and \(x\in X\), let \(j,k\) be the other centres.
+The remaining \(i\)-link has the edge \(jk\) and the \(M_i\)-edges
+away from \(x,M_i(x)\). The remaining \(x\)-link consists of just
+\(jM_j(x)\) and \(kM_k(x)\). A cycle must use both of the latter edges.
+It exists precisely when \(M_j(x),M_k(x)\) form an \(i\)-edge. This gives
+a 4-cycle in the link and a triangle in \(H\). Conversely every triangle
+uses all three colours. Taking a vertex \(x\) and the colour \(i\) of
+the opposite edge recovers the obstruction.
+
+For two exterior points \(x,y\), each edge joins a centre \(i\) to
+\(M_i(x)\) or \(M_i(y)\). If \(xy\) is an \(i\)-edge, both incidences
+at \(i\) disappear. A cycle thus has length 4 or 6. A 4-cycle on two
+centres \(i,j\) would give
+\[
+ u=M_i(x)=M_j(y),\qquad v=M_j(x)=M_i(y).
+\]
+Then \(x,u,y,v\) form a 4-cycle in \(M_i\cup M_j\), contrary to (i).
+A 6-cycle uses all three centres and precisely the three neighbours of
+each of \(x,y\). Conversely vertices with equal open neighbourhoods are
+nonadjacent. Their six incidences form a simple 2-regular bipartite
+graph on six vertices and hence a single 6-cycle. These are exactly the
+obstructions in (iii). Since \(m\ge8\), both lengths are short.
+\end{proof}
+
+In Lean a set is \emph{closed at \(p\)} if each of its members has a
+known mate in the set through \(p\). A nonempty set closed at both
+\(p,q\) supports two total matchings there. It cannot contain \(p,q\)
+or a common third point. A cycle gives such a set, and such a finite
+set contains a cycle. Thus requiring every such support to have size
+at least \(m\) expresses the partial-cycle test even at an uncovered
+pair. The Lean statement \lean{Seed.Triple.noShort_iff} equates this
+closed-support condition with \textup{(i)--(iii)}. The argument above
+identifies it with the partial-cycle test. The construction at any
+given block and its necessary conditions are
+\lean{Seed.Frame.of_block} and \lean{Seed.Frame.necessary}.
+
+\input{first}
+\input{attain}
+
+\subsection{Two chord patterns}\label{sec:chords}
+Fix the first two matchings on \(X=\Z/m\Z\) by taking
+\[
+ A=\{\{2j,2j+1\}:0\le j<m/2\},\qquad
+ B=\{\{2j+1,2j+2\}:0\le j<m/2\}.
+\]
+Call a third matching \(C\) a \emph{compatible row} if both \(A+C\)
+and \(B+C\) are Hamiltonian, where \(+\) denotes union with colours
+retained. For \(m\ge4\) this forbids common edges. Let
+\(\tau(C)\) count triangles and \(\nu(C)\) count unordered pairs of
+distinct vertices with equal open neighbourhoods, called open twins.
+
+\begin{figure}[tb]
+\centering
+\input{figures/intervals}
+\caption{The marked intervals in local coordinates. The central vertex
+in dark ink is the only one whose \(C\)-mate is still free. Exchanging
+\(A,B\) gives the other starting parity.}
+\label{fig:intervals}
+\end{figure}
+
+Each triangle uses one chord of \(C\), necessarily \(\{s,s+2\}\).
+For twins, their two sets of fixed-cycle neighbours are two-element
+subsets of the same three-element set and must meet. Thus the twins
+are two steps apart, say \(s+1,s+3\). Equality of neighbourhoods
+forces the chords
+\(\{s,s+3\},\{s+1,s+4\}\), which also suffice.
+There is a unique interval start \(s\) for each occurrence when
+\(m\ge8\). In particular, forbidding every chord of length three
+would remove legal rows. For example, at \(m=16\) the admissible row
+\[
+ (0,3)(1,5)(2,7)(4,9)(6,11)(8,13)(10,14)(12,15)
+\]
+contains the chord \(\{0,3\}\).
+Figure~\ref{fig:intervals} shows why one obstruction occupies three
+positions and the other five.

@@ -1,0 +1,18 @@
+Perfect STS(19) research artifact
+
+The 60 modules in Conjectures/SteinerFourFiveTwentyOne/FirstCycleTypeSeven/
+are reproduced from CGandGameEngineLearner/goldbach-proofs at
+a6197383764eb2246f2756d5c4d0f464b9fc71ec, under the Apache License 2.0.
+Git commit metadata credits polarisl1n, GPT-6 and the Codex harness.
+Their original import names are retained. Newlines may be normalized to LF.
+The upstream Design.lean and problem wrapper are not part of this library.
+No upstream NOTICE file was present at the root of that revision.
+
+Counted/Scan.lean adapts the packed arithmetic from Engine.lean through
+cand in a new namespace. The added interpreter records rejection occurrences.
+The optional generated Counted shards contain the original board and stream
+literals from the 48 Cases modules, with new measurement proofs.
+
+The independent specification, bridges, tests, reproduction scripts, research
+notes, figures and manuscript are subsequent work. See the project README and
+the disclosure in the manuscript for attribution and scope.

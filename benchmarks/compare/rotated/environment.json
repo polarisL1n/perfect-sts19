@@ -1,0 +1,18 @@
+{
+  "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "source_sha256": {
+    "compact": "b9878213a8be1df84765de37064cb1cc577814cd3fe50f46e83faf3481d4cadb",
+    "selected": "2e9476a581c7a5cca596ab31a58bcc951c5655724eb322e2540fc758a1350bb9",
+    "greedy": "99996c779aaac6dfa48daf77e7b77e826e54aff785418ae0ad8c9c1fd7e67ec2"
+  },
+  "threads": 1,
+  "limit": null,
+  "variant_order": [
+    "compact",
+    "selected",
+    "greedy"
+  ],
+  "repeat": 3,
+  "started": "2026-12-31T04:11:49.356+00:00",
+  "psutil": "7.2.2"
+}

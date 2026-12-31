@@ -1,0 +1,18 @@
+{
+  "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "module": null,
+  "declarations": null,
+  "threads": 1,
+  "axioms_allowed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "hard_limit": [
+    "job_commit",
+    3984588800
+  ],
+  "con_jobs": 1,
+  "bytes": 33295941,
+  "sha256": "3ebfeaa4ea0c40f84ae4a6541efff9b2da5741c97b6b7c8601e447d06e9684d2"
+}

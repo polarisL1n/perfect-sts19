@@ -1,0 +1,34 @@
+{
+  "source_commit": "6f9db4c24c040909c62c900c23874c284fe8e57c",
+  "command": "python -B scripts/reproduce.py --jobs 2 --data --out run",
+  "project_objects_at_start": 0,
+  "local_mirrors_used": false,
+  "git_https": true,
+  "initially_empty_mathlib_cache": true,
+  "wall_including_setup_and_data_s": 1480.787,
+  "exit": 0,
+  "dependency_revisions": 9,
+  "dependencies_fetched_against_https_remotes": true,
+  "cached_dependency_files_downloaded_and_unpacked": 1321,
+  "tests": [
+    "generator/check_tables.py",
+    "generator/compact_bound.py",
+    "generator/eight_bound.py",
+    "generator/coverage.py",
+    "generator/replay.py --negative-tests",
+    "scripts/audit_frontier.py --exhaustive --cross-check",
+    "scripts/series.py",
+    "scripts/symmetry_check.py",
+    "scripts/orbits.py",
+    "generator/short_bound.py"
+  ],
+  "main_audits": 16,
+  "other_audits": 38,
+  "modified_in_final_build": [],
+  "lean_library": {
+    "modules": 85,
+    "lines": 11229,
+    "bytes": 6395998,
+    "kernel_decisions": 650
+  }
+}

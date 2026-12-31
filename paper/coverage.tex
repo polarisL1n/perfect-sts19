@@ -1,0 +1,165 @@
+\section{Checking all prefix sizes}\label{app:coverage}
+
+The 57 labels in the order of Theorem~\ref{thm:nested} are
+\[
+\setlength{\arraycolsep}{4pt}
+\begin{array}{@{}*{19}{r}@{}}
+16&36&18&37&17&35&56&55&54&44&47&53&48&38&41&45&39&43&46\\
+52&40&42&50&51&49&1&3&33&0&2&31&28&32&29&34&19&27&25\\
+30&6&26&5&4&7&15&23&24&8&21&9&10&13&12&20&11&22&14
+\end{array}
+\]
+Hereafter identify labels with their ranks, starting at one. Put
+\(A_j=\{r:j\in S_r\}\). Partition the sites into rows \(R_i\)
+according to their first eligible rank. Write \(M_{ij}=\card{R_i\cap A_j}\)
+and let \(s_i\) count sites for which \(i\) is the sole option.
+Thus \(M_{ii}=\card{R_i}\) and \(M_{ij}=0\) for \(j<i\).
+
+\subsection{An upper bound from the rows}
+For a proposed prefix \(P=U_k\), choose a set \(D_i\supseteq P\)
+for each \(i\in P\). There is no requirement that different rows use
+the same set. Define
+\[
+ L_i=\max\left\{s_i,M_{ii}-\sum_{j\in D_i\setminus\{i\}} M_{ij}\right\},
+ \qquad
+ H_j=\sum_{i>k} M_{ij}+
+       \sum_{\substack{i\le k\\j\notin D_i}} M_{ij}\quad(j>k).
+\]
+For any set \(U\) of labels,
+\begin{equation}\label{eq:rowbound}
+ C(U)+\sum_{i\in P\setminus U}L_i
+ \ \le\ C(P)+\sum_{j\in U\setminus P}H_j .
+\end{equation}
+Indeed at least \(L_i\) sites of row \(i\) have no alternative in
+\(D_i\), by the union bound and the singleton count. If \(i\) is
+omitted, these sites are lost unless recovered by a new label outside
+\(D_i\). The second sum in \(H_j\) pays for such recoveries, the
+first for all gains on later rows. This proves \eqref{eq:rowbound}.
+For general modular upper bounds on submodular functions see
+Iyer et al.\ \cite{IyerEtAl2013}.
+
+Use \(D_i=U_{t_i}\). Given a proposed lower bound \(p\), take
+\(t_i\) as large as possible with \(t_i\ge k\) and \(L_i\ge p\).
+Larger cuts can only decrease \(H_j\). Hence one can try just the
+breakpoints of the lower bounds, discarding infeasible choices.
+If \(q=\max_{j>k}H_j\le p\), any \(k\)-set loses at least \(p-q\)
+per replacement. The following are representative pairs of bounds.
+\[
+\begin{array}{@{}crrrrrrr@{}}
+ k&5&7&9&14&25&46&56\\ \hline
+ p&164199&116782&91030&19552&17962&9154&7079\\
+ q&164101&116441&21612&19552&13251&9153&7052
+\end{array}
+\]
+The tests give strict separation for \(5\le k\le56\) except at
+14. There the cuts are nine copies of 57 followed by
+\(34,26,25,21,14\). Only \(L_{14}\) and \(H_{16}\) can meet
+the common bound. The exchange really does tie, since
+\[
+ M_{14,14}=19\,552=42+30+19\,480=M_{14,16}+M_{15,16}+M_{16,16}.
+\]
+This accounts for the two optima in Theorem~\ref{thm:nested}.
+
+For \(1\le k\le4\), using any label outside the first six covers
+at most \((k-1)198\,363+134\,498\) sites, by column sums. The
+first six give the following coverages, obtained by adding
+\(177\,000k\) to the scores in Table~\ref{tab:cap}.
+\[
+\begin{array}{@{}lrrrr@{}}
+ k&1&2&3&4\\ \hline
+ C(U_k)&198363&386469&566712&741914\\
+ \text{Best other subset of the six}&193598&383174&565598&740802
+\end{array}
+\]
+The displayed maxima strictly exceed the exterior bound. Sizes zero
+and 57 allow no choice.
+
+The Lean proof \lean{Counted.Ranked.Certificate.weighted} works for
+arbitrary protection sets. A separate scan uses the arithmetic of
+Appendix~\ref{app:measuring} to count the \(58\cdot57\) entries of
+the singleton row and the matrix, in radix \(2^{22}\). It tests all
+57 labels at each site and records the first hit. This requires
+\(2\,650\) slices of at most 850 sites. The checks of the cuts and
+the equality case need only the counts. The order and assignment
+arguments then apply to the occurrences themselves. For this
+version we verified the numerical coverage claims by two Python
+calculations, \lean{generator/coverage.py} and
+\lean{generator/rank_bound.py}. The deposit includes the matrix, the
+bound checks and a generator of the Lean scan. We had yet to complete
+the full Lean scan at the time of writing. The Lean exclusion and the separate closed proofs of
+the code lengths in Appendix~\ref{app:measuring} do not use it.
+
+\subsection{Where fractional coverage differs}
+The upper bound also explains why a linear relaxation nearly suffices.
+Consider the standard maximum-coverage relaxation \cite{Steurer2014},
+with total selection weight fixed at \(k\),
+\[
+ \max\sum_r z_r,\qquad
+ 0\le x_j,z_r\le1,\quad\sum_j x_j=k,\quad
+ z_r\le\sum_{j\in S_r}x_j .
+\]
+The rest of this appendix is an ordinary proof, with exact rational
+checks in \lean{generator/rank_lp.py}.
+
+\begin{proposition}
+The fractional optimum exceeds the integral optimum only at sizes
+three and four, by \(12\,055/2\) and \(1\,774\), respectively.
+The optimal selection vector is unique except at size 14, where the
+optimal face is the segment joining the two integral solutions.
+\end{proposition}
+\begin{proof}
+Write \(N=2\,037\,386\). For any \(0\le y_r\le1\), take the convex
+combination of the two upper bounds on \(z_r\) with weight \(y_r\)
+on the incidence bound. With \(b_j=\sum_{r\in A_j}y_r\) this gives
+\[
+ \sum_r z_r\le N-\sum_r y_r+\sum_j b_jx_j.
+\]
+For \(5\le k\le56\), take \(y_r=1\) after row \(k\) and at the
+sites of row \(i\le k\) with no alternative in \(D_i\). Elsewhere
+take zero. The inequality is tight at the prefix, with \(b_i\ge L_i\)
+inside it and \(b_j\le H_j\) outside. The same strict comparisons
+apply. At 14 only coordinates 14 and 16 can vary and the two known
+endpoints attain equality. Convexity gives the entire segment.
+Size one follows from the unique largest column sum, and the two
+extreme sizes are immediate.
+
+For the remaining sizes, number the 64 bins by the integer mask \(m\)
+of eligible ranks among the first six, rank one in the low bit.
+Let \(n_m\) be its count. These counts are recoverable from
+Table~\ref{tab:cap}. For \(F\) the first six and \(B\subseteq F\),
+\(\sum_{m\subseteq B}n_m=N-C(F\setminus B)\), so subtract the
+contributions of proper subsets in order of increasing size.
+Write \(Y_m\) for the sum of the multipliers in the bin and distribute
+it uniformly.
+Always \(b_j\le134\,498\) for \(j>6\).
+
+For \(k=2\) start with \(Y_m=n_m\). Use zero if both first ranks
+occur or the low four bits represent 13. In bins \(5,9,14\) subtract
+\(3\,093,1\,586,31\) respectively from \(n_m\). The first six
+coefficients are \(188079,188075,188074,188074,188063,187003\).
+The bound is tight at \(U_2\), uniquely maximizing the linear form.
+
+For \(k=3,4\), use \(Y_m=n_m\) if the mask contains fewer than
+two ranks, and zero otherwise except for the following pairs.
+\[
+\begin{array}{@{}c|rrrrrrrrr@{}}
+ \{i,j\}&12&24&26&34&35&36&45&46&56\\ \hline
+ k=3&595&2500&2413&1000&3000&2127&6799/2&3915/2&6803/2\\
+ k=4&0&0&0&127&0&0&1316&1414&2485
+\end{array}
+\]
+Here \(ij\) denotes the pair of ranks \(i,j\). The first six
+coefficients are all \(174\,000\) at size three. At size four they
+are \(173\,405,168\,492\) followed by four copies of \(168\,000\).
+The upper bounds are \(1\,145\,479/2\) and \(743\,688\).
+They are attained by six halves, and by two ones followed by four
+halves, respectively, with all other weights zero. In both cases take
+each \(z_r\) as large as allowed.
+
+Equality forces all exterior weights to vanish, and at size four
+the first two weights to equal one. Each positive pair entry lies
+strictly below the corresponding bin count. Thus both bounds on its
+sites must be tight, giving \(x_i+x_j=1\). On the remaining ranks
+these pairs form a connected graph containing the triangle
+\(4,5,6\). All its weights must equal one half.
+\end{proof}

@@ -1,0 +1,319 @@
+{
+  "PerfectSTS19.Basic": [],
+  "PerfectSTS19.Matching": [],
+  "PerfectSTS19.CycleGraph": [
+    "PerfectSTS19.Matching"
+  ],
+  "PerfectSTS19.Perfect": [
+    "PerfectSTS19.Basic",
+    "PerfectSTS19.CycleGraph"
+  ],
+  "PerfectSTS19.Transport": [
+    "PerfectSTS19.CycleGraph"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Circuit": [],
+  "PerfectSTS19.Encoding": [
+    "PerfectSTS19.Perfect",
+    "PerfectSTS19.Transport",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Circuit"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine": [],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Relabel": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Label": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Circuit",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Relabel"
+  ],
+  "PerfectSTS19.Equivalence": [
+    "PerfectSTS19.Encoding",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Label"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases00": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases01": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases02": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases03": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases04": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases05": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases06": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases07": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases08": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases09": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases10": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases11": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases12": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases13": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases14": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases15": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases16": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases17": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases18": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases19": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases20": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases21": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases22": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases23": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases24": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases25": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases26": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases27": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases28": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases29": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases30": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases31": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases32": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases33": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases34": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases35": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases36": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases37": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases38": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases39": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases40": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases41": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases42": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases43": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases44": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases45": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases46": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases47": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Front00": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Relabel"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Front01": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Relabel"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Front02": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Relabel"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Front03": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Relabel"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Front04": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Relabel"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Front05": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Relabel"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Front06": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Relabel"
+  ],
+  "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Catalogue": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases00",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases01",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases02",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases03",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases04",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases05",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases06",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases07",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases08",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases09",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases10",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases11",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases12",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases13",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases14",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases15",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases16",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases17",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases18",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases19",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases20",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases21",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases22",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases23",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases24",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases25",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases26",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases27",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases28",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases29",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases30",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases31",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases32",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases33",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases34",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases35",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases36",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases37",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases38",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases39",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases40",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases41",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases42",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases43",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases44",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases45",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases46",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Cases47",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Front00",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Front01",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Front02",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Front03",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Front04",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Front05",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Front06"
+  ],
+  "PerfectSTS19.Internal": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Label",
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Catalogue"
+  ],
+  "PerfectSTS19.Main": [
+    "PerfectSTS19.Equivalence",
+    "PerfectSTS19.Internal"
+  ],
+  "PerfectSTS19.Seed": [
+    "PerfectSTS19.Perfect"
+  ],
+  "PerfectSTS19.Obstructions": [
+    "PerfectSTS19.Seed"
+  ],
+  "PerfectSTS19.Restriction": [
+    "PerfectSTS19.Obstructions"
+  ],
+  "PerfectSTS19.Examples": [
+    "PerfectSTS19.Perfect",
+    "PerfectSTS19.Transport"
+  ],
+  "PerfectSTS19.Decoder": [
+    "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+  ],
+  "PerfectSTS19.Compact": [
+    "PerfectSTS19.Decoder"
+  ],
+  "PerfectSTS19.Pricing": [],
+  "PerfectSTS19.Coverage": [
+    "PerfectSTS19.Pricing"
+  ],
+  "PerfectSTS19.Eight": [
+    "PerfectSTS19.Compact"
+  ],
+  "PerfectSTS19.Unbounded": [
+    "PerfectSTS19.Pricing"
+  ],
+  "PerfectSTS19.Code": [
+    "PerfectSTS19.Eight",
+    "PerfectSTS19.Unbounded"
+  ],
+  "PerfectSTS19.CycleType": [
+    "PerfectSTS19.Perfect"
+  ],
+  "PerfectSTS19.Interval": [
+    "PerfectSTS19.Unbounded"
+  ],
+  "PerfectSTS19.Prefix": [
+    "PerfectSTS19.Code"
+  ],
+  "PerfectSTS19.Short": [
+    "PerfectSTS19.Interval",
+    "PerfectSTS19.Prefix"
+  ],
+  "PerfectSTS19": [
+    "PerfectSTS19.Main",
+    "PerfectSTS19.Restriction",
+    "PerfectSTS19.Examples",
+    "PerfectSTS19.Compact",
+    "PerfectSTS19.Pricing",
+    "PerfectSTS19.Coverage",
+    "PerfectSTS19.Code",
+    "PerfectSTS19.CycleType",
+    "PerfectSTS19.Short"
+  ]
+}

@@ -1,0 +1,170 @@
+"""Validate the two single-file experiments and the external replay ledger.
+
+With no arguments, compare the archived summary and TeX tables to the raw observations.
+Use --compile-dir and --replays to inspect different measurements, and --write
+to write a new summary and a TeX fragment into a fresh directory.
+Use --collect to normalize a completed compare.py directory to text-only evidence.
+"""
+from __future__ import annotations
+import argparse
+from datetime import datetime
+import hashlib
+import json
+from pathlib import Path
+import re
+from statistics import median
+
+ROOT = Path(__file__).resolve().parents[1]
+B = ROOT/"benchmarks"
+SCHEDULES = {"rotated":(["compact","selected","greedy"],3,False),
+             "headtohead":(["eight","compact"],4,True)}
+KERNELS = ["lean","lean-paranoid","nanoda","lean4lean","con-ron"]
+NAMES = {"selected":"Selected","compact":"Seven-bit limit","greedy":"Greedy pivots",
+         "eight":"Optimal code"}
+READERS = ["Lean","Lean paranoid","Nanoda","Lean4Lean","Con-ron"]
+ALLOW = {"Classical.choice","Quot.sound","propext"}
+
+
+def need(test,label):
+    if not test:raise ValueError(str(label))
+
+
+def get(p):
+    return json.loads(p.read_bytes())
+
+
+def events(path,serial=True):
+    rows=[json.loads(line) for line in path.read_bytes().splitlines()]
+    end=None
+    for r in rows:
+        start,finish=(datetime.fromisoformat(r[k]) for k in ("start","end"))
+        need(r["exit"]==0 and not r.get("timed_out") and not r.get("memory_stop"),r)
+        need(end is None or start>=end, "out of sequence in "+str(path))
+        # Some readers ran concurrently after the interrupted session.
+        end=finish if serial else start
+        need(r["seconds"]>0 and r["cpu_s_sample"]>0 and r["peak_rss_bytes"]>0,r)
+        need(abs((finish-start).total_seconds()-r["seconds"])<1,r)
+    return rows
+
+
+def check_runs(d,name,raw=False):
+    meta=get(d/"environment.json")
+    names,reps,extended=SCHEDULES[name]
+    need(meta["variant_order"]==names and meta["repeat"]==reps and
+         meta.get("extended",False)==extended and meta["threads"]==1 and
+         meta["limit"] is None,name)
+    expect=[(v,r+1) for r in range(reps) for v in names[r%len(names):]+names[:r%len(names)]]
+    rows=events(d/"events.jsonl")
+    need([(r["variant"],r["round"]) for r in rows]==expect,"sequence "+name)
+    for v,r in expect:
+        text=(d/f"{v}-{r}.{'log' if raw else 'txt'}").read_text(encoding="utf8")
+        sets=re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]",text)
+        need(len(sets)==5 and "sorry" not in text and "error:" not in text,text[:200])
+        need(set(s for s,_ in sets)=={"Sts19.Decoder.sound","Sts19.Decoder.legacy_eq",
+             "Sts19.compactCertified","no_perfect_steiner_triple_system_19",
+             "no_perfect_steiner_triple_system_of_card_19"},v)
+        for s,values in sets:
+            dep=set(map(str.strip,values.split(",")))
+            need(dep<=ALLOW and (not s.startswith("no_perfect") or dep==ALLOW),s)
+    if raw:
+        for v in names:
+            need(hashlib.sha256((d/(v+".lean")).read_bytes()).hexdigest()==meta["source_sha256"][v],v)
+    result={}
+    for v in names:
+        group=[r for r in rows if r["variant"]==v]
+        wall=[r["seconds"] for r in group]
+        result[v]=dict(n=len(group),median_wall_s=median(wall),min_wall_s=min(wall),
+           max_wall_s=max(wall),median_cpu_s=median(t["cpu_s_sample"] for t in group),
+           max_rss_bytes=max(t["peak_rss_bytes"] for t in group))
+    return result
+
+
+def collect(d,out,name):
+    results=check_runs(d,name,True)
+    out.mkdir(parents=True,exist_ok=False)
+    for f in [d/"environment.json",d/"events.jsonl",*sorted(d.glob("*.log"))]:
+        target=f.with_suffix(".txt").name if f.suffix==".log" else f.name
+        data=f.read_bytes().replace(b"\r\n",b"\n")
+        need(b"F:\\" not in data and b"C:\\" not in data,f)
+        (out/target).write_bytes(data)
+    need(results==check_runs(out,name),"collected measurements differ")
+    print(json.dumps(results,indent=2))
+
+
+def reader_data(d):
+    report={}
+    for name in ["original","compact","eight"]:
+        folder=d/name
+        meta=get(folder/"metadata.json")
+        inv=get(folder/"inventory.json")
+        need(meta["sha256"]==inv["sha256"] and meta["bytes"]==inv["bytes"],name)
+        need(not inv["non_safe"] and set(inv["axioms"])==ALLOW,name)
+        rows=events(folder/"replay.jsonl",serial=False)
+        need(len(rows)==6 and set(r["checker"] for r in rows)==set(KERNELS+["leanexport"]),name)
+        logs=get(folder/"logs.json")["checker_stdout_or_stderr"]
+        need(all("accepts" in logs[k][-1] for k in KERNELS[:2]) and
+             "accepted" in logs["con-ron"][-1] and
+             "checked" in logs["lean4lean"][-1],name)
+        report[name]={r["checker"]:r["seconds"] for r in rows if r["checker"] in KERNELS}
+    return report
+
+
+def render(report):
+    lines=[r"% Generated by scripts/measurements.py from the run ledgers.",
+           r"\begin{table}[htb]\centering\small",
+           r"\caption{Compiling complete single-file proofs. Wall and sampled CPU times",
+           r"are medians in seconds. The range is for wall time. Memory is the largest",
+           r"peak working set in GiB. Only rows in the same block share a preamble.}",
+           r"\label{tab:compare}",
+           r"\begin{tabular}{@{}clrrrrr@{}}",
+           r"\toprule",
+           r"Block & Cases & Runs & Wall & Range & CPU & GiB\\",
+           r"\midrule"]
+    for k,schedule in enumerate(SCHEDULES):
+        if k:lines.append(r"\midrule")
+        for v in (["greedy","selected","compact"] if k==0 else ["compact","eight"]):
+            m=report[schedule][v]
+            lines.append(f"{'AB'[k]} & {NAMES[v]} & {m['n']} & {m['median_wall_s']:.1f} & "
+                 f"{m['min_wall_s']:.1f}--{m['max_wall_s']:.1f} & {m['median_cpu_s']:.1f} & "
+                 f"{m['max_rss_bytes']/2**30:.2f}"+r"\\")
+    lines += [r"\bottomrule",r"\end{tabular}",r"\end{table}"]
+    lines += [r"\begin{table}[htb]\centering\small",
+              r"\caption{Successful replays of the two public theorems from one export",
+              r"per variant. Each entry is a single wall time in seconds. The original",
+              r"Con-ron run used its default parallelism. The two later runs used one worker.}",
+              r"\label{tab:readers}",r"\begin{tabular}{@{}lrrr@{}}",r"\toprule",
+              r"Configuration & Original & Seven-bit limit & Optimal code\\",r"\midrule"]
+    for k,label in zip(KERNELS,READERS):
+        lines.append(label+" & "+" & ".join(f"{report['readers'][v][k]:.1f}" for v in
+                         ["original","compact","eight"])+r"\\")
+    lines += [r"\bottomrule",r"\end{tabular}",r"\end{table}"]
+    return "\n".join(lines)+"\n"
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--compile-dir",type=Path,default=B/"compare")
+    p.add_argument("--replays",type=Path,default=B/"replays")
+    p.add_argument("--write",type=Path)
+    p.add_argument("--collect",choices=SCHEDULES)
+    p.add_argument("--input",type=Path)
+    a=p.parse_args()
+    if a.collect:
+        if not a.input:p.error("specify a completed --input directory")
+        return collect(a.input,a.compile_dir/a.collect,a.collect)
+    report={name:check_runs(a.compile_dir/name,name) for name in SCHEDULES}
+    report["readers"]=reader_data(a.replays)
+    tex=render(report)
+    if a.write:
+        a.write.mkdir(parents=True,exist_ok=False)
+        (a.write/"summary.json").write_bytes((json.dumps(report,indent=2)+"\n").encode())
+        (a.write/"measurements.tex").write_bytes(tex.encode())
+        print(tex)
+    else:
+        need(get(a.compile_dir/"summary.json")==report,"summary differs")
+        need((ROOT/"paper/measurements.tex").read_text(encoding="utf8")==tex,"article differs")
+        print("PASS 17 builds and 15 export replays")
+
+
+if __name__=="__main__":
+    main()

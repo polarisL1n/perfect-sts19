@@ -1,0 +1,16 @@
+{
+  "start": "2026-12-31T05:18:19+00:00",
+  "end": "2026-12-31T05:24:57+00:00",
+  "seconds": 398.065,
+  "cpu_s_sample": 384.03125,
+  "peak_rss_bytes": 5160960,
+  "exit": 0,
+  "c_source_sha256": "fda2a9cab191cae9f2129f5c5c94f690ed16d9b1634f6c0e56bc36d7de1b054c",
+  "compiler": "Zig cc 0.14.1, Clang 19.1.7, -O3 -march=native -Wall -Wextra -Werror -std=c11",
+  "arguments": [
+    32,
+    18
+  ],
+  "priority": "below normal",
+  "threads": 1
+}

@@ -1,0 +1,209 @@
+\section{A lower bound from a small set of counts}\label{app:prices}
+
+The proof in Section~\ref{sec:coding} uses 57 maximum-cover problems.
+A second proof uses simple marginal counts. In the unrestricted
+case only four sets of labels remain to compare. We show
+that changing \emph{any} assigned length costs at least 341 bits.
+We give the details because the bound must hold even for codes
+with arbitrarily long words.
+
+\subsection{Charging for a short word}
+Let \(R=2\,037\,386\), and let \(m_w\) count sites whose only legal
+label is \(w\). For \(1\le j\le 7\) put
+\(D_j=\{w:\ell_w\le j\}\) and \(p_j=3\,600\cdot 2^{9-j}\).
+We use inequalities of the form
+\begin{equation}\label{eq:band}
+ C(D)-p_j\card D\le K_j-341\,\mathbf 1_{\{D\ne B_j\}} .
+\end{equation}
+The maximizing sets \(B_j\) for \(j=1,\ldots,7\) are
+\(\varnothing,\varnothing,\varnothing,G,H,H,T\), in that order.
+Recall the three sets from Section~\ref{sec:coding}. Their coverages
+are \(1\,191\,128\), \(1\,415\,240\) and \(1\,724\,682\).
+
+For a label \(w\notin U\) its marginal at \(U\) is
+\(a_w(U)=C(U\cup\{w\})-C(U)\). This counts sites admitting \(w\)
+and missed by \(U\), so it decreases under inclusion of \(U\).
+Suppose the possible sets lie between \(L\) and \(V\) under inclusion.
+Two reductions preserve a gap of at least \(g\) in the priced objective.
+\begin{enumerate}
+\item If \(w\in V\setminus L\) and \(a_w(L)+g\le p\), remove \(w\)
+from \(V\). Every discarded set improves by at least \(g\) upon
+deleting \(w\).
+\item If \(w\in V\setminus L\) and \(a_w(V\setminus\{w\})\ge p+g\),
+add \(w\) to \(L\). Every discarded set improves by at least \(g\)
+upon inserting \(w\).
+\end{enumerate}
+Each step preserves the optimum. A set discarded at any step
+falls short of that optimum by at least \(g\).
+
+Take \(g=341\). For \(j\le3\) the price is at least \(230\,400\)
+and the largest total incidence of any label is \(198\,363\).
+Only the empty set remains. For \(j=4\) the price is \(115\,200\).
+All labels outside \(H\) have total incidence at most \(51\,445\).
+Discard them. Put \(F=\{16,17,18,35,36,37\}\). Each member of \(F\)
+is the only option in \(H\) on at least \(157\,815\) sites, so all
+six are required. Now \(a_{54}(F)=112\,176\) eliminates label 54.
+Table~\ref{tab:bands} compares the four remaining possibilities.
+The difference between its two largest scores explains the value 341.
+
+\begin{table}[htb]
+\centering\small
+\caption{The residual comparison at price \(115\,200\). The final
+column subtracts the price of every label in the entire set.}
+\label{tab:bands}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Set \(D\)& \(\card D\)& \(C(D)\)& \(C(D)-115\,200\card D\)\\
+\midrule
+\(F\)&6&\(1\,074\,346\)&\(383\,146\)\\
+\(F\cup\{55\}\)&7&\(1\,190\,787\)&\(384\,387\)\\
+\(F\cup\{56\}=G\)&7&\(1\,191\,128\)&\(384\,728\)\\
+\(F\cup\{55,56\}\)&8&\(1\,305\,869\)&\(384\,269\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For \(j=5,6\) the prices are \(57\,600\) and \(28\,800\).
+Every member of \(H\) is the only option on at least \(76\,425\)
+sites. Once these nine labels are included, every other marginal
+is at most \(21\,612\). Thus \(H\) alone maximizes the score, giving
+\(K_5=896\,840\) and \(K_6=1\,156\,040\).
+
+For \(j=7\) start at \(T\) and price a label at \(14\,400\).
+Each omitted member loses at least \(15\,209\) singleton sites.
+Each added label can cover at most \(13\,069\) sites outside the
+old coverage. No addition recovers a lost singleton. This proves
+\eqref{eq:band} with \(K_7=1\,364\,682\) and even gives \(809\)
+in place of \(341\) when \(D\ne T\). Thus
+\(\sum_{j=1}^7 K_j=3\,802\,290\).
+
+\subsection{Long words and the capacity bound}
+Count whole depth-ten slots occupied by a word of length \(n\).
+Write \(q(n)=2^{10-n}\) for \(n\le10\) and \(q(n)=0\) otherwise.
+Disjointness of extensions gives
+\(q(b)+\sum_w q(\ell_w)\le 1\,024\). Long words are allowed to occupy
+zero such slots. The following identity tracks the resulting loss.
+\[
+ q(n)+r(n)=4+\sum_{j=1}^7 2^{9-j}\mathbf 1_{\{n\le j\}},\qquad
+ r(n)=
+ \begin{cases}
+ 0&n\le8,\\
+ 2&n=9,\\
+ 3&n=10,\\
+ 4&n\ge11.
+ \end{cases}
+\]
+Put \(A=\sum_w r(\ell_w)\), and let \(E\) be the total excess
+over eight of the actual rejection lengths, ignoring shorter words.
+For every \(m\ge3\,700\), checking the four cases gives
+\[
+ 3\,700\,r(n)\le m(n-8)_+ + (7\,400-m)_+ .
+\]
+All \(m_w\) meet this floor. Only labels \(14,22\) have fewer than
+\(7\,400\) singleton sites, with \(7\,046\) and \(7\,073\)
+respectively. The excess lengths at singleton sites alone pay for
+\(\sum_w m_w(\ell_w-8)_+\). Thus \(3\,700 A\le E+681\).
+
+\subsection{Recovering the exact gap}
+Write \(P\) for the sum of the penalties in \eqref{eq:band} at
+\(D_1,\ldots,D_7\), using \(809\) at the last level. Put
+\[
+ X=q(b)+4\cdot57+\sum_{j=1}^7 2^{9-j}\card{D_j}-1\,024 .
+\]
+The slot identity gives \(X\le A\). At most \(C(D_j)\) sites use a
+word of length at most \(j\). If \(L\) denotes the complete cost, then
+\begin{align*}
+ L &\ge 7(757\,602)+498+8R+757\,104b-\sum_{j=1}^7 C(D_j)+E,\\
+ L-17\,370\,718
+   &\ge \big(757\,104b+3\,600q(b)-2\,435\,808\big)
+       +P+E-3\,600X .
+\end{align*}
+The last line follows by substituting the seven bounds and collecting
+terms. The parenthesis vanishes at \(b=2\) and is at least \(164\,496\)
+otherwise. Check \(b=1,2,3\) and use \(4(757\,104)\) for \(b\ge4\).
+Since \(E-3\,600X\ge100A-681\), any cost within 340 bits of the
+claimed minimum requires \(b=2\).
+
+For this value of \(b\), the integer \(X\) is divisible by four.
+If \(\card{D_7}=25\) it is divisible by eight, since
+\(256+4\cdot57+4\cdot25-1\,024\) is. There are three possibilities.
+\begin{enumerate}
+\item If \(X\le0\), then \(E-3\,600X\ge0\).
+\item If \(X>0\) and \(\card{D_7}=25\), then \(A\ge8\), so
+\(E-3\,600X\ge800-681>0\).
+\item If \(X>0\) and \(\card{D_7}\ne25\), then \(A\ge4\) and \(P\ge809\).
+Thus \(P+E-3\,600X\ge809+400-681>341\).
+\end{enumerate}
+In the first two cases any changed threshold set costs at least \(341\)
+through \(P\) alone. If every threshold set agrees, \(X=0\) and any
+word longer than eight incurs at least \(3\,700\) bits of excess.
+This proves the lower bound and separation. Equality follows by
+choosing a cheapest witness everywhere in the code of
+Section~\ref{sec:coding}. To attain the gap, exchange the words for
+\(55\) and \(56\). Only \(D_4\) changes. Its coverage drops from
+\(1\,191\,128\) to \(1\,190\,787\), exactly \(341\) sites.
+
+\subsection{The exact gap at depth seven}\label{app:seven}
+Now require every word, including descent, to have length at most
+seven. Every label uses at least one slot at depth seven. Shortening
+a word from \(j+1\) to \(j\) uses \(2^{6-j}\) more. Thus
+\[
+ \sum_{j=1}^6 2^{6-j}\card{D_j} \le 71-2^{7-b}.
+\]
+Use a price of \(44\,250\) per slot. This particular integer
+separates all competing assignments by the full gap. At \(j\le3\)
+the price per label is at least \(354\,000\), so the empty set wins
+by more than \(1\,114\) against every other choice.
+
+At \(j=6\), force the members of \(H\) using their \(76\,425\)
+singleton lower bound, then discard the other labels using the
+\(21\,612\) marginal upper bound. At \(j=5\) we must reverse the
+order of the two reductions. The price \(88\,500\) exceeds the
+\(51\,445\) upper bound outside \(H\). Once these labels are
+discarded, every member of \(H\) is indispensable on at least
+\(109\,371\) sites among the choices left. Both reductions
+preserve a gap of \(1\,114\). The two maximum scores, in order
+of decreasing \(j\), are \(1\,016\,990\) and \(618\,740\).
+
+At \(j=4\), the price \(177\,000\) exceeds the largest frequency
+\(134\,498\) outside \(F\). For \(D\subseteq F\) we can recover
+\(C(D)\) by summing the frequencies of those intersections
+\(S_r\cap F\) that meet \(D\). Table~\ref{tab:cap} gives all 64 scores.
+The maximum occurs at \(K=\{16,18,36\}\), the second largest at
+\(K'=\{16,18,37\}\). Their coverages are \(566\,712\) and
+\(565\,598\), respectively.
+
+\begin{table}[htb]
+\centering\small
+\caption{Scores \(C(D)-177\,000\card D\) for subsets of \(F\).
+Read the bits of \(a\) from low to high for membership of \(16,17,18\),
+and the bits of \(b\) for \(35,36,37\). Bold marks the maximum, the
+underline the second largest.}
+\label{tab:cap}
+\setlength{\tabcolsep}{4.7pt}
+\input{figures/cap-table}
+\end{table}
+
+The savings against \(7R\) rejection bits are at most
+\[
+ 1\,671\,442 + 44\,250(71-2^{7-b}).
+\]
+Changing any maximizing set lowers this bound by at least \(1\,114\).
+The descent term \(757\,104b + 44\,250\cdot2^{7-b}\) has minimum
+\(2\,930\,208\) at \(b=2\). Its next value is \(2\,979\,312\) at \(b=3\).
+Consequently the optimum is \(17\,682\,430\). To attain it, give
+\(K\) length four, \(H\setminus K\) length five, and the other
+48 labels length seven. These lengths with the descent word fill
+all 128 slots. A shortest legal choice at every site realizes each
+coverage bound simultaneously. Exchanging the words for 36 and 37
+changes only \(D_4\) and costs exactly \(1\,114\) bits.
+
+\paragraph{Formal statements.}
+The reduction rules are \lean{Pricing.Interval.drop} and
+\lean{fill}. The unrestricted argument uses \lean{Pricing.Short.Ledger}
+and its \lean{sharp} theorem. The seven-bit argument uses
+\lean{Counted.Small.capped}. Both start from positive word lengths
+and prefix freedom, with a free choice of descent word. The capacity
+inequality follows from \lean{Pricing.Instantaneous.capacity}.
+Appendix~\ref{app:measuring} explains how to discharge the finite
+premises and realize the four costs with the bit-level interpreters.

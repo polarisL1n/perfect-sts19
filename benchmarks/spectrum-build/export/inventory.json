@@ -1,0 +1,71 @@
+{
+  "format": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "version": "4.36.0"
+    }
+  },
+  "sha256": "1f44eff3fbef72ba84a4af86048e45ed53f976e0f9c7dc0cf8bc758c5fd60674",
+  "bytes": 30895925,
+  "counts": {
+    "names": 42090,
+    "levels": 319,
+    "expressions": 539592,
+    "inductive_blocks": 302,
+    "types": 302,
+    "ctors": 348,
+    "recs": 304,
+    "def": 2343,
+    "thm": 4491,
+    "quot": 4,
+    "axiom": 3,
+    "opaque": 1
+  },
+  "declarations": 7796,
+  "targets": {
+    "MatchingPair.puncture": "thm",
+    "Seed.Triple.Star.step_inv": "thm",
+    "Seed.Triple.Star.size": "thm",
+    "Seed.Triple.Star.hamilton": "thm",
+    "Seed.Triple.Star.triangle": "thm",
+    "Seed.Triple.Star.twins": "thm",
+    "Seed.Triple.Star.admissible": "thm",
+    "Seed.Triple.domain_paths": "thm",
+    "Seed.Triple.Star.domain_preimage": "thm",
+    "Seed.Triple.Star.shared_count": "thm",
+    "Seed.Triple.Star.expand": "thm",
+    "Seed.Triple.Star.grow": "thm",
+    "Seed.Triple.Star.grow_joint": "thm",
+    "Seed.Triple.Demo.seed_sound": "thm",
+    "Seed.Triple.Demo.checked": "thm",
+    "Seed.Triple.Demo.all_12": "thm",
+    "Seed.Triple.Demo.all_14": "thm",
+    "Seed.Triple.Demo.all_16": "thm",
+    "Seed.Triple.Demo.all_18": "thm",
+    "Seed.Triple.Demo.all_20": "thm",
+    "Seed.Triple.Demo.all_22": "thm",
+    "Seed.Triple.Demo.all_24": "thm",
+    "Seed.Triple.Demo.all_26": "thm",
+    "Seed.Triple.joint_even": "thm",
+    "Seed.Triple.full_even": "thm",
+    "Seed.Triple.attainable": "thm",
+    "Seed.Triple.defect_iff": "thm",
+    "Seed.Triple.spectrum": "thm"
+  },
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "opaque": [
+    "String.Internal.append"
+  ],
+  "non_safe": []
+}

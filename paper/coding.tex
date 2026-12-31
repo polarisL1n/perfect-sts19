@@ -1,0 +1,198 @@
+\section{Which obstruction should a certificate record?}\label{sec:coding}
+
+In the archived proof a rejected candidate carries one short-cycle
+witness. Often there are several choices. A change of witness leaves
+the current state and all later decisions intact. This permits separate
+optimization of the action alphabet on a \emph{fixed} search forest.
+
+\subsection{The finite coding problem}
+Keep the 498 case trees with their pivots, candidate order and
+descend-or-reject decisions. Leave the front unchanged. Charge seven
+bits per pivot and one end marker per case. For all other actions
+use one state-independent binary prefix code. The alphabet consists
+of descent and 57 rejection labels
+\[
+ w=19o+d-1,\qquad 0\le o\le2,\quad 1\le d\le19.
+\]
+The orientations take \((x,a,b)\) in order as \((i,j,k)\),
+\((j,i,k)\) or \((k,i,j)\). The original six-bit witness field also
+permits seven redundant values. Let \(S_r\) be the set of labels
+passing the short-walk test at rejection site \(r\). For descent length
+\(b\) and positive label lengths \(\ell_w\), the minimum cost is
+\begin{equation}\label{eq:objective}
+  7(757\,602)+498+757\,104b+\sum_r \min_{w\in S_r}\ell_w .
+\end{equation}
+The data consist of \(2\,037\,386\) sites with \(47\,378\) distinct
+nonempty sets. Every label occurs as the only option at some site.
+Two programs reconstructed each set, one by inverting the last step
+of a walk, the other by testing its forward stopping positions.
+
+\begin{theorem}[Case records]\label{thm:coding}
+On the 498 fixed case trees, the minimum of \eqref{eq:objective}
+over binary prefix codes is \(17\,370\,718\) bits. The next assignment
+of lengths costs \(17\,371\,059\) bits, a gap of \(341\). With all
+lengths at most seven, the corresponding values are \(17\,682\,430\)
+and \(17\,683\,544\), a gap of \(1\,114\). In each problem the
+minimizing length of every symbol is unique. All costs exclude
+shared decoding tables.
+\end{theorem}
+
+This is a finite instance of one-shot variable-length source coding
+\cite[Sec.~IV-A]{LiElGamal2018}. Give sites equal mass, count descent
+as a forced output and require zero distortion, with distortion one
+for an illegal output and zero otherwise. Minimum-entropy set cover
+\cite{HalperinKarp2005,CardinalEtAl2008} has the same freedom of
+assignment with a different objective. We give two certificates of the
+optimum. One explains which simple heuristic succeeds on this instance.
+The other, in Appendix~\ref{app:prices}, proves the sharp bounds from
+a smaller collection of statistics. Appendix~\ref{app:measuring} gives
+its connection to the actual proof streams.
+
+\subsection{A nested sequence of maximum covers}
+Write \(C(U)=\card{\{r:S_r\cap U\ne\varnothing\}}\). For a fixed
+multiset of lengths \(d_1\le\cdots\le d_{57}\), put the rejection
+labels in an order \(w_1,\ldots,w_{57}\) and let \(U_k\) be the
+first \(k\). The rejection contribution in \eqref{eq:objective} is
+\begin{equation}\label{eq:profiles}
+ d_{57} C(U_{57})-\sum_{k=1}^{56}(d_{k+1}-d_k) C(U_k).
+\end{equation}
+Indeed a site first covered at position \(i\) contributes exactly
+\(d_i\) after cancellation. Consequently, if \(U_k\) maximizes
+coverage among all \(k\)-sets for every \(k\), the same order is
+optimal for \emph{every} length profile. The converse also holds if
+incomplete prefix codes are allowed. Put a single unit jump after
+\(k\) in the lengths, taking the shorter length large enough to realize
+all words. Optimality forces the \(k\)-th prefix to maximize \(C\).
+
+This is a special case of ranking by submodular functions
+\cite{ZhangEtAl2022}. A common maximizing order gives an exact
+incremental solution \cite{BernsteinEtAl2022}. Equivalently, the
+successive coverage increments majorize all legal frequency vectors.
+The \(k\) largest frequencies of any assignment sum to at most the
+maximum coverage of a \(k\)-set. Assigning each site to its first
+eligible label in a nested chain attains every bound. See also the
+discussion of nested covers in \cite{KEDEHub} and the use of
+majorization for code lengths in \cite{CicaleseVaccaro2004}.
+\lean{Pricing.Coverage.optimal} formalizes the sufficient direction
+using the sets of labels below successive length thresholds.
+
+\begin{theorem}[Simultaneous optimality]\label{thm:nested}
+On the archived forest exactly one order maximizes coverage at every
+prefix size. It is obtained by taking the label of largest marginal
+gain, breaking ties by smaller label. Assign each site to its first
+eligible label in this order. This is the unique pair of an order and
+a legal assignment minimizing cost simultaneously for every sorted
+nonnegative integer price profile on the rejection labels.
+\end{theorem}
+
+\begin{proof}
+Appendix~\ref{app:coverage} checks all maxima. At size 14 there
+are two. The greedy prefix ends in label 38 and the other set
+replaces 38 by 45. Both cover \(1\,516\,654\) sites. The unique
+maximizer at size 15 omits 45, so only the first choice extends.
+All other prefix sets are forced. Since each chosen extension
+attains the global maximum, it maximizes marginal gain too.
+
+For any fixed assignment replace \(C(U_k)\) in \eqref{eq:profiles}
+by the number of sites \emph{assigned} to labels in \(U_k\). This
+gives the exact cost by the same telescoping argument. The assigned
+count is bounded by coverage, with equality at every prefix for
+first choice. Conversely, put price six on the first \(k\) labels
+and seven on the rest. The cost is seven times the number of sites
+less the assigned count. These profiles even admit prefix codes
+reserving a six-bit word for descent. A simultaneous minimizer must
+therefore attain every maximum. Its order is forced, and at every
+prefix the assigned sites are a subset of the covered sites with the
+same cardinality. Equality of these sets forces first choice at
+each site.
+\end{proof}
+
+The quantifier over price profiles matters. For one code, several
+eligible witnesses may share a length. A second computation checked
+the maxima by strict exchanges. After removing covered sites and
+settled labels, omitting a label loses at least its exclusive
+count, and adding it gains at most its total incidence.
+These comparisons left at most six undecided labels per nontrivial
+size and 139 candidates in all. Enumeration gave the same maxima.
+
+\subsection{The two optimal depth profiles}
+For the rejection labels in greedy order, give label \(i\) weight
+\(C(U_i)-C(U_{i-1})\). Include descent with its fixed frequency.
+The preceding argument reduces optimization to ordinary binary
+prefix coding on these 58 weights. In particular the greedy assignment
+followed by Huffman coding \cite{Huffman1952} attains the unrestricted
+minimum. Greedy coverage alone would give no such guarantee without
+the prefix checks.
+
+Here is a short way to check both minima with exact integer arithmetic.
+Use a full binary tree, since removing a unary node shortens positive
+weight. Sort the weights in decreasing order and assign them to leaves
+in increasing depth by the exchange inequality. Let \(W_i\) be the
+weight remaining after the first \(i\) leaves. At one level let \(s\)
+be the number of nodes and \(d\) the remaining depth allowance. The
+minimum additional cost obeys
+\[
+ F(i,s,d)=\min_{0\le q<s}
+ \big\{ W_{i+q}+F(i+q,2(s-q),d-1)\big\}.
+\]
+The boundary \(i+s=58\) costs zero. Other states with \(d=0\), too
+many nodes or insufficient remaining capacity cost infinity. This
+partitions the trees according to the number \(q\) of leaves at the
+current depth. At the root take \(i=0,s=1\) and \(d=7\) or \(57\),
+the latter sufficient for every full binary tree with 58 leaves.
+
+\begin{table}[tb]
+\centering\small
+\caption{Solutions of the depth recurrence including pivots and markers.
+The last column gives the cost of the second-best full tree shape,
+where a shape specifies only leaf counts at each depth.}
+\label{tab:depth}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+Depth limit & \multicolumn{8}{c}{Leaves at depths 1 through 8} & Bits & Next shape \\
+\midrule
+Seven &0&1&0&3&6&0&48&0&\(17\,682\,430\)&\(17\,731\,340\)\\
+Unrestricted &0&1&0&7&2&0&16&32&\(17\,370\,718\)&\(17\,371\,774\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:depth} follows by retaining the two least values with
+distinct depth profiles at each state. Both optimum profiles are unique.
+Descent has the largest weight, exceeding even \(C(U_1)=198\,363\),
+so must occupy the two-bit word. In the unrestricted profile the
+positive jumps in \eqref{eq:profiles} are at \(7,9,25\). Each maximum
+cover at those sizes is unique. Thus the lengths are fixed label by
+label. Neither the bit patterns nor all choices between equal-length
+witnesses are forced. Appendix~\ref{app:prices} proves both exact gaps
+and gives a second proof of both minima.
+
+\subsection{An executable code}
+Put
+\[
+ G=\{16,17,18,35,36,37,56\},\quad H=G\cup\{54,55\},
+ \quad T=H\cup\{38,\ldots,53\}.
+\]
+These are \(U_7,U_9,U_{25}\). Read all fields least significant bit
+first. The descent word is \(00\). For rejection use the following
+integers in the indicated widths, in matching order on each row.
+\[
+\begin{array}{lrr}
+ \text{label }w&\text{integer}&\text{bits}\\ \hline
+ 16,17,18,35,36,37,56&1,2,5,6,9,10,13&4\\
+ 54,55&14,30&5\\
+ 38,\ldots,53&3+8(w-38)&7\\
+ 0,\ldots,15&7+8w&8\\
+ 19,\ldots,34&7+8(w-3)&8
+\end{array}
+\]
+The low pair distinguishes descent, the central labels and the
+longer words. Within the last group the next bit selects seven or
+eight bits. An eight-bit lookahead indexes a ten-bit entry containing
+\(w+64\ell_w\). The kernel checks prefix freedom and the table for each possible
+continuation in \lean{Pricing.Code.recognition}. An exterior pivot
+\(i>j\) has rank \(\binom{i-1}{2}+j-1\) from 0 to 119 and lookup
+byte \((i-1)+16(j-1)\). The two shared tables cost
+\(120\cdot8+256\cdot10=3\,520\) bits. Both code variants instantiate
+Lemma~\ref{lem:decoder}. A wrong table can spoil acceptance, but
+cannot compromise soundness.

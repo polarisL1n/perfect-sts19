@@ -1,0 +1,59 @@
+\section{Scope and conclusions}\label{sec:discussion}
+
+Kaski established the order-19 exclusion by computation. The
+author's earlier four-design proof ruled out every canonical table
+in its representation. Here we have shown in Lean why that
+refutation applies to an arbitrary perfect triple system of order 19. The user
+of the theorem needs only a block system and an order equation.
+The connection can be inspected independently of the case data.
+The separate local criterion explains why a search about a distinguished
+block reaches precisely the filtered family counted in
+Section~\ref{sec:enumeration}.
+
+There are limits to both kinds of generalization. The criterion and
+the counting formulas apply to other exterior sizes, but surviving
+seeds need not extend. A 16-bit candidate set and witnesses of lengths
+4, 6 and 8 are specific to the present exclusion. The decoder lemma
+is generic in its input convention while retaining this particular
+combinatorial search. The code bound depends on the archived trees
+and a fixed language of short-cycle tests. State-dependent codes,
+a larger witness language or a
+different pivot policy could yield shorter refutations.
+
+The first exterior block can be tested using only two-step walks in
+the three matchings. How do the obstructions interact when several
+blocks have been added? A second question concerns the cost of choosing
+a pivot. Can a search predict the kernel time for a subtree from the
+sizes of its intermediate natural numbers?
+
+\paragraph{Artifact and provenance.}
+The Hexagon deposit includes the three single-file refutations,
+the modular local results and Python verification scripts in \lean{anc/}.
+The public theorem is in \lean{PerfectSTS19.Main}. To check it without
+running the search programs, change to \lean{anc/} and run
+\lean{python -B scripts/reproduce.py --out tmp/full --jobs 2}
+with the pinned toolchain, Git and Python 3.11 or later. The first
+run downloads dependencies. See \lean{anc/guide.py} for the additional
+checks and source notices. This preprint and its supplements are
+distributed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+The baseline is traced to commit
+\texttt{a6197383764e} of Goldbach Proofs \cite{Goldbach2026}.
+
+\paragraph{Author contributions and AI assistance.}
+Weilin Qi submitted the earlier Lean proof to Goldbach Proofs under
+the account \texttt{polarisL1n} \cite{Goldbach2026}. Its commit record
+identifies GPT-6 and Codex. For the present study, Qi identified
+the independent exclusion as the research target, supplied the
+source revision and proposed the deduction combining the two frame
+theorems. GPT-6 operating through Codex and four delegated agents
+analysed the source, developed the mathematical arguments and Lean
+proofs, implemented and ran the experiments, searched the literature,
+cross-checked the results and drafted the manuscript. The certificate
+generator was reconstructed after inspection of earlier experimental
+code. Two further reviews using Gemini Neon XHigh through agy
+examined the first-block statements and the symmetry appendix. One
+suggested the chorded example, and the other led to a more explicit
+tail bound and qualifications on the group argument. These reviews were internal.
+AI generated most of the text. At submission, no human had checked
+and understood any part of this contribution. The Lean checks and
+the independent replays reported above are machine checks.

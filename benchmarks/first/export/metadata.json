@@ -1,0 +1,38 @@
+{
+  "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "module": "First.Branching",
+  "declarations": [
+    "Seed.Triple.after_exterior",
+    "Seed.Triple.mixed_flag",
+    "Seed.Triple.Flag.support",
+    "Seed.Triple.extend_iff",
+    "Seed.Triple.Flag.unique_colour",
+    "Seed.Triple.identify_other",
+    "Seed.Triple.one_or_three",
+    "Seed.Triple.pentagon_count",
+    "Seed.Triple.hexagon_count",
+    "Seed.Triple.failure_count",
+    "Seed.Triple.independent_count",
+    "Seed.Triple.extension_formula",
+    "Seed.Triple.extension_count",
+    "Seed.Triple.extension_count_16",
+    "Seed.Triple.domain_iff",
+    "Seed.Triple.domain_cases",
+    "Seed.Triple.domain_bounds",
+    "Seed.Triple.domain_16",
+    "Seed.Triple.exists_third"
+  ],
+  "threads": 1,
+  "axioms_allowed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "hard_limit": [
+    "job_commit",
+    3565158400
+  ],
+  "con_jobs": 1,
+  "bytes": 29568330,
+  "sha256": "37f68922aaab4e38198d2aafbeb018615532fecf2c0c1f33eb2af3e87be0837b"
+}

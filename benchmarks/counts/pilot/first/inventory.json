@@ -1,0 +1,43 @@
+{
+  "format": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "version": "4.36.0"
+    }
+  },
+  "sha256": "bdd4271400f71de2241c13a43e15fcad46c0815f99ecaca9fa999c41e3236455",
+  "bytes": 2221017,
+  "counts": {
+    "names": 4584,
+    "levels": 36,
+    "expressions": 30886,
+    "inductive_blocks": 64,
+    "types": 64,
+    "ctors": 72,
+    "recs": 64,
+    "def": 387,
+    "thm": 507,
+    "axiom": 3,
+    "quot": 4
+  },
+  "declarations": 1101,
+  "targets": {
+    "Counted.group00_checked": "thm",
+    "Counted.bins00": "thm",
+    "Counted.oriented00": "thm"
+  },
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "opaque": [],
+  "non_safe": []
+}

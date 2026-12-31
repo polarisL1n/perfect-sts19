@@ -1,0 +1,75 @@
+% Weilin Qi, independent research manuscript. See the disclosure at the end.
+\documentclass[a4paper,11pt]{article}
+\input{style}
+\title{Local configurations and a Lean proof of nonexistence for perfect Steiner triple systems of order 19}
+\author{Weilin Qi}
+\date{31 December 2026}
+\begin{document}
+\thispagestyle{plain}
+\begingroup
+\centering
+{\fontsize{21.6}{24.8}\selectfont\bfseries
+Local configurations and a Lean proof of\\
+nonexistence for perfect Steiner triple\\
+systems of order 19\par}
+\vspace{12pt}
+{\large Weilin Qi\par}
+\vspace{3pt}
+{\small\href{https://orcid.org/0009-0009-6580-5938}{ORCID 0009-0009-6580-5938}\par}
+\vspace{8pt}
+{\small 31 December 2026\par}
+\endgroup
+\vspace{4pt}
+\begin{abstract}
+Kaski proved computationally that no perfect Steiner triple system of order
+19 exists. We give a Lean 4 proof stated for ordinary three-element blocks.
+We extract a finite refutation from the author's earlier Lean submission
+on a Steiner four-design and prove the change of representation in both
+directions. At a distinguished block, three matchings encode all known
+incidences. We characterize the absence of short cycles there by pairwise
+Hamiltonicity, triangle freedom and distinct open neighbourhoods. We
+then count the possible first exterior blocks in terms of pentagons
+and coloured hexagons. Every uncovered pair has five to nine locally
+allowed third points at order 19. For every even exterior size
+\(m\ge 12\) we prove in Lean the exact range for each number of
+common neighbours. For even \(m\ge 18\) one seed realizes all twelve
+possibilities. A bivariate enumerator gives \(43\,576\)
+admissible third matchings for two fixed alternating matchings, in
+\(498\) classes up to colour permutation. The admissible fraction tends
+to \(\mathrm e^{-1}\) as the exterior size grows. We determine the leading
+contribution of symmetries. On the archived search trees, one ordering
+of the rejection witnesses attains maximum coverage at every cardinality.
+This explains why greedy assignment followed by Huffman coding minimizes
+the common prefix code cost here, reducing the case records from
+\(21\,080\,120\) to \(17\,370\,718\) bits. The original and two recoded
+refutations can each be checked independently of the enumeration and
+optimization arguments.
+\end{abstract}
+
+\noindent{\small\textbf{Keywords}\quad Steiner triple systems, Hamilton cycles,
+enumeration, formal verification, search certificates.}
+
+\input{introduction}
+\input{specification}
+\input{seeds}
+\input{enumeration}
+\input{verification}
+\input{coding}
+\input{experiments}
+\input{discussion}
+
+\appendix
+\input{asymptotics}
+\input{symmetry}
+\input{prices}
+\input{measuring}
+\input{coverage}
+
+\begingroup
+\small
+\raggedright
+\setlength{\bibsep}{5pt plus 1pt}
+\bibliographystyle{abbrvnat}
+\bibliography{literature}
+\endgroup
+\end{document}

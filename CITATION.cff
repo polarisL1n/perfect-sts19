@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint when using the results or proof artifacts."
+title: "Perfect Steiner triple systems of order 19 in Lean 4"
+type: software
+authors:
+  - family-names: Qi
+    given-names: Weilin
+    orcid: "https://orcid.org/0009-0009-6580-5938"
+repository-code: "https://github.com/polarisL1n/perfect-sts19"
+version: "1.0.0"
+preferred-citation:
+  type: unpublished
+  title: "Local configurations and a Lean proof of nonexistence for perfect Steiner triple systems of order 19"
+  authors:
+    - family-names: Qi
+      given-names: Weilin
+      orcid: "https://orcid.org/0009-0009-6580-5938"
+  year: 2026
+  notes: "Hexagon preprint, hexagon:2612.13171"
+  url: "https://github.com/polarisL1n/perfect-sts19/blob/main/paper/perfect-sts19.pdf"

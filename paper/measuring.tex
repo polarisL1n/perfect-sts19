@@ -1,0 +1,109 @@
+\section{From archived bits to exact code lengths}\label{app:measuring}
+
+The price argument needs only counts, whereas a verification run normally
+returns a single bit of information about a complete certificate. We
+instrument the original reader and prove that the measurements refer to
+the decisions it actually makes. A separate proof transports any legal
+choice of witnesses to an accepted word. Both proofs use the original
+short-walk predicate.
+
+\subsection{Which sites count?}
+Write a case as \((t,m,c)\), with packed table \(t\), mask \(m\) and
+stream \(c\). The instrumented reader also returns counts of pivots and
+descents, and a list of occurrences \((t,i,j,k)\) at which the checker
+accepted a rejection. A pair of nested inductions, first on tree fuel
+and then on candidate fuel, proves
+\[
+ \operatorname{rem}(\operatorname{run}(n,t,m,c))
+   =\operatorname{verify}(n,t,m,c).
+\]
+This is \lean{Counted.run_eq}. It includes failure and zero fuel.
+Each occurrence retains the table at that point in the traversal.
+We concatenate lists in traversal order and index by position.
+Equal table entries in two branches therefore contribute twice.
+The label \(w\) is available at this index precisely when
+\lean{Sts19.block} returns true on the five arguments \(t,i,j,k,w\).
+
+The input object is a binary tree of 498 records. An internal node
+adds the counters and concatenates the two lists. Successful reading
+requires remainder one in every record. A separate test verifies the
+border bits. These facts give acceptance by the old reader, including
+its border condition, and hence the corresponding 498 exclusions.
+The identity of the input literals with the earlier source is
+independently checkable by comparing the three integers in each record.
+The Lean theorem refers to those explicit integers.
+
+\subsection{Checking the marginal counts}
+Let \(B=2^{22}\). Write \(M(S)=\sum_{w\in S}B^w\). At a site with
+option set \(S\), one mask \(M(S)\) suffices to form six consecutive
+blocks of 57 indicator digits. They encode, in order,
+\begin{enumerate}
+\item the available labels \(S\),
+\item \(S\) if \(S\) is a singleton, and the empty set otherwise,
+\item the analogous singleton test on \(S\cap H\),
+\item for each of \(U=H,T,F\), the set \(S\) if \(S\cap U\) is empty,
+and the empty set otherwise.
+\end{enumerate}
+For example, the digit for \(w\) in the block for \(U=F\) contributes
+to \(a_w(F)\). Seven additional digits record intersection with
+\(F,F\cup\{55\},G,F\cup\{55,56\},H,T\) and nonemptiness of \(S\).
+This gives \(349\) digits. A separate 64-digit number counts the
+possible intersections with \(F\) in Table~\ref{tab:cap}.
+
+Each digit receives at most one unit per site. Since \(R<B\), addition
+never carries between digits. The Lean proof identifies the selected
+digits of an integer sum with the cardinalities in the price argument.
+It also checks that the number of nonempty option sets is \(R\).
+No computation of the number of \emph{distinct} masks is needed here.
+To keep the number of live expressions small, we cut each occurrence
+list into contiguous slices and check a proposed sum for each slice
+by kernel reduction. The concatenation lemma uses
+\(\operatorname{take}_k(x)\mathbin{+\!+}\operatorname{drop}_k(x)=x\).
+The last slice is the entire remaining suffix. Thus the slice boundaries
+and proposed totals are free choices of the generator.
+
+\subsection{Realizing the charged length}
+For a successful segment let \(z\) be its input and \(u\) its unread
+suffix. Its length \(d\) satisfies \(\lfloor z/2^d\rfloor=u\).
+We strengthen the induction hypothesis to allow \emph{any} prescribed
+nonzero suffix in the new stream. If a segment contains \(p\) pivots,
+\(a\) descents and the rejection list \(I\), the two lengths are
+\[
+ d_{\rm old}=8p+a+7\card I,\qquad
+ d_{\rm new}=7p+2a+\sum_{r\in I}\ell_{w_r}.
+\]
+The old reader can inspect either ordering of a pivot pair. We check
+that every archived pivot has its larger endpoint first. The guarded
+reader agrees with the instrumented one whenever this extra check
+succeeds. The 120 valid pairs have distinct indices below 128.
+
+The proof of \lean{Counted.transport} constructs a word for the
+second part of a concatenation first. That word is nonzero, because
+its prescribed suffix is nonzero. Use it as the suffix for the first
+part. Shifting twice adds the lengths, and agreement on the suffix
+allows the second part to run. At a rejection, the given witness
+passes the original test. At a descent the induction hypothesis
+applies to the same extended board. The table lemmas lift from finite
+windows to arbitrary continuations because only the low seven or eight
+bits determine an action. Swapping two labels changes the witness
+returned by the table but leaves the consumed length of each word
+unchanged.
+
+With suffix one the shift identity says precisely \(2^d\le z<2^{d+1}\).
+Thus the complete word has \(d+1\) bits, including its marker.
+The predicate \lean{Counted.Recoded} records acceptance of the old
+and new streams on the same boards and adds these exact bit lengths
+over the batch. The universal lower bounds concern the fixed traversal.
+They make no assertion about an arbitrary accepted word obtained by
+changing a pivot, a branch or the decoder's grammar.
+
+\paragraph{Closed results.}
+The final Lean module imports all 498 records and supplies the
+measurements to the general lemmas. In the namespace \lean{Counted},
+\lean{archive_reads} proves acceptance and the three traversal totals.
+The theorems \lean{archive_optimum} and \lean{archive_capped} quantify
+over every prefix code in their respective models and every legal
+choice function on the recorded occurrences. Finally
+\lean{archive_words} proves the existence of accepted words on the
+same input boards at all four costs of Theorem~\ref{thm:coding}.
+These conclusions have no external counting hypotheses.

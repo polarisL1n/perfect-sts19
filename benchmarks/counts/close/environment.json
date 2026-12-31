@@ -1,0 +1,9 @@
+{
+  "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "started": "2026-12-31T08:09:39.103+00:00",
+  "jobs": 1,
+  "lean_threads": 1,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.14",
+  "psutil": "7.2.2"
+}

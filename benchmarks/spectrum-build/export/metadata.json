@@ -1,0 +1,47 @@
+{
+  "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "module": "Sharp.Result",
+  "declarations": [
+    "MatchingPair.puncture",
+    "Seed.Triple.Star.step_inv",
+    "Seed.Triple.Star.size",
+    "Seed.Triple.Star.hamilton",
+    "Seed.Triple.Star.triangle",
+    "Seed.Triple.Star.twins",
+    "Seed.Triple.Star.admissible",
+    "Seed.Triple.domain_paths",
+    "Seed.Triple.Star.domain_preimage",
+    "Seed.Triple.Star.shared_count",
+    "Seed.Triple.Star.expand",
+    "Seed.Triple.Star.grow",
+    "Seed.Triple.Star.grow_joint",
+    "Seed.Triple.Demo.seed_sound",
+    "Seed.Triple.Demo.checked",
+    "Seed.Triple.Demo.all_12",
+    "Seed.Triple.Demo.all_14",
+    "Seed.Triple.Demo.all_16",
+    "Seed.Triple.Demo.all_18",
+    "Seed.Triple.Demo.all_20",
+    "Seed.Triple.Demo.all_22",
+    "Seed.Triple.Demo.all_24",
+    "Seed.Triple.Demo.all_26",
+    "Seed.Triple.joint_even",
+    "Seed.Triple.full_even",
+    "Seed.Triple.attainable",
+    "Seed.Triple.defect_iff",
+    "Seed.Triple.spectrum"
+  ],
+  "threads": 1,
+  "axioms_allowed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "hard_limit": [
+    "job_commit",
+    3565158400
+  ],
+  "con_jobs": 1,
+  "bytes": 30895925,
+  "sha256": "1f44eff3fbef72ba84a4af86048e45ed53f976e0f9c7dc0cf8bc758c5fd60674"
+}

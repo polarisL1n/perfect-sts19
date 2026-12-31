@@ -1,0 +1,8 @@
+{
+  "modules": 50,
+  "wall_s": 6617.703,
+  "cpu_s_sample": 19240.75,
+  "max_process_rss_bytes": 1893613568,
+  "peak_sum_sampled_rss_bytes": 5387231232,
+  "ended": "2026-12-31T08:06:23.305+00:00"
+}

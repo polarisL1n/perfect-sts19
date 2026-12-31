@@ -1,0 +1,82 @@
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=31mm,top=28mm,bottom=29mm,headheight=22pt,headsep=13pt,footskip=23pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+\usepackage[scaled=.96]{inconsolata}
+\usepackage{microtype}
+\usepackage{booktabs,array}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{url}
+\usepackage{hyperref}
+\definecolor{Ink}{HTML}{152F43}
+\definecolor{Link}{HTML}{15576A}
+\definecolor{Blue}{HTML}{235B86}
+\definecolor{Rust}{HTML}{B04726}
+\definecolor{Teal}{HTML}{117469}
+\definecolor{Slate}{HTML}{47616E}
+\definecolor{Pale}{HTML}{DCE5E9}
+\hypersetup{colorlinks=true,linkcolor=Link,citecolor=Link,urlcolor=Link,
+  pdftitle={Local configurations and a Lean proof of nonexistence for perfect Steiner triple systems of order 19},
+  pdfauthor={Weilin Qi},
+  pdfsubject={Combinatorial designs, exact enumeration and kernel-checked finite search},
+  pdfkeywords={Steiner triple system, Lean 4, Hamilton cycle, proof certificate}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\urlstyle{same}
+\Urlmuskip=0mu plus 1.8mu
+\providecommand{\doi}[1]{\href{https://doi.org/#1}{\textsc{doi}\,{\small\nolinkurl{#1}}}}
+\providecommand{\eprint}[1]{\url{#1}}
+\captionsetup{font=small,labelfont=bf,labelsep=period,margin=5mm,skip=6pt}
+\setlist{nosep,leftmargin=1.6em,topsep=4pt}
+\setlength{\parindent}{1.28em}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.10}
+\setlength{\tabcolsep}{6pt}
+\setlength{\textfloatsep}{14pt plus 3pt minus 2pt}
+\setlength{\intextsep}{13pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{.86}
+\renewcommand{\bottomfraction}{.68}
+\renewcommand{\textfraction}{.11}
+\renewcommand{\floatpagefraction}{.72}
+\raggedbottom
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\allowdisplaybreaks[1]
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{Slate}\textsc{Weilin Qi}}
+\fancyhead[R]{\footnotesize\color{Slate}Perfect Steiner triple systems of order 19}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Pale}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\sectionmark}[1]{}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\lean}[1]{\textup{\texttt{\detokenize{#1}}}}
+\newcommand{\STS}{\operatorname{STS}}
+\newcommand{\mc}[1]{\mathcal{#1}}
+\newcommand{\card}[1]{\lvert#1\rvert}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\sym}{\mathsf{Sym}}
+\newcommand{\defeq}{\mathrel{\vcentcolon=}}
+\newcommand{\proofdecl}[1]{\par\smallskip\noindent{\small\color{Link}\lean{#1}}\par\smallskip}
+\newcommand{\kw}[1]{\textsf{\bfseries #1}}

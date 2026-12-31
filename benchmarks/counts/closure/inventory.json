@@ -1,0 +1,51 @@
+{
+  "format": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "version": "4.36.0"
+    }
+  },
+  "sha256": "8fbcaba4d464324323c55eb5f98fb8e3d4cdf667a4c57b49631af2c1e55acfb2",
+  "bytes": 58147233,
+  "counts": {
+    "names": 56836,
+    "levels": 150,
+    "expressions": 800111,
+    "inductive_blocks": 308,
+    "types": 308,
+    "ctors": 365,
+    "recs": 310,
+    "def": 2872,
+    "thm": 13678,
+    "axiom": 3,
+    "quot": 4,
+    "opaque": 2
+  },
+  "declarations": 17542,
+  "targets": {
+    "Counted.archive_reads": "thm",
+    "Counted.archive_ledger": "thm",
+    "Counted.archive_optimum": "thm",
+    "Counted.archive_capped": "thm",
+    "Counted.archive_original_charge": "thm",
+    "Counted.archive_order": "thm",
+    "Counted.archive_words": "thm"
+  },
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "opaque": [
+    "Lean.opaqueId",
+    "String.Internal.append"
+  ],
+  "non_safe": []
+}

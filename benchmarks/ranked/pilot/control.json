@@ -1,0 +1,11 @@
+{
+  "positive": "Counted.part125_0",
+  "occurrences": 830,
+  "modification": "exclusive or with 1 on the expected output integer",
+  "message_excerpt": [
+    "Counted/Bad.lean:9:18269: error: Tactic `decide` proved that the proposition",
+    "  Ranked.matrix (List.take 830 (List.drop 0 (evaluate data125).sites)) =",
+    "is false"
+  ],
+  "cap_mib": 2100
+}

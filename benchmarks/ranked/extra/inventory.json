@@ -1,0 +1,55 @@
+{
+  "format": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "version": "4.36.0"
+    }
+  },
+  "sha256": "3ebfeaa4ea0c40f84ae4a6541efff9b2da5741c97b6b7c8601e447d06e9684d2",
+  "bytes": 33295941,
+  "counts": {
+    "names": 46384,
+    "levels": 151,
+    "expressions": 581809,
+    "inductive_blocks": 300,
+    "types": 300,
+    "ctors": 359,
+    "recs": 302,
+    "quot": 4,
+    "def": 2383,
+    "thm": 4489,
+    "axiom": 3,
+    "opaque": 2
+  },
+  "declarations": 7842,
+  "targets": {
+    "Counted.Ranked.Certificate.weighted": "thm",
+    "Counted.Ranked.Certificate.bound": "thm",
+    "Counted.Ranked.count_cell": "thm",
+    "Counted.Ranked.count_single": "thm",
+    "Counted.Ranked.middle_unique": "thm",
+    "Counted.Ranked.only_tie": "thm",
+    "Counted.Ranked.nested_unique": "thm",
+    "Counted.Ranked.unique_majorant": "thm",
+    "Counted.Ranked.profile_iff": "thm",
+    "Counted.Ranked.unique_profile": "thm",
+    "Counted.Ranked.classify": "thm"
+  },
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "opaque": [
+    "Lean.opaqueId",
+    "String.Internal.append"
+  ],
+  "non_safe": []
+}

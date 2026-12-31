@@ -1,0 +1,169 @@
+\subsection{Adding the first exterior block}\label{sec:first}
+
+How much does the test strengthen when one more block is known?
+Suppose the seed is admissible. Write \(ix=M_i(x)\) and compose
+from right to left. A three-set \(T\subseteq X\) repeats no pair if
+and only if it is independent in \(H\). Call such a set \emph{allowed}
+if the enlarged partial system still has no short cycle. For \(x\in X\)
+and \(\{a,b,c\}=D\) put
+\[
+ T(x,a)=\{x,abx,acx\}.
+\]
+We call \((x,a)\) a \emph{flag} of this three-set, anchored at \(x\).
+The order of \(b,c\) does not matter.
+
+\begin{lemma}\label{lem:flag}
+An independent triple fails the test precisely when it has a flag.
+Every new short cycle then has length six.
+\end{lemma}
+\begin{proof}
+A pair can gain a link edge only if exactly one of its points belongs
+to \(T\). Write \(T=\{x,y,z\}\) with \(x\) that point. A new cycle
+uses the new edge \(yz\), so the old path between its ends has odd length.
+If the partner of \(x\) is exterior, the old graph is bipartite with
+\(y,z\) on the same side. This leaves only a centre \(a\) as partner.
+
+The path now begins and ends with an \(a\)-link edge. An edge \(yz\)
+of colour \(a\) would violate independence. The only two old
+\(x\)-link edges are \(b\) to \(bx\) and \(c\) to \(cx\).
+Accordingly the path, up to reversal, is
+\[
+ y,\quad bx,\quad b,\quad c,\quad cx,\quad z.
+\]
+This forces \(y=abx\) and \(z=acx\). Conversely these equations give
+the path, with distinct vertices by disjointness of the matchings
+and independence of \(T\). The resulting 6-cycle is short.
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\input{figures/flags}
+\caption{The edge \(yz\) closes a cycle in the link at \(x,a\) (left).
+In \(H\), a pentagon can make the proposed triple dependent (middle).
+A hexagon with equal colours on opposite edges gives three flags on
+the same triple (right). Dark vertices belong to the proposed triple.
+Here \(u=bx=ay\), \(v=cx=az\) and \(w=cy=bz\) in the right panel.}
+\label{fig:flags}
+\end{figure}
+
+\begin{theorem}[First-block count]\label{thm:first}
+Let \(p\) count simple 5-cycles in \(H\) and \(r\) count simple 6-cycles
+whose opposite edges have the same colour. Count unoriented cycles,
+allowing chords. The number of allowed triples is
+\begin{equation}\label{eq:first}
+ N=\frac{m(m-2)(m-10)}6+2p+4r.
+\end{equation}
+\end{theorem}
+\begin{proof}
+The number of independent triples is
+\(\binom m3-(3m/2)(m-2)+3m\).
+Indeed, after subtracting at each edge we restore the triples containing
+two edges once, and there are no triangles. We count the distinct
+independent triples hit by the \(3m\) flags.
+
+\emph{Lost flags.} Put \(u=bx=ay\) and \(v=cx=az\), as in
+Figure~\ref{fig:flags}. The pairs \(xy,xz\) are nonedges by triangle
+freedom. If \(yz\) is an edge, its colour is \(b\) or \(c\). With
+colour \(b\) we obtain the pentagon \(x,u,y,z,v,x\) with colours
+\(b,a,b,a,c\). Interchanging \(b,c\) covers the other case.
+Every properly three-edge-coloured pentagon has colour multiplicities
+\(2,2,1\). Starting at either end of its uniquely coloured edge and
+traversing that edge last recovers just such a flag. Thus \(2p\)
+flags are lost.
+
+\emph{Repeated flags.} At a given anchor a triple has at most one
+flag. For if colours \(a,b\) both work, \(abx=bax\) would give an
+alternating square. The other identification gives \(abx=bcx\) and
+\(acx=bax\), so \(babx=abax=cx\). The two directions along a
+Hamilton cycle of length \(m\ge8\) cannot meet after three steps.
+
+Suppose the independent triple above also has a flag at \(y\), of
+colour \(d\). Both \(dx,dz\) must be neighbours of \(y\).
+If \(d=a\), then \(y\) has the same neighbours \(u,v,ax\) as \(x\).
+If \(d=c\), then \(cx=v=by\), since \(ay=u\) and \(cy\ne cx\).
+This forces \(cz=ay=u\), making \(u,v\) open twins with neighbours
+\(x,y,z\). Both cases are impossible. Thus \(d=b\), and \(bx=ay\)
+forces \(bz=cy\). The latter equality gives a third flag at \(z\),
+of colour \(c\).
+
+We have obtained a hexagon \(x,u,y,cy,z,v,x\) with successive colours
+\(b,a,c,b,a,c\). Its intermediate vertices lie outside the triple
+and are pairwise distinct by proper colouring. Conversely, either
+alternating vertex class of such a hexagon is independent by triangle
+freedom and has three flags. The flags determine the three intermediate
+vertices, hence the cycle. There are exactly \(2r\) triples of
+multiplicity three. All other hits have multiplicity one. Subtracting
+\(3m-2p-4r\) from the independent count gives~\eqref{eq:first}.
+\end{proof}
+
+\begin{example}
+For \(m=10\) alternate \(a,b\) on the cycle \(0,1,\ldots,9,0\)
+and take \(cx=x+5\pmod{10}\). The three pairs of colours are
+Hamiltonian and the cubic graph is bipartite with no open twins.
+There are five relevant hexagons, obtained by rotating
+\((0,1,2,7,6,5)\). Each has a chord, here \(1,6\).
+Indeed such a hexagon uses two diameters, and its other four edges
+give two opposite paths of length two along the rim. Thus \(p=0\),
+\(r=5\) and \(N=20\). Counting only induced hexagons would give zero.
+\end{example}
+
+\subsection{How much must the search branch?}\label{sec:branch}
+
+\begin{theorem}\label{thm:branch}
+For an uncovered pair \(y,z\), let \(s\) be its number of common
+neighbours in \(H\). The number of allowed third points lies in
+\[
+ \begin{array}{c@{\qquad}ccc}
+ \toprule
+ s&0&1&2\\
+ \midrule
+ \text{range}&[m-11,m-8]&[m-11,m-7]&[m-10,m-8]\\
+ \bottomrule
+ \end{array}
+\]
+In particular every pair has an allowed extension when \(m\ge12\).
+At order 19 the first choice has between five and nine possibilities,
+regardless of the pair selected.
+\end{theorem}
+\begin{proof}
+Open twins are absent, so \(s\le2\). There are \(m-8+s\) candidates
+before the cycle test. An endpoint flag uses a common neighbour for
+its two-step path to the other endpoint. This gives at most \(2s\)
+failures. For a flag of colour \(a\) anchored at the new vertex,
+that vertex is either \(b(ay)=c(az)\) or \(c(ay)=b(az)\).
+Both equalities together would give an alternating square. Thus at
+most three further candidates fail, proving the case \(s=0\).
+
+If \(ay=bz=u\), a new-vertex flag of colour \(a\) forces the new
+vertex to be \(cu\), since \(bu=z\) is unavailable. Colour \(b\)
+forces the same vertex. These two colours cannot both work at that
+anchor. At most two further candidates fail when \(s=1\).
+
+For \(s=2\) we can write \(ay=bz=u\), \(by=cz=v\) after relabelling.
+Indeed the two ordered pairs of colours have different first and
+different second entries, and a reversal would give an alternating
+square. A new-vertex flag of colour \(b\) would force \(cu=av\),
+making \(u,v\) open twins. Colours \(a,c\) can only give \(cu,av\)
+respectively. These are already hit by endpoint flags \(T(y,c)\)
+and \(T(z,a)\). Both are candidates by triangle freedom and they
+are distinct by the same twin argument. Hence at least two and at
+most four of the \(m-6\) candidates fail.
+\end{proof}
+
+The Lean development uses closed supports also after adding a block.
+In the namespace \lean{Seed.Triple}, \lean{extend_iff} proves
+Lemma~\ref{lem:flag} in this language. The directed counts \(P,R\)
+used by \lean{extension_formula} record a starting vertex and three
+ordered colours. The tours above give \(P=2p\) and \(R=12r\).
+Lean proves \(6N+18m=m((m-4)(m-8)+6)+6P+2R\), avoiding a negative
+term at \(m=8\). The bounds are \lean{domain_cases} and
+\lean{domain_16}. The interpretation of the directed counts as
+unoriented cycles is the argument in the proof above.
+
+In the \(498\) representatives counted below, each graph has \(272\)
+independent triples. Exactly \(17\,746\) of the \(135\,456\) proposals
+have one flag and \(604\) have three. The \(117\,106\) allowed choices
+range from \(226\) to \(248\) per seed. All six endpoints of the
+three intervals in Theorem~\ref{thm:branch} occur. These are direct
+computations on fixed vertex sets, without quotienting the choices
+by the automorphism group of a seed.

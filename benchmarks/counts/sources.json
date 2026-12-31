@@ -1,0 +1,1908 @@
+{
+  "summary": {
+    "handwritten": {
+      "modules": 17,
+      "bytes": 81638,
+      "lines": 2118,
+      "kernel_decisions": 20,
+      "axiom_reports": 17
+    },
+    "generated": {
+      "modules": 147,
+      "bytes": 12059200,
+      "lines": 10132,
+      "kernel_decisions": 4048,
+      "axiom_reports": 147
+    }
+  },
+  "modules": {
+    "Scan": {
+      "sha256": "31d8c20d2cccc9a177b6726fd7b3d0f7b598d346afc891be4cfb865acc641496",
+      "bytes": 9606,
+      "lines": 227,
+      "imports": [
+        "Init"
+      ],
+      "kernel_decisions": 0,
+      "axiom_reports": 0
+    },
+    "Shard00": {
+      "sha256": "4926543de48d05b737fcbe29c4132e975597d3740af04f1fbd13076578ff324a",
+      "bytes": 256984,
+      "lines": 119,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 62,
+      "axiom_reports": 1
+    },
+    "Shard01": {
+      "sha256": "362a1cf34b18ea05ee51c2a2886b2dac101411f43c40ccb8c9c3796aa888c9ef",
+      "bytes": 256771,
+      "lines": 119,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 62,
+      "axiom_reports": 1
+    },
+    "Shard02": {
+      "sha256": "efcd75ed540905dac50faaf10fbe7cee4e14faf3fccf8590eeff0af295f5f4ae",
+      "bytes": 253825,
+      "lines": 118,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 61,
+      "axiom_reports": 1
+    },
+    "Shard03": {
+      "sha256": "430bf2e11427cfa1ec3d4c2ace972d26f80a5b98a5c253468e77b716d0cabd77",
+      "bytes": 253041,
+      "lines": 118,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 61,
+      "axiom_reports": 1
+    },
+    "Shard04": {
+      "sha256": "c84226fa67ca3929ce3215bd54b90d98c61f3e89c8f85afc746c9461da9c3947",
+      "bytes": 252401,
+      "lines": 118,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 61,
+      "axiom_reports": 1
+    },
+    "Shard05": {
+      "sha256": "54baf9a01bfa15b3db7641523d9cf703cd4ad348b7eae1b17d7f9b25633e6b0a",
+      "bytes": 251704,
+      "lines": 118,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 61,
+      "axiom_reports": 1
+    },
+    "Shard06": {
+      "sha256": "58bf058cc6b17cb37157e1434e8c63ca5dcc4bc8168a0ecfaa1adb7caad39665",
+      "bytes": 249142,
+      "lines": 117,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 60,
+      "axiom_reports": 1
+    },
+    "Shard07": {
+      "sha256": "d96107f1ed398fd71dfad230f7abd1f59db013f4410f6b6095b19fb979e52877",
+      "bytes": 248871,
+      "lines": 117,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 60,
+      "axiom_reports": 1
+    },
+    "Shard08": {
+      "sha256": "1b9145642f85471388f48b885fecd94ceb46c7f77930c2c01b3637e1a03ba6b7",
+      "bytes": 248663,
+      "lines": 117,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 60,
+      "axiom_reports": 1
+    },
+    "Shard09": {
+      "sha256": "d26b56daeaf284ff5bd25884dd85cf7c8d02daa8a3b36684087004e131ec3313",
+      "bytes": 247887,
+      "lines": 117,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 60,
+      "axiom_reports": 1
+    },
+    "Shard10": {
+      "sha256": "098cf92e7ccbda87c3fc751b14d2f37b5e25a8c7f3dfbed42d3a65ed259027a9",
+      "bytes": 247835,
+      "lines": 117,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 60,
+      "axiom_reports": 1
+    },
+    "Shard11": {
+      "sha256": "3e298fd2586ec2bd7da3b9b71df4778f4dcf762f3819497ee79f84ffac085e7c",
+      "bytes": 247642,
+      "lines": 117,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 60,
+      "axiom_reports": 1
+    },
+    "Shard12": {
+      "sha256": "4cbdf582ca6e2975b3b84610cf0656c79738ed6cb93025a840a316f96122b103",
+      "bytes": 249582,
+      "lines": 118,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 61,
+      "axiom_reports": 1
+    },
+    "Shard13": {
+      "sha256": "a3152cf8c35962d6ec30d0340a2032c9617020e8128ae1027191e31dfd54dd34",
+      "bytes": 249433,
+      "lines": 118,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 61,
+      "axiom_reports": 1
+    },
+    "Shard14": {
+      "sha256": "42b5e2aede1c3e8dafcc4e44431417804385d2a97569b306748b24f98f8c0ff1",
+      "bytes": 247157,
+      "lines": 117,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 60,
+      "axiom_reports": 1
+    },
+    "Shard15": {
+      "sha256": "6611e931859c55d5de9e78f305eddafc27b46230629850e966ac85d631fd2134",
+      "bytes": 249128,
+      "lines": 118,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 61,
+      "axiom_reports": 1
+    },
+    "Shard16": {
+      "sha256": "b65e10838260db47dcf54bb67335bb31930cd72a944280889a26f279e9655091",
+      "bytes": 246860,
+      "lines": 117,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 60,
+      "axiom_reports": 1
+    },
+    "Shard17": {
+      "sha256": "f9f16f99b175ec4f83f6b08370925ae0af80656ff8c14e730305c00c4cbe8089",
+      "bytes": 248808,
+      "lines": 118,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 61,
+      "axiom_reports": 1
+    },
+    "Shard18": {
+      "sha256": "a542ad41d465957a3862f28992e30389434f9ddc7e917001e1c4db9d18a49b54",
+      "bytes": 231682,
+      "lines": 109,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 56,
+      "axiom_reports": 1
+    },
+    "Shard19": {
+      "sha256": "e340a157dc7ceb71453f069dc9641b59a73e2fe2b39e0d307f6d2e18ddfb01c6",
+      "bytes": 233454,
+      "lines": 110,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 57,
+      "axiom_reports": 1
+    },
+    "Shard20": {
+      "sha256": "a7f04cc0a650c1e2efb9acd3919a63ff9175318797cccbcd146ca44e1c6e00d6",
+      "bytes": 233493,
+      "lines": 110,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 57,
+      "axiom_reports": 1
+    },
+    "Shard21": {
+      "sha256": "eb8fbedc9ecc0e38dac428ae407be70996f516750b25f8d8fdf3f070b432b95d",
+      "bytes": 231469,
+      "lines": 109,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 56,
+      "axiom_reports": 1
+    },
+    "Shard22": {
+      "sha256": "81f341ca5e3acf17a7ff95e7e24eae5070026c8ecbc1dea208a753e47ca4451f",
+      "bytes": 229304,
+      "lines": 108,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 55,
+      "axiom_reports": 1
+    },
+    "Shard23": {
+      "sha256": "567c14be5461cde20f905b65e15acff08117a7f01c1bb036a91586c0bb29df52",
+      "bytes": 229303,
+      "lines": 108,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 55,
+      "axiom_reports": 1
+    },
+    "Shard24": {
+      "sha256": "154e4d5cd4d2ce0aef62bb761d19e0a512ecdfda3ea3f6becd9943684a7f07fb",
+      "bytes": 231145,
+      "lines": 109,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 56,
+      "axiom_reports": 1
+    },
+    "Shard25": {
+      "sha256": "db60d0c7cd41330fef226abc275cd8621c2bac29ba01c9b287a16e0b07aadde0",
+      "bytes": 231118,
+      "lines": 109,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 56,
+      "axiom_reports": 1
+    },
+    "Shard26": {
+      "sha256": "b4fc8a70359211b16a48307590339d728364b379f27e61feeab039d89ad980a2",
+      "bytes": 231006,
+      "lines": 109,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 56,
+      "axiom_reports": 1
+    },
+    "Shard27": {
+      "sha256": "adcbc992246d235ef87df23d2e7fb1d7a6615b1597292c72216a613c5a4b25d8",
+      "bytes": 230902,
+      "lines": 109,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 56,
+      "axiom_reports": 1
+    },
+    "Shard28": {
+      "sha256": "309142d747dfa03e76b3428aeb7ad9c274175b98dd2c2e00a80dc4dffa22bdbc",
+      "bytes": 232840,
+      "lines": 110,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 57,
+      "axiom_reports": 1
+    },
+    "Shard29": {
+      "sha256": "c8c0b6381f28c75226a69129c8ed282dbef9de4b31df0a54aea1f129b41ca6eb",
+      "bytes": 232767,
+      "lines": 110,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 57,
+      "axiom_reports": 1
+    },
+    "Shard30": {
+      "sha256": "ea364ddf0cedb956932877a521e0a0135726704e59367978185ea94cd4db9e9d",
+      "bytes": 230682,
+      "lines": 109,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 56,
+      "axiom_reports": 1
+    },
+    "Shard31": {
+      "sha256": "98f2669e95049d0ac1b13387c70a158e773b071e9208e5dd1876b0c092e97408",
+      "bytes": 232678,
+      "lines": 110,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 57,
+      "axiom_reports": 1
+    },
+    "Shard32": {
+      "sha256": "bff7423b8946bd6d15906715fea082959d861df0e734714955c2d8bf5ee6acc1",
+      "bytes": 230469,
+      "lines": 109,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 56,
+      "axiom_reports": 1
+    },
+    "Shard33": {
+      "sha256": "a860fd5863ae6824d76c789aeb14bb2b7390ab6799aa30b5055ae108d1ed2608",
+      "bytes": 232491,
+      "lines": 110,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 57,
+      "axiom_reports": 1
+    },
+    "Shard34": {
+      "sha256": "aa17d3381eba51b4044205267c5a1eabea543f3f3326e0b947023b0141208060",
+      "bytes": 232469,
+      "lines": 110,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 57,
+      "axiom_reports": 1
+    },
+    "Shard35": {
+      "sha256": "f6049f8dc0a921d0124c54d99d5bde0acc9e66abebc780d922e7cf58c2ce3223",
+      "bytes": 232417,
+      "lines": 110,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 57,
+      "axiom_reports": 1
+    },
+    "Shard36": {
+      "sha256": "3ccb8c43a397434a4fbd2cce435e38ee8b071cf20867cbba57dda35f3a00c882",
+      "bytes": 232326,
+      "lines": 110,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 57,
+      "axiom_reports": 1
+    },
+    "Shard37": {
+      "sha256": "fe648466dacd3c213cf336a139d5ed074786ced41273930264ad47af04ffb698",
+      "bytes": 232225,
+      "lines": 110,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 57,
+      "axiom_reports": 1
+    },
+    "Shard38": {
+      "sha256": "cecd84dc468718b3dfca20f899a4789a1af65d2c63b33843e578ceb6c1ecb395",
+      "bytes": 232231,
+      "lines": 110,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 57,
+      "axiom_reports": 1
+    },
+    "Shard39": {
+      "sha256": "98a69c153284fb009457849bc78e576c746af23f9be67f823e67b55c64f7f751",
+      "bytes": 232225,
+      "lines": 110,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 57,
+      "axiom_reports": 1
+    },
+    "Shard40": {
+      "sha256": "fa3a6d2fa2f758e486c38bd9276baa24554610f7db550d4be8bc1fead210d4a5",
+      "bytes": 232143,
+      "lines": 110,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 57,
+      "axiom_reports": 1
+    },
+    "Shard41": {
+      "sha256": "17abfbc2826bc7234800ef8dfbe5febf20ba1a6cc9f1eb615e12b4003b3414e9",
+      "bytes": 232147,
+      "lines": 110,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 57,
+      "axiom_reports": 1
+    },
+    "Shard42": {
+      "sha256": "3859b5802b3c1d5347e73fd94c91f356bf98e645016c656d8a4e23ca1470f652",
+      "bytes": 234252,
+      "lines": 111,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 58,
+      "axiom_reports": 1
+    },
+    "Shard43": {
+      "sha256": "e716718fafac7223603fd01bce41e2aec5faf023629d75ff312a906da28d0b51",
+      "bytes": 232140,
+      "lines": 110,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 57,
+      "axiom_reports": 1
+    },
+    "Shard44": {
+      "sha256": "4c47f7c1c13c2693ce29a5a156a694cbbaf4b282aa37682c15087a7272ed0bd4",
+      "bytes": 232118,
+      "lines": 110,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 57,
+      "axiom_reports": 1
+    },
+    "Shard45": {
+      "sha256": "cb260efd00b6567e9338f11c7a5599fccc275fee471a90fb3174d1e923a00a02",
+      "bytes": 232127,
+      "lines": 110,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 57,
+      "axiom_reports": 1
+    },
+    "Shard46": {
+      "sha256": "8b132ee9af8074f19b0f1ff637a93e66adbb58ec86cb75c1f1d784a6d1d40e5a",
+      "bytes": 232072,
+      "lines": 110,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 57,
+      "axiom_reports": 1
+    },
+    "Shard47": {
+      "sha256": "76a425a35f7179254727dfeb6e3fb0c4c19d3c66f8e91114f067d36e81a07e50",
+      "bytes": 231997,
+      "lines": 110,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 57,
+      "axiom_reports": 1
+    },
+    "Archive": {
+      "sha256": "cbabc6ac91e1556a03ce5f4aa55bcd49edc2a74dc60f9061f866c6919cd3ec5e",
+      "bytes": 5485,
+      "lines": 60,
+      "imports": [
+        "Counted.Shard00",
+        "Counted.Shard01",
+        "Counted.Shard02",
+        "Counted.Shard03",
+        "Counted.Shard04",
+        "Counted.Shard05",
+        "Counted.Shard06",
+        "Counted.Shard07",
+        "Counted.Shard08",
+        "Counted.Shard09",
+        "Counted.Shard10",
+        "Counted.Shard11",
+        "Counted.Shard12",
+        "Counted.Shard13",
+        "Counted.Shard14",
+        "Counted.Shard15",
+        "Counted.Shard16",
+        "Counted.Shard17",
+        "Counted.Shard18",
+        "Counted.Shard19",
+        "Counted.Shard20",
+        "Counted.Shard21",
+        "Counted.Shard22",
+        "Counted.Shard23",
+        "Counted.Shard24",
+        "Counted.Shard25",
+        "Counted.Shard26",
+        "Counted.Shard27",
+        "Counted.Shard28",
+        "Counted.Shard29",
+        "Counted.Shard30",
+        "Counted.Shard31",
+        "Counted.Shard32",
+        "Counted.Shard33",
+        "Counted.Shard34",
+        "Counted.Shard35",
+        "Counted.Shard36",
+        "Counted.Shard37",
+        "Counted.Shard38",
+        "Counted.Shard39",
+        "Counted.Shard40",
+        "Counted.Shard41",
+        "Counted.Shard42",
+        "Counted.Shard43",
+        "Counted.Shard44",
+        "Counted.Shard45",
+        "Counted.Shard46",
+        "Counted.Shard47"
+      ],
+      "kernel_decisions": 0,
+      "axiom_reports": 1
+    },
+    "SmallScan": {
+      "sha256": "711a433a5c93bb2042c77d0922f20684fca9d5e97be5511b4035dbd2af368382",
+      "bytes": 1678,
+      "lines": 53,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 0,
+      "axiom_reports": 0
+    },
+    "Bins00": {
+      "sha256": "8dda535e1b1646f3dd037fa8b450c1d1a8dd741314189ba0e3fc40c17dd69654",
+      "bytes": 11605,
+      "lines": 63,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Shard00"
+      ],
+      "kernel_decisions": 17,
+      "axiom_reports": 1
+    },
+    "Bins01": {
+      "sha256": "b09b60a41f89d73f427106210f38fa3af1ce51190c6f444bb68f3f4dae6db85d",
+      "bytes": 11863,
+      "lines": 63,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Shard01"
+      ],
+      "kernel_decisions": 17,
+      "axiom_reports": 1
+    },
+    "Bins02": {
+      "sha256": "a700553f52b1fe6e6bc28fc8aafc79eefc63a3666304d6d8042c993e594595a5",
+      "bytes": 11107,
+      "lines": 62,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Shard02"
+      ],
+      "kernel_decisions": 16,
+      "axiom_reports": 1
+    },
+    "Bins03": {
+      "sha256": "2718f02424f4135c1dff73d5e53025270dd0945bbc209c7f355e9fab4bfd18d4",
+      "bytes": 11320,
+      "lines": 62,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Shard03"
+      ],
+      "kernel_decisions": 16,
+      "axiom_reports": 1
+    },
+    "Bins04": {
+      "sha256": "94c14782963d32983a90d19a257492ade77ed382d79abf241c4db91ecf485fe8",
+      "bytes": 11017,
+      "lines": 62,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Shard04"
+      ],
+      "kernel_decisions": 16,
+      "axiom_reports": 1
+    },
+    "Bins05": {
+      "sha256": "35f2b9d85b0ff3c003ac4726cb21803c9e990cdfba9cb0fc51b655d90ff71ed4",
+      "bytes": 11404,
+      "lines": 62,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Shard05"
+      ],
+      "kernel_decisions": 16,
+      "axiom_reports": 1
+    },
+    "Bins06": {
+      "sha256": "add5fdf20a5fd9a03f79eaa968db65d7ac014fb5b50267069415f1195a9dee8e",
+      "bytes": 11242,
+      "lines": 62,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Shard06"
+      ],
+      "kernel_decisions": 16,
+      "axiom_reports": 1
+    },
+    "Bins07": {
+      "sha256": "3f75c861a6b1e66d454a55e76d595d0c68670b3a645cc5f90f08f3425a1104b4",
+      "bytes": 11267,
+      "lines": 62,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Shard07"
+      ],
+      "kernel_decisions": 16,
+      "axiom_reports": 1
+    },
+    "Bins08": {
+      "sha256": "62e251c8f7cc92d8995a351528ebfd8b5ef871dd51c5f2ee6bd8e2f50ef5765a",
+      "bytes": 11101,
+      "lines": 62,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Shard08"
+      ],
+      "kernel_decisions": 16,
+      "axiom_reports": 1
+    },
+    "Bins09": {
+      "sha256": "6efaf948c29f57d89c4f619e99f43b277dbd6b93cbbaa9544703d8492cdf3aef",
+      "bytes": 11147,
+      "lines": 62,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Shard09"
+      ],
+      "kernel_decisions": 16,
+      "axiom_reports": 1
+    },
+    "Bins10": {
+      "sha256": "d8f58c3c0f16b838b64842389d3942dd83829d9f801769ffd2e14eb806c25ef9",
+      "bytes": 11180,
+      "lines": 62,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Shard10"
+      ],
+      "kernel_decisions": 16,
+      "axiom_reports": 1
+    },
+    "Bins11": {
+      "sha256": "400a80b39706d94a49432fcb5cdc4a02b8a67cc503254bb4a53721874834ec88",
+      "bytes": 11216,
+      "lines": 62,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Shard11"
+      ],
+      "kernel_decisions": 16,
+      "axiom_reports": 1
+    },
+    "Bins12": {
+      "sha256": "bc62849a042f8d8ee7f9e5f8e92a995a32148478e0070e56f916586dfa2f1a1f",
+      "bytes": 11091,
+      "lines": 62,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Shard12"
+      ],
+      "kernel_decisions": 16,
+      "axiom_reports": 1
+    },
+    "Bins13": {
+      "sha256": "416a73a53046eac88e891cb9d64534f9b8d99939730f840e41d93ba8011b6bac",
+      "bytes": 11152,
+      "lines": 62,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Shard13"
+      ],
+      "kernel_decisions": 16,
+      "axiom_reports": 1
+    },
+    "Bins14": {
+      "sha256": "098380af79c175a04e94bb1feabadea92d6d08a6ef99a4c0fb08a2f93e26f729",
+      "bytes": 11236,
+      "lines": 62,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Shard14"
+      ],
+      "kernel_decisions": 16,
+      "axiom_reports": 1
+    },
+    "Bins15": {
+      "sha256": "0e6d5cab2670d8db83e092ab9e24052aa8b192fdf8c15d3f17d796028b709b02",
+      "bytes": 11189,
+      "lines": 62,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Shard15"
+      ],
+      "kernel_decisions": 16,
+      "axiom_reports": 1
+    },
+    "Bins16": {
+      "sha256": "315a39a43955d323a2dc133a8b267db653295d23ec535cb3aca69b4702cdff49",
+      "bytes": 11160,
+      "lines": 62,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Shard16"
+      ],
+      "kernel_decisions": 16,
+      "axiom_reports": 1
+    },
+    "Bins17": {
+      "sha256": "a83365ebcb46f38dc22ec37b799b8fc2cfbc135c7152b0e64e8920c1079cb219",
+      "bytes": 11222,
+      "lines": 62,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Shard17"
+      ],
+      "kernel_decisions": 16,
+      "axiom_reports": 1
+    },
+    "Bins18": {
+      "sha256": "2b82427d92b0c01d3aee03498472d33e431f6c0782663921c00f88352d33b50c",
+      "bytes": 10666,
+      "lines": 58,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Shard18"
+      ],
+      "kernel_decisions": 15,
+      "axiom_reports": 1
+    },
+    "Bins19": {
+      "sha256": "d88daafd0346d1c124019aafefbc8f374522c438bf81afeef5392c07ec88c41e",
+      "bytes": 10316,
+      "lines": 58,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Shard19"
+      ],
+      "kernel_decisions": 15,
+      "axiom_reports": 1
+    },
+    "Bins20": {
+      "sha256": "b4f6b70ad677229425a91e267d890b5b30cb11040e53fd2d6c3922a8f1174f58",
+      "bytes": 10466,
+      "lines": 58,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Shard20"
+      ],
+      "kernel_decisions": 15,
+      "axiom_reports": 1
+    },
+    "Bins21": {
+      "sha256": "02764529c01e431bc92c53ad190695b4448e96e0d0d7401857fde55f0d1b05cf",
+      "bytes": 10456,
+      "lines": 58,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Shard21"
+      ],
+      "kernel_decisions": 15,
+      "axiom_reports": 1
+    },
+    "Bins22": {
+      "sha256": "e6fed9892547e5ac784a707f7626a9d386224aa644950da730c648ed39b847a4",
+      "bytes": 10471,
+      "lines": 58,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Shard22"
+      ],
+      "kernel_decisions": 15,
+      "axiom_reports": 1
+    },
+    "Bins23": {
+      "sha256": "352081babe3a6f59fb407ab1873c36f9b1f4dba28feee3ae1b63669850729eeb",
+      "bytes": 10502,
+      "lines": 58,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Shard23"
+      ],
+      "kernel_decisions": 15,
+      "axiom_reports": 1
+    },
+    "Bins24": {
+      "sha256": "e2fde74efb177d7ab4d9b874b5a5bba349e087087d9f5187b1055e14dc4cd3df",
+      "bytes": 10663,
+      "lines": 59,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Shard24"
+      ],
+      "kernel_decisions": 16,
+      "axiom_reports": 1
+    },
+    "Bins25": {
+      "sha256": "acdf1b538cbb21472cec8edba96fb6aca46962537f7ea9ec93c332bc22906735",
+      "bytes": 10520,
+      "lines": 58,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Shard25"
+      ],
+      "kernel_decisions": 15,
+      "axiom_reports": 1
+    },
+    "Bins26": {
+      "sha256": "7c0e13e5a69bd3cfe89e2a83a0606ce41eeb0f99928d738e90e300f0e94c1317",
+      "bytes": 10797,
+      "lines": 59,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Shard26"
+      ],
+      "kernel_decisions": 16,
+      "axiom_reports": 1
+    },
+    "Bins27": {
+      "sha256": "d6569859041621566004e44ee194e2ebe75cacd8eed2216cf242842a301e8676",
+      "bytes": 10606,
+      "lines": 58,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Shard27"
+      ],
+      "kernel_decisions": 15,
+      "axiom_reports": 1
+    },
+    "Bins28": {
+      "sha256": "462052abc545e0e35244f94dd7c077a3ba4ae3f9b1c3c2cc018b10332b57081c",
+      "bytes": 10671,
+      "lines": 59,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Shard28"
+      ],
+      "kernel_decisions": 16,
+      "axiom_reports": 1
+    },
+    "Bins29": {
+      "sha256": "9cd4a7cd0f48d8ec22818f9b375b59b711d3442aa948352b1c98cb44d4cd95d9",
+      "bytes": 10511,
+      "lines": 58,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Shard29"
+      ],
+      "kernel_decisions": 15,
+      "axiom_reports": 1
+    },
+    "Bins30": {
+      "sha256": "747fb269a71fcf301498189b70b045fac9e6598fd4a3596ad2e56b8878eb8d4e",
+      "bytes": 10522,
+      "lines": 58,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Shard30"
+      ],
+      "kernel_decisions": 15,
+      "axiom_reports": 1
+    },
+    "Bins31": {
+      "sha256": "b3e4877756140a3ebe01568d9b2f29b5daca00b88bbe5c4f129fe12598c14da6",
+      "bytes": 10545,
+      "lines": 58,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Shard31"
+      ],
+      "kernel_decisions": 15,
+      "axiom_reports": 1
+    },
+    "Bins32": {
+      "sha256": "8490e819e73a61f9712123dcc22380e69fbdeda51238f5a26917f3516f763b29",
+      "bytes": 10837,
+      "lines": 59,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Shard32"
+      ],
+      "kernel_decisions": 16,
+      "axiom_reports": 1
+    },
+    "Bins33": {
+      "sha256": "fd62ee4be17dc2d801487a33f0bc29ac7b0138310cab50a9f738be95d60a1a83",
+      "bytes": 11040,
+      "lines": 59,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Shard33"
+      ],
+      "kernel_decisions": 16,
+      "axiom_reports": 1
+    },
+    "Bins34": {
+      "sha256": "7022340713da7f45668a1c3f8875d0bbecae023b79683de6ee7df98e9efa5634",
+      "bytes": 10976,
+      "lines": 59,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Shard34"
+      ],
+      "kernel_decisions": 16,
+      "axiom_reports": 1
+    },
+    "Bins35": {
+      "sha256": "410e2c8a7df7e8f332289d339137cc67796465b771f6a332bdf7c0e50cda4c22",
+      "bytes": 10751,
+      "lines": 59,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Shard35"
+      ],
+      "kernel_decisions": 16,
+      "axiom_reports": 1
+    },
+    "Bins36": {
+      "sha256": "a375097e3f943e3f4f0c0bd1499b7174f53e961d8a1a88b23f16d55cb970178f",
+      "bytes": 11023,
+      "lines": 59,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Shard36"
+      ],
+      "kernel_decisions": 16,
+      "axiom_reports": 1
+    },
+    "Bins37": {
+      "sha256": "e43ee4cf7421022b33c17ee9d563b6c0e5754ffd553764a7a6d57b71c93fdb35",
+      "bytes": 10956,
+      "lines": 59,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Shard37"
+      ],
+      "kernel_decisions": 16,
+      "axiom_reports": 1
+    },
+    "Bins38": {
+      "sha256": "0def87e1fd8e947ec52e39335943eb82b1416c5a6ffef729c95e0563c9c840e2",
+      "bytes": 10791,
+      "lines": 59,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Shard38"
+      ],
+      "kernel_decisions": 16,
+      "axiom_reports": 1
+    },
+    "Bins39": {
+      "sha256": "066ab1cdb13bdbfbb32b7fe1374a3baf0765fae26d96b12dfebde088bc16ceb2",
+      "bytes": 10880,
+      "lines": 59,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Shard39"
+      ],
+      "kernel_decisions": 16,
+      "axiom_reports": 1
+    },
+    "Bins40": {
+      "sha256": "a6be8a407013a62d2a0270a7a4c9df4bf67ad7a9f94f3713053d2d071ba1eac5",
+      "bytes": 11049,
+      "lines": 59,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Shard40"
+      ],
+      "kernel_decisions": 16,
+      "axiom_reports": 1
+    },
+    "Bins41": {
+      "sha256": "03185e95f4f52c070b875a7bddee064bfa152453a08c27b59f3e380f40174d39",
+      "bytes": 10923,
+      "lines": 59,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Shard41"
+      ],
+      "kernel_decisions": 16,
+      "axiom_reports": 1
+    },
+    "Bins42": {
+      "sha256": "5e004bb14e5253726a4975856f56dc1a1df9a5fe86666174e430db7ebabb2f63",
+      "bytes": 10874,
+      "lines": 59,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Shard42"
+      ],
+      "kernel_decisions": 16,
+      "axiom_reports": 1
+    },
+    "Bins43": {
+      "sha256": "a86e02625bc0fa9616b8586aa951c415bf9f7270079760456a33e471b3fd839b",
+      "bytes": 10907,
+      "lines": 59,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Shard43"
+      ],
+      "kernel_decisions": 16,
+      "axiom_reports": 1
+    },
+    "Bins44": {
+      "sha256": "0246387af415d17bc3d754b62e0e307984767cba27524ed87c56f075b31997ac",
+      "bytes": 10873,
+      "lines": 59,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Shard44"
+      ],
+      "kernel_decisions": 16,
+      "axiom_reports": 1
+    },
+    "Bins45": {
+      "sha256": "9543e435df9ecef11a05f517e85ae985f93c93120f623ff70c62e98550d3c487",
+      "bytes": 10704,
+      "lines": 59,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Shard45"
+      ],
+      "kernel_decisions": 16,
+      "axiom_reports": 1
+    },
+    "Bins46": {
+      "sha256": "7e9ca281b78c19113f40abde5cb6709d83d2715ec22d92a268e31af405865f47",
+      "bytes": 11017,
+      "lines": 59,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Shard46"
+      ],
+      "kernel_decisions": 16,
+      "axiom_reports": 1
+    },
+    "Bins47": {
+      "sha256": "18233d7def3beb47a098396d677e30bd6e61d361ef79b2024781c00e011c04a2",
+      "bytes": 10953,
+      "lines": 59,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Shard47"
+      ],
+      "kernel_decisions": 16,
+      "axiom_reports": 1
+    },
+    "Histogram": {
+      "sha256": "cd82b44aa11f3e86e1db9a41f83b3fbbaa2a5ea69f1dcd53ba83aacd137d7966",
+      "bytes": 2768,
+      "lines": 60,
+      "imports": [
+        "Counted.Archive",
+        "Counted.Bins00",
+        "Counted.Bins01",
+        "Counted.Bins02",
+        "Counted.Bins03",
+        "Counted.Bins04",
+        "Counted.Bins05",
+        "Counted.Bins06",
+        "Counted.Bins07",
+        "Counted.Bins08",
+        "Counted.Bins09",
+        "Counted.Bins10",
+        "Counted.Bins11",
+        "Counted.Bins12",
+        "Counted.Bins13",
+        "Counted.Bins14",
+        "Counted.Bins15",
+        "Counted.Bins16",
+        "Counted.Bins17",
+        "Counted.Bins18",
+        "Counted.Bins19",
+        "Counted.Bins20",
+        "Counted.Bins21",
+        "Counted.Bins22",
+        "Counted.Bins23",
+        "Counted.Bins24",
+        "Counted.Bins25",
+        "Counted.Bins26",
+        "Counted.Bins27",
+        "Counted.Bins28",
+        "Counted.Bins29",
+        "Counted.Bins30",
+        "Counted.Bins31",
+        "Counted.Bins32",
+        "Counted.Bins33",
+        "Counted.Bins34",
+        "Counted.Bins35",
+        "Counted.Bins36",
+        "Counted.Bins37",
+        "Counted.Bins38",
+        "Counted.Bins39",
+        "Counted.Bins40",
+        "Counted.Bins41",
+        "Counted.Bins42",
+        "Counted.Bins43",
+        "Counted.Bins44",
+        "Counted.Bins45",
+        "Counted.Bins46",
+        "Counted.Bins47"
+      ],
+      "kernel_decisions": 0,
+      "axiom_reports": 1
+    },
+    "Order": {
+      "sha256": "d0a11b65fc74cb76f168b57865a5d4c8b1c47152dbc3413c397ae07d4da248b8",
+      "bytes": 1087,
+      "lines": 33,
+      "imports": [
+        "Counted.Scan"
+      ],
+      "kernel_decisions": 0,
+      "axiom_reports": 0
+    },
+    "Order00": {
+      "sha256": "4fb3977438f21de26b1dd50b5245f3eaed63ecb83bd3eb06c9b6a2c4e74d5885",
+      "bytes": 1318,
+      "lines": 36,
+      "imports": [
+        "Counted.Order",
+        "Counted.Shard00"
+      ],
+      "kernel_decisions": 11,
+      "axiom_reports": 1
+    },
+    "Order01": {
+      "sha256": "6e3dd4998ee349f4ad09ce3628019ebde3ef591a4e54ef432755fd023ef03776",
+      "bytes": 1318,
+      "lines": 36,
+      "imports": [
+        "Counted.Order",
+        "Counted.Shard01"
+      ],
+      "kernel_decisions": 11,
+      "axiom_reports": 1
+    },
+    "Order02": {
+      "sha256": "79582da77943cb8c3e2af69d6d459947ebe992644e7a15da625820e67ebbf12f",
+      "bytes": 1318,
+      "lines": 36,
+      "imports": [
+        "Counted.Order",
+        "Counted.Shard02"
+      ],
+      "kernel_decisions": 11,
+      "axiom_reports": 1
+    },
+    "Order03": {
+      "sha256": "64bbc7ccd4b9579c2ea4e04331f395533d751f029de56ee2ec642ca8f6279fa1",
+      "bytes": 1318,
+      "lines": 36,
+      "imports": [
+        "Counted.Order",
+        "Counted.Shard03"
+      ],
+      "kernel_decisions": 11,
+      "axiom_reports": 1
+    },
+    "Order04": {
+      "sha256": "a9f93d69ba93ee2c2b94fc6fda005a8064ba5b7159e53440f4181a6a96455d29",
+      "bytes": 1318,
+      "lines": 36,
+      "imports": [
+        "Counted.Order",
+        "Counted.Shard04"
+      ],
+      "kernel_decisions": 11,
+      "axiom_reports": 1
+    },
+    "Order05": {
+      "sha256": "31740725e3c33903a2a6ca0b7dd03ea0dfda3967f9549e8a66628f235e43ecd1",
+      "bytes": 1318,
+      "lines": 36,
+      "imports": [
+        "Counted.Order",
+        "Counted.Shard05"
+      ],
+      "kernel_decisions": 11,
+      "axiom_reports": 1
+    },
+    "Order06": {
+      "sha256": "886080e96ddcdb0d5ded69ac16943448ddd545e4936964ffa3dab833e25ebaa3",
+      "bytes": 1318,
+      "lines": 36,
+      "imports": [
+        "Counted.Order",
+        "Counted.Shard06"
+      ],
+      "kernel_decisions": 11,
+      "axiom_reports": 1
+    },
+    "Order07": {
+      "sha256": "da7be23a30dff810fe65391eb564e140a352e1e0f251229f295c5849cdbf385e",
+      "bytes": 1318,
+      "lines": 36,
+      "imports": [
+        "Counted.Order",
+        "Counted.Shard07"
+      ],
+      "kernel_decisions": 11,
+      "axiom_reports": 1
+    },
+    "Order08": {
+      "sha256": "c4b924209fbc846741a44f2149a21736ffa2d507383c50996c7b155d3865f433",
+      "bytes": 1318,
+      "lines": 36,
+      "imports": [
+        "Counted.Order",
+        "Counted.Shard08"
+      ],
+      "kernel_decisions": 11,
+      "axiom_reports": 1
+    },
+    "Order09": {
+      "sha256": "9294519847f645710483d636949534450a7a49fe269e6d5ed937bc3e8a25d4b8",
+      "bytes": 1318,
+      "lines": 36,
+      "imports": [
+        "Counted.Order",
+        "Counted.Shard09"
+      ],
+      "kernel_decisions": 11,
+      "axiom_reports": 1
+    },
+    "Order10": {
+      "sha256": "d896253d1b078a0f904213700a0044631d81cae3ecbad8a8ddc9a59abf56d0f3",
+      "bytes": 1318,
+      "lines": 36,
+      "imports": [
+        "Counted.Order",
+        "Counted.Shard10"
+      ],
+      "kernel_decisions": 11,
+      "axiom_reports": 1
+    },
+    "Order11": {
+      "sha256": "f9ee323183a03cd5d3bcf33a6ec4b28314d18d3b7e73d10dc5912f8e9aaf503d",
+      "bytes": 1318,
+      "lines": 36,
+      "imports": [
+        "Counted.Order",
+        "Counted.Shard11"
+      ],
+      "kernel_decisions": 11,
+      "axiom_reports": 1
+    },
+    "Order12": {
+      "sha256": "d76767d15dde528bc8d259ced6fb6c9959d2d9fe92ab7457c9f8eafb8b5fe24f",
+      "bytes": 1318,
+      "lines": 36,
+      "imports": [
+        "Counted.Order",
+        "Counted.Shard12"
+      ],
+      "kernel_decisions": 11,
+      "axiom_reports": 1
+    },
+    "Order13": {
+      "sha256": "d876bc962cfbe9a155076ff67369a695af87651e4693fb90bfe765589d442062",
+      "bytes": 1318,
+      "lines": 36,
+      "imports": [
+        "Counted.Order",
+        "Counted.Shard13"
+      ],
+      "kernel_decisions": 11,
+      "axiom_reports": 1
+    },
+    "Order14": {
+      "sha256": "9e4dd8fbdfe9611c0a06dd45cd792ff7cd2190aec2f81d1eb1ae103d121fe9d5",
+      "bytes": 1318,
+      "lines": 36,
+      "imports": [
+        "Counted.Order",
+        "Counted.Shard14"
+      ],
+      "kernel_decisions": 11,
+      "axiom_reports": 1
+    },
+    "Order15": {
+      "sha256": "2e179ec34ce8185a0ba958d28650027d12010aee7c1566bc24c47ba53dd6923b",
+      "bytes": 1318,
+      "lines": 36,
+      "imports": [
+        "Counted.Order",
+        "Counted.Shard15"
+      ],
+      "kernel_decisions": 11,
+      "axiom_reports": 1
+    },
+    "Order16": {
+      "sha256": "e31a0e89f7756397636de24bd266f6bc47d56c1f035351f2a53b496ea09cb822",
+      "bytes": 1318,
+      "lines": 36,
+      "imports": [
+        "Counted.Order",
+        "Counted.Shard16"
+      ],
+      "kernel_decisions": 11,
+      "axiom_reports": 1
+    },
+    "Order17": {
+      "sha256": "fb36590b047eaaa53bcce83b3d53e4e05d1f5f633cc4656b9f29feb989a3bc27",
+      "bytes": 1318,
+      "lines": 36,
+      "imports": [
+        "Counted.Order",
+        "Counted.Shard17"
+      ],
+      "kernel_decisions": 11,
+      "axiom_reports": 1
+    },
+    "Order18": {
+      "sha256": "28be863a12c984ef23bd09fdfdb89aea8af5f39f42ad491fbcf080cb5c71924f",
+      "bytes": 1216,
+      "lines": 34,
+      "imports": [
+        "Counted.Order",
+        "Counted.Shard18"
+      ],
+      "kernel_decisions": 10,
+      "axiom_reports": 1
+    },
+    "Order19": {
+      "sha256": "5a51f9daaec8e574169a78e364f833f3038031b6c22d708bb081bf22357ae256",
+      "bytes": 1216,
+      "lines": 34,
+      "imports": [
+        "Counted.Order",
+        "Counted.Shard19"
+      ],
+      "kernel_decisions": 10,
+      "axiom_reports": 1
+    },
+    "Order20": {
+      "sha256": "0de245ecdd94e0074dc5117dd2e901073cacf8564c4e0a6138ede1bda5c58325",
+      "bytes": 1216,
+      "lines": 34,
+      "imports": [
+        "Counted.Order",
+        "Counted.Shard20"
+      ],
+      "kernel_decisions": 10,
+      "axiom_reports": 1
+    },
+    "Order21": {
+      "sha256": "cfce45eff341420fd89143c02b273f1ad524806f1e6371cdcbd897c45f26e151",
+      "bytes": 1216,
+      "lines": 34,
+      "imports": [
+        "Counted.Order",
+        "Counted.Shard21"
+      ],
+      "kernel_decisions": 10,
+      "axiom_reports": 1
+    },
+    "Order22": {
+      "sha256": "03b534ce95d43a700a123c4c2dfcbeb3cb1ee9ede1f6ef0e4f9583c0ccdd8474",
+      "bytes": 1216,
+      "lines": 34,
+      "imports": [
+        "Counted.Order",
+        "Counted.Shard22"
+      ],
+      "kernel_decisions": 10,
+      "axiom_reports": 1
+    },
+    "Order23": {
+      "sha256": "8f42bdd41cb374a611fd0b78fe6e91bf052a77cd2f0821bedaefb38c4e395a82",
+      "bytes": 1216,
+      "lines": 34,
+      "imports": [
+        "Counted.Order",
+        "Counted.Shard23"
+      ],
+      "kernel_decisions": 10,
+      "axiom_reports": 1
+    },
+    "Order24": {
+      "sha256": "331214207abac8b5850e7886a5ee6f496ae4b220dc9287b5fc062963d4f63a50",
+      "bytes": 1216,
+      "lines": 34,
+      "imports": [
+        "Counted.Order",
+        "Counted.Shard24"
+      ],
+      "kernel_decisions": 10,
+      "axiom_reports": 1
+    },
+    "Order25": {
+      "sha256": "c786b28ea341e384895c0409e702eb750dfaa4dcb7b46c8b1c7edd831ffbda05",
+      "bytes": 1216,
+      "lines": 34,
+      "imports": [
+        "Counted.Order",
+        "Counted.Shard25"
+      ],
+      "kernel_decisions": 10,
+      "axiom_reports": 1
+    },
+    "Order26": {
+      "sha256": "e30af91ba1663cdb15f4427e318e0e03a997cabf8a812678c8b820485b15afbc",
+      "bytes": 1216,
+      "lines": 34,
+      "imports": [
+        "Counted.Order",
+        "Counted.Shard26"
+      ],
+      "kernel_decisions": 10,
+      "axiom_reports": 1
+    },
+    "Order27": {
+      "sha256": "729f886afd1ea30545d170d10c3f6d174a341604f966de522ab48a4b00469920",
+      "bytes": 1216,
+      "lines": 34,
+      "imports": [
+        "Counted.Order",
+        "Counted.Shard27"
+      ],
+      "kernel_decisions": 10,
+      "axiom_reports": 1
+    },
+    "Order28": {
+      "sha256": "a160915db1dc2a9dd94b28239c8fa8053b7106e9abf96e7dada6fe367ca20522",
+      "bytes": 1216,
+      "lines": 34,
+      "imports": [
+        "Counted.Order",
+        "Counted.Shard28"
+      ],
+      "kernel_decisions": 10,
+      "axiom_reports": 1
+    },
+    "Order29": {
+      "sha256": "664eaafe84569a19131f1753ed2df1fdd924dd890aba033ae8c7227e68d4ad4c",
+      "bytes": 1216,
+      "lines": 34,
+      "imports": [
+        "Counted.Order",
+        "Counted.Shard29"
+      ],
+      "kernel_decisions": 10,
+      "axiom_reports": 1
+    },
+    "Order30": {
+      "sha256": "f9b969ead58f02d2d553f4c7460c8c2355716dd92bdf78360523cd84be1868a5",
+      "bytes": 1216,
+      "lines": 34,
+      "imports": [
+        "Counted.Order",
+        "Counted.Shard30"
+      ],
+      "kernel_decisions": 10,
+      "axiom_reports": 1
+    },
+    "Order31": {
+      "sha256": "b20c638db64ef94f6d971f0dd17d26d378eba1dde61e479c4970b64e8ab5d58d",
+      "bytes": 1216,
+      "lines": 34,
+      "imports": [
+        "Counted.Order",
+        "Counted.Shard31"
+      ],
+      "kernel_decisions": 10,
+      "axiom_reports": 1
+    },
+    "Order32": {
+      "sha256": "2a5e77ae71d6d858548941788679ad828e6648d2de202b366330c00a0dcf607c",
+      "bytes": 1216,
+      "lines": 34,
+      "imports": [
+        "Counted.Order",
+        "Counted.Shard32"
+      ],
+      "kernel_decisions": 10,
+      "axiom_reports": 1
+    },
+    "Order33": {
+      "sha256": "d7ffa9d105a73fb83625c7d7c90975e751ed9942697d09b8ee2d7ab90c0772d2",
+      "bytes": 1216,
+      "lines": 34,
+      "imports": [
+        "Counted.Order",
+        "Counted.Shard33"
+      ],
+      "kernel_decisions": 10,
+      "axiom_reports": 1
+    },
+    "Order34": {
+      "sha256": "f6271abaa64edf7df2dd2bbb91722a3fe5242f7e39a6be40ba89ecf2ff775251",
+      "bytes": 1216,
+      "lines": 34,
+      "imports": [
+        "Counted.Order",
+        "Counted.Shard34"
+      ],
+      "kernel_decisions": 10,
+      "axiom_reports": 1
+    },
+    "Order35": {
+      "sha256": "799d60a6540a05ed488aa7e5d0048150eb2675cd7be6797b4af87f0f0cf43b1f",
+      "bytes": 1216,
+      "lines": 34,
+      "imports": [
+        "Counted.Order",
+        "Counted.Shard35"
+      ],
+      "kernel_decisions": 10,
+      "axiom_reports": 1
+    },
+    "Order36": {
+      "sha256": "b0217f1c6833481d4a6e5e8c42ee4b7456c2cd1e2a5ebbe7a0ff56a4b1038ceb",
+      "bytes": 1216,
+      "lines": 34,
+      "imports": [
+        "Counted.Order",
+        "Counted.Shard36"
+      ],
+      "kernel_decisions": 10,
+      "axiom_reports": 1
+    },
+    "Order37": {
+      "sha256": "489ea25b2b820393d0d6375ff0abc29e8f5a6e80c43858edf9c7fef061088ceb",
+      "bytes": 1216,
+      "lines": 34,
+      "imports": [
+        "Counted.Order",
+        "Counted.Shard37"
+      ],
+      "kernel_decisions": 10,
+      "axiom_reports": 1
+    },
+    "Order38": {
+      "sha256": "829e80f74874dc600a6a6b212c2035334e17e265da5751edd3096e82383092af",
+      "bytes": 1216,
+      "lines": 34,
+      "imports": [
+        "Counted.Order",
+        "Counted.Shard38"
+      ],
+      "kernel_decisions": 10,
+      "axiom_reports": 1
+    },
+    "Order39": {
+      "sha256": "3c41032fe642b6438e16a2ffcf90d11bd59602201041fb211f0bd616bb7e3e98",
+      "bytes": 1216,
+      "lines": 34,
+      "imports": [
+        "Counted.Order",
+        "Counted.Shard39"
+      ],
+      "kernel_decisions": 10,
+      "axiom_reports": 1
+    },
+    "Order40": {
+      "sha256": "f698dd0a7bf651cea9a03cc3d27186c19778a02dd484600f5c93abd9e67933cc",
+      "bytes": 1216,
+      "lines": 34,
+      "imports": [
+        "Counted.Order",
+        "Counted.Shard40"
+      ],
+      "kernel_decisions": 10,
+      "axiom_reports": 1
+    },
+    "Order41": {
+      "sha256": "07fa8a68aaa4ef4f5d82579c5d8eccb5c6281a468ec9da7cafc541a6c02fdbaa",
+      "bytes": 1216,
+      "lines": 34,
+      "imports": [
+        "Counted.Order",
+        "Counted.Shard41"
+      ],
+      "kernel_decisions": 10,
+      "axiom_reports": 1
+    },
+    "Order42": {
+      "sha256": "1fdba90546910d48b49967bbc9cadf6ef4efef7924735b016d5b77eb0e1f044d",
+      "bytes": 1216,
+      "lines": 34,
+      "imports": [
+        "Counted.Order",
+        "Counted.Shard42"
+      ],
+      "kernel_decisions": 10,
+      "axiom_reports": 1
+    },
+    "Order43": {
+      "sha256": "fbb5f9e00d0c4c165f15a4f81e2952d09a33745ce9411b8b2a78fb23f93c5b5b",
+      "bytes": 1216,
+      "lines": 34,
+      "imports": [
+        "Counted.Order",
+        "Counted.Shard43"
+      ],
+      "kernel_decisions": 10,
+      "axiom_reports": 1
+    },
+    "Order44": {
+      "sha256": "11340177a1c9b67f3872437a8dddeb2082d828f05a6e6dc6cb6ea2b500d22851",
+      "bytes": 1216,
+      "lines": 34,
+      "imports": [
+        "Counted.Order",
+        "Counted.Shard44"
+      ],
+      "kernel_decisions": 10,
+      "axiom_reports": 1
+    },
+    "Order45": {
+      "sha256": "dca329caaf49cb001c9e51e590f4e4d3e6e9e28e00548e76d7d076dd8fb54357",
+      "bytes": 1216,
+      "lines": 34,
+      "imports": [
+        "Counted.Order",
+        "Counted.Shard45"
+      ],
+      "kernel_decisions": 10,
+      "axiom_reports": 1
+    },
+    "Order46": {
+      "sha256": "3df1248e043974b0c076521807106907523ad2c3af5d0e127b17edd9ca191716",
+      "bytes": 1216,
+      "lines": 34,
+      "imports": [
+        "Counted.Order",
+        "Counted.Shard46"
+      ],
+      "kernel_decisions": 10,
+      "axiom_reports": 1
+    },
+    "Order47": {
+      "sha256": "15a627c2dc58c431c634726bd87780c86efd2fcd3cb4e8d11ee5db4f1267e6a5",
+      "bytes": 1216,
+      "lines": 34,
+      "imports": [
+        "Counted.Order",
+        "Counted.Shard47"
+      ],
+      "kernel_decisions": 10,
+      "axiom_reports": 1
+    },
+    "Directions": {
+      "sha256": "d5fd23db36b373aea973ef1b20cdc936fb306c028d94f448bed88c479810ca16",
+      "bytes": 2532,
+      "lines": 60,
+      "imports": [
+        "Counted.Archive",
+        "Counted.Order00",
+        "Counted.Order01",
+        "Counted.Order02",
+        "Counted.Order03",
+        "Counted.Order04",
+        "Counted.Order05",
+        "Counted.Order06",
+        "Counted.Order07",
+        "Counted.Order08",
+        "Counted.Order09",
+        "Counted.Order10",
+        "Counted.Order11",
+        "Counted.Order12",
+        "Counted.Order13",
+        "Counted.Order14",
+        "Counted.Order15",
+        "Counted.Order16",
+        "Counted.Order17",
+        "Counted.Order18",
+        "Counted.Order19",
+        "Counted.Order20",
+        "Counted.Order21",
+        "Counted.Order22",
+        "Counted.Order23",
+        "Counted.Order24",
+        "Counted.Order25",
+        "Counted.Order26",
+        "Counted.Order27",
+        "Counted.Order28",
+        "Counted.Order29",
+        "Counted.Order30",
+        "Counted.Order31",
+        "Counted.Order32",
+        "Counted.Order33",
+        "Counted.Order34",
+        "Counted.Order35",
+        "Counted.Order36",
+        "Counted.Order37",
+        "Counted.Order38",
+        "Counted.Order39",
+        "Counted.Order40",
+        "Counted.Order41",
+        "Counted.Order42",
+        "Counted.Order43",
+        "Counted.Order44",
+        "Counted.Order45",
+        "Counted.Order46",
+        "Counted.Order47"
+      ],
+      "kernel_decisions": 0,
+      "axiom_reports": 1
+    },
+    "Read": {
+      "sha256": "cf16967c89b0fdde4d52d112aa0dbe0dad746db1652ae9ea349d2308f078bb99",
+      "bytes": 2839,
+      "lines": 79,
+      "imports": [
+        "Counted.Scan",
+        "Conjectures.SteinerFourFiveTwentyOne.FirstCycleTypeSeven.Engine"
+      ],
+      "kernel_decisions": 0,
+      "axiom_reports": 0
+    },
+    "Masks": {
+      "sha256": "013ddd2595037b4e74d9b3f23957aabec4261df543ced078dfa22b0a4ef85ca6",
+      "bytes": 6476,
+      "lines": 197,
+      "imports": [
+        "Counted.Scan",
+        "PerfectSTS19.Short"
+      ],
+      "kernel_decisions": 1,
+      "axiom_reports": 0
+    },
+    "Digits": {
+      "sha256": "cfa696ea76ce29aa8a22cabc06177ef0e9285652c1ab1ff707e0fee80c5dcbc0",
+      "bytes": 6527,
+      "lines": 177,
+      "imports": [
+        "Counted.Masks"
+      ],
+      "kernel_decisions": 0,
+      "axiom_reports": 0
+    },
+    "Sites": {
+      "sha256": "950e50d262cd540cf54e8363379a1744a6415fb98cdd833aeff7ff5a43740d1a",
+      "bytes": 4942,
+      "lines": 145,
+      "imports": [
+        "Counted.Digits",
+        "Mathlib.Data.Fintype.BigOperators"
+      ],
+      "kernel_decisions": 0,
+      "axiom_reports": 0
+    },
+    "Arithmetic": {
+      "sha256": "c69f4be9d079f10f989b8619d3253a457e4ba72094a5332e1bc7038cd12d8ed3",
+      "bytes": 6719,
+      "lines": 125,
+      "imports": [
+        "Counted.Sites"
+      ],
+      "kernel_decisions": 2,
+      "axiom_reports": 0
+    },
+    "Optimal": {
+      "sha256": "b5717de552390f460650b8e21b86ea138e2496e179a8fb26c2e07be9e02d88c0",
+      "bytes": 2305,
+      "lines": 62,
+      "imports": [
+        "Counted.Read",
+        "Counted.Arithmetic"
+      ],
+      "kernel_decisions": 0,
+      "axiom_reports": 0
+    },
+    "HistogramFacts": {
+      "sha256": "737355269b9d258e7305713e79daa02e8daa4212855bbb79f031271ee2e5b65c",
+      "bytes": 5127,
+      "lines": 144,
+      "imports": [
+        "Counted.SmallScan",
+        "Counted.Arithmetic"
+      ],
+      "kernel_decisions": 3,
+      "axiom_reports": 0
+    },
+    "SevenBands": {
+      "sha256": "1de30a24b6e3e0067fc98b9a64f008d19d8f3c8d8bd0d0693f09101ea8323028",
+      "bytes": 2618,
+      "lines": 82,
+      "imports": [
+        "Counted.HistogramFacts"
+      ],
+      "kernel_decisions": 1,
+      "axiom_reports": 0
+    },
+    "Seven": {
+      "sha256": "605280eb7fe3a524b694e454483ebf23946904b3ba03f75e84d773c9036d561b",
+      "bytes": 7928,
+      "lines": 192,
+      "imports": [
+        "Counted.SevenBands",
+        "Counted.Optimal"
+      ],
+      "kernel_decisions": 6,
+      "axiom_reports": 0
+    },
+    "Formats": {
+      "sha256": "677a2f07dec777ad892053fbf8359b62d4dde873fdd8f5653d20af1429fc28df",
+      "bytes": 5734,
+      "lines": 139,
+      "imports": [
+        "Counted.Seven"
+      ],
+      "kernel_decisions": 2,
+      "axiom_reports": 0
+    },
+    "Segments": {
+      "sha256": "66d8a78397b22e5b7cc6911e6b3bc0480744845f74db0a8915ef4de96a05dd7a",
+      "bytes": 5064,
+      "lines": 132,
+      "imports": [
+        "Counted.Formats",
+        "Counted.Order"
+      ],
+      "kernel_decisions": 0,
+      "axiom_reports": 0
+    },
+    "Transport": {
+      "sha256": "f4f8307fcc410e74ccbfc328f55033f2ed2b62e38664c9a4086630aafa43cde8",
+      "bytes": 4554,
+      "lines": 116,
+      "imports": [
+        "Counted.Segments"
+      ],
+      "kernel_decisions": 0,
+      "axiom_reports": 0
+    },
+    "Words": {
+      "sha256": "94e5b396daf3679669244516ceb4260161e3f61e753f1a959296e99ab9c3f34f",
+      "bytes": 6377,
+      "lines": 148,
+      "imports": [
+        "Counted.Transport"
+      ],
+      "kernel_decisions": 4,
+      "axiom_reports": 0
+    },
+    "Closed": {
+      "sha256": "46b9eccf866fd9fa2dc2160bedb40c71deb814d35288749a02fb790d541ba0ba",
+      "bytes": 2057,
+      "lines": 67,
+      "imports": [
+        "Counted.Histogram",
+        "Counted.Directions",
+        "Counted.Words"
+      ],
+      "kernel_decisions": 1,
+      "axiom_reports": 17
+    }
+  }
+}

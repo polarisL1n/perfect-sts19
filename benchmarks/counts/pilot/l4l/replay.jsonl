@@ -1,0 +1,1 @@
+{"checker": "lean4lean", "start": "2026-12-31T07:18:17.546+00:00", "end": "2026-12-31T07:29:54.371+00:00", "exit": 0, "timed_out": false, "seconds": 696.825, "cpu_s_sample": 680.015625, "peak_rss_bytes": 1636126720}

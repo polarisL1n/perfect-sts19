@@ -1,0 +1,257 @@
+\section{Experiments and reproducibility}\label{sec:experiments}
+
+\subsection{Regeneration and tree choice}
+We reconstructed the writer in C11 and Python after consulting the
+original experiment programs and archive. The search policies and
+historical layout follow that computation. The rewrite needs no old
+binary, seed list or experiment log. It reconstructed all 56 generated
+Lean files byte for byte against the pinned Git blobs, including the
+seven front files and the catalogue. A separate Python replay follows
+the references, reconstructs every board and checks the individual
+witnesses. This replay rejects a repeated colour, an out-of-range
+reference, a non-improving lexicographic target, an occupied pivot and
+trailing data.
+
+At each uncovered pair let \(k\) be the number of admissible children
+and \(f\) the number of direct rejections. The original local cost is
+\(8+k+7f\). A greedy control minimizes \(k\) and then the cost. The two
+lookahead searches admit pairs whose \(k\) is at most the minimum plus
+a slack of zero or one. They rank candidates using the counts of small
+remaining domains, evaluate up to ten choices by bounded greedy searches,
+then apply the same heuristic recursively at the chosen pivot. If an empty domain is
+available, they use the cheapest one. Early termination of a trial
+affects the chosen pivot only. All required alternatives of the pivot
+actually used must be certified. Exact scores, tie rules and trial counts
+are given in the accompanying guide and case ledgers. The source
+deposit includes the selected Lean records and the Python replay.
+The C programs used to generate the original timing observations
+are outside the deposit.
+
+\begin{table}[tb]
+\centering
+\caption{Case data only. Search times are medians over three rounds.
+The selected strategy takes the shorter slack record separately for each
+row. Its time is the median of the per-round sums for the two searches.
+The last two rows encode those same trees.}
+\label{tab:strategy}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Strategy & Pivots & Depth & Bits & Wall (s) & CPU (s)\\
+\midrule
+Greedy & \(1\,134\,591\)&16&\(31\,086\,572\)&2.413&1.906\\
+Slack zero & \(793\,848\)&15&\(22\,399\,431\)&22.559&18.281\\
+Slack one & \(760\,587\)&14&\(21\,134\,789\)&55.700&42.250\\
+Selected & \(757\,602\)&15&\(21\,080\,120\)&77.504&60.516\\
+Seven-bit limit & \(757\,602\)&15&\(17\,682\,430\)&\multicolumn{2}{c}{same search}\\
+Optimal code & \(757\,602\)&15&\(17\,370\,718\)&\multicolumn{2}{c}{same search}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tb]
+\centering
+\input{figures/costs}
+\caption{Empirical quantiles of the case lengths, sorted separately for
+each encoding. One kbit is 1,000 bits. The archived selection and the
+optimal code share every pivot.}
+\label{fig:costs}
+\end{figure}
+
+The host ran Windows 11 build 26300 on an AMD Ryzen 7 7800X3D with
+16 logical CPUs and 31.1\,GiB of addressable physical memory.
+The C compiler was Clang 19.1.7 via Zig 0.14.1, using
+\lean{-O3 -std=c11 -march=native}. The one-threaded searches ran at
+below-normal priority with affinity mask \lean{0x3}. The order was cyclically
+rotated across rounds. Other applications were active. The C searches
+used under 6\,MB of peak working set per process. Front construction
+took 1.691\,s and final selection and emission 0.286\,s, each measured
+once. The results in Table~\ref{tab:strategy} measure the reconstruction.
+Historical search times were unavailable.
+
+The selected records take 48 cases from slack zero and 450 from slack
+one. Their bit count is \(32.19\%\) below greedy. In the original
+case format a tree with \(s\) pivots and \(r\) rejections consumes
+\(8s+(s-1)+7r+1=9s+7r\) bits. The first savings in
+Figure~\ref{fig:costs} therefore reflect changes to the tree.
+Table~\ref{tab:recode} separates the effect of changing the code
+from that of changing the witness. Both codes shorten all 498 cases
+after reselection. The unrestricted optimum initially fares worse with
+the old witnesses, then gains more through reselection. Its reduction
+from the archived payload is \(17.60\%\), or \(17.58\%\) after charging
+the two shared tables once.
+
+\begin{table}[htb]
+\centering\small
+\caption{Costs on the selected trees. The two middle columns count
+case bits, excluding the shared tables. Changes count rejection sites
+where the witness differs from the archived one.}
+\label{tab:recode}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Code & Old witnesses & Reselected & Changes & Table bits\\
+\midrule
+Seven-bit limit & \(18\,458\,253\)& \(17\,682\,430\)&\(347\,396\)&2\,112\\
+Unrestricted & \(18\,693\,323\)& \(17\,370\,718\)&\(381\,489\)&3\,520\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two single runs of the transcoders including incidence measurement
+and cross-checks took \(50.105\) and \(43.112\) seconds respectively.
+Of these, encoding both witness variants and rendering the optimized
+Lean modules took \(1.816\) and \(1.624\) seconds. The programs do
+different checks. Their times do not isolate the effect of code length.
+
+\paragraph{Controls for witness selection.}
+Applying Huffman coding to the archived label frequencies alone gives
+\(18\,273\,347\) bits. Picking a cheapest legal label afterwards reduces
+this to \(17\,742\,657\). Starting instead with the frequencies of the
+seven-bit solution gives \(17\,416\,185\) and then \(17\,371\,059\).
+That last code exchanges precisely the lengths of \(55\) and \(56\),
+attaining the second cost in Appendix~\ref{app:prices}.
+
+Does the maximum-cover property depend on the selection of these trees?
+We repeated the exchange calculation of Section~\ref{sec:coding} on
+each of the other three forests. The greedy order of the labels in
+each forest again attains every maximum coverage, with no ties among
+maximizers. The two slack forests have optima of \(18\,494\,150\) and
+\(17\,411\,966\) bits and use the same lengths as the selected trees.
+The greedy \emph{pivot} forest has optimum \(25\,826\,801\) bits.
+There label 0 becomes one bit shorter and labels 14 and 20 each one
+bit longer. Using the selected lengths costs an extra \(2\,204\) bits.
+These three forests share the front, starting rows and local tests
+with the selected forest. They do not constitute independent samples
+of other design problems.
+
+\subsection{What was checked}
+The original front has \(6\,522\) pivots, \(3\,304\) lexicographic
+exits, 614 state references and \(5\,791\) local rejections.
+Its \(153\,645\) bits bring the original total to \(21\,233\,765\)
+bits. Joining the references gives \(767\,428\) state nodes, counting
+lexicographic exits but excluding direct rejections. The additional
+\(2\,043\,177\) rejections comprise \(523\,406\), \(1\,105\,595\) and
+\(414\,176\) witnesses of lengths 4, 6 and 8, respectively. The
+payload totals exclude state literals and Lean syntax. The 56 generated
+sources occupy \(6\,220\,081\) bytes with LF endings.
+
+The proof uses Lean~4.36.0 \cite{deMouraUllrich2021} and Mathlib
+\cite{Mathlib2020} at revision \texttt{fc4f59e577fe}.
+The 69-module public import closure has \(9\,063\) physical lines
+including blanks and comments. Of these, \(6\,744\) are generated.
+The primary library has 85 local modules and \(11\,229\) lines, including
+\(1\,312\) supporting lines and \(6\,744\) generated lines from the
+author's earlier submission, plus \(3\,173\) lines in new modules.
+The main proof needs none of the pricing or enumeration modules.
+
+We tested the modular project with no local proof objects, nine fresh
+Git checkouts of the pinned dependencies and an initially empty
+Mathlib cache. This procedure downloads \(1\,321\) dependency cache
+files. The local driver schedules two compiler processes and requests
+one Lean worker per process. A preliminary run of the 82 modules before
+the four-set comparison and the associated prefix lemmas took
+\(1\,419.2\) seconds, including two axiom audits. The archived logs
+distinguish compilation, dependency setup and the external data checks.
+The peak sum of working sets may count shared pages twice.
+For the final 85-module library the build and 54 axiom reports took
+\(1\,191.8\) seconds wall time and \(2\,211.2\) sampled CPU seconds.
+The peak sum was \(2.38\)\,GiB. Including setup and ten additional
+data checks, the run took \(1\,480.8\) seconds. We document a
+failed attempt in which the arithmetic library exhausted memory
+under a \(5\,200\)\,MiB job limit. The successful run used a
+\(7\,168\)\,MiB limit on committed memory. Across six builds on
+this host the baseline public proof exported to the same
+\(54\,409\,093\) bytes, independently of changes to the auxiliary
+results.
+
+The first-block results have a separate build over six of the core
+modules. It took \(446.4\) seconds for all 21 modules and the 19
+axiom reports with one worker. All six reader configurations accepted
+the \(29\,568\,330\)-byte export. To check the interpretation, a graph
+program built the partial links from the triples and recorded path
+endpoints. It agreed with every flag test on all \(43\,576\) admissible
+labelled rows at \(m=16\). The \(10\,244\,096\) allowed additions in
+that count weight the classes by orbit size.
+
+Adding the star product and the finite witnesses for
+Theorem~\ref{thm:spectrum} gives a 32-module build. Lean checked
+all 28 targets of its separate audit. Five reader configurations
+accepted the \(30\,895\,925\)-byte export. Con-leche reported an
+allocation failure under the \(3\,400\)\,MiB job limit. This gives
+no verdict from that reader.
+
+\subsection{Compiling and replaying complete proofs}
+A modular build repeatedly loads dependencies. To compare certificate
+choices we also concatenated the sources in dependency order and ran
+one Lean process per trial. Each trial included the front, the full
+set of cases and both public declarations. The trials in a block use
+identical imports and checker definitions. In block A we rotated three
+choices across three rounds. In block B all runs include the extra
+decoder and the two choices alternate in order between rounds.
+Independent builds and trials from the other block
+were running on the same machine. We do not pool the two blocks.
+
+\input{measurements}
+
+Table~\ref{tab:compare} shows that the selected trees with the
+original encoding compiled fastest in block A. The median fell from
+\(900.1\) seconds with greedy pivots to \(546.6\) with selected pivots.
+Recoding the latter with a seven-bit limit raised it to \(676.1\).
+The smaller action code in block B has a higher median wall time.
+In fact the first run in each pair finished faster in all four rounds,
+giving two wins to each encoding. The ranges overlap substantially.
+Fewer bits do not imply a proportional reduction in kernel work.
+
+We separately exported the dependencies of the two public theorems
+and replayed the expressions (Table~\ref{tab:readers}).
+The two Lean readers use the same kernel
+family in different configurations. Nanoda was given a strict axiom
+list. Lean4Lean and Con-ron offer additional implementations.
+Con-ron ran in verified mode. The original observation used its
+default parallelism, so its elapsed time is not directly comparable
+to the two single-worker observations.
+
+The sixth configuration, Con-leche, did not complete the full original
+proof. A first attempt was interrupted during high memory use. Two
+single-worker retries stopped at memory guards of 3 and 4\,GiB.
+These stops give no verdict on the proof. All six configurations
+accepted four smaller exports covering 38 auxiliary targets and
+distinguished a well-typed control from an ill-typed replacement.
+Each complete public replay in the table is a single successful
+observation. The timings are descriptive.
+
+\subsection{Trust boundary}\label{sec:trust}
+The block-level statement, the translation to the kernel's expressions
+and correct type checking are the central obligations. No test of the
+writer substitutes for any of them. The baseline export has \(12\,573\)
+declarations, including \(7\,641\) theorems. Its only axiom declarations
+are \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
+They express propositional extensionality, choice and soundness of the
+quotient constructor. These agree with the transitive axiom report of
+each public theorem. The checks use neither native decision procedures
+nor extra axioms that trust the result of generated machine code.
+The checker reduces arithmetic on natural numbers in the kernel.
+
+To check the target independently of the search implementations,
+we separately compiled a reference file that defines the two expected
+propositions. Its only local dependencies are the four modules for
+blocks, matchings, cycles and perfection. We compared the bodies of
+these definitions and their universe parameters to the exported
+theorem types and used Lake's comparison library to check all constants
+they reference, recursively. All three exports matched. A control with
+order 21 in place of 19 failed the comparison. The two recoded
+exports each contain \(12\,587\) declarations, in \(53\,372\,903\)
+and \(53\,279\,417\) bytes respectively. All have the same three
+axiom declarations.
+
+The C and Python programs and the timing harness lie outside the
+logical proof. They can change an experimental conclusion or fail
+to produce a proof. They cannot discharge a false branch in a
+correctly checked term. The separate price and coverage proofs use
+the witnesses computed by the original short-walk predicate. The
+fractional relaxation and the asymptotic estimates are ordinary
+mathematics. Independent readers reduce exposure to a single kernel
+implementation. They share the exported expressions
+and the trust placed in the specification. Export does not verify the
+correspondence between a mathematical sentence and the definition
+chosen by a formalizer.

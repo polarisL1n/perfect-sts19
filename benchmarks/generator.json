@@ -1,0 +1,367 @@
+{
+  "census": {
+    "all": 2027025,
+    "both": 198144,
+    "canonical": 498,
+    "checked_pairs": 33882624,
+    "cycles4": 724992,
+    "cycles6": 21568,
+    "disjoint": 673471,
+    "good": 43576,
+    "orbit_size_histogram": {
+      "16": 2,
+      "24": 3,
+      "32": 1,
+      "48": 79,
+      "96": 413
+    },
+    "simultaneous": 14616,
+    "triangle": 148720,
+    "twins": 20464,
+    "with_a": 365457,
+    "with_b": 365457
+  },
+  "code_sha256_lf": {
+    "alternatives.py": "82148d821454850ca1232f6c481fe1e9db603c2d225099ea0e987efffcf0b707",
+    "census.c": "4c94d8530c94376351026a01e4df84c7422cdb3b8e1c5b7b4037ceaeeeb0a0f3",
+    "frontier.py": "4640e6c00ce080338c493c413e88a4030f0f0ed7f9cd67a0a5a77133f800a10d",
+    "rebuild.py": "fcc68556c13b64020572929af41f37e8866419a5220348dd8e47c19eceb192f0",
+    "replay.py": "cf0d009ffa4d900c9cde1c0b58ad781cccc2f135e44106d3788131a0c6bd126e",
+    "search.c": "7e84dbbddc66b38165ca3265329cd86891e8cd685c864ced544d91546aa2529a"
+  },
+  "comparison": {
+    "converted_crlf": 56,
+    "git_commit": "a6197383764eb2246f2756d5c4d0f464b9fc71ec",
+    "identical_blobs": 56,
+    "source_files": 56
+  },
+  "compiler": {
+    "args": [
+      "cc"
+    ],
+    "flags": [
+      "-O3",
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-march=native"
+    ],
+    "name": "zig",
+    "version": "clang version 19.1.7 (https://github.com/ziglang/zig-bootstrap de1b01a8c1dddf75a560123ac1c2ab182b4830da)",
+    "wall_s": 5.375902
+  },
+  "ended_utc": "2026-12-31T03:05:06.196+00:00",
+  "front": {
+    "actions": {
+      "complete": 498,
+      "cycle": 5791,
+      "descend": 10323,
+      "earlier": 3304,
+      "pivot": 6522
+    },
+    "max_pool": 26,
+    "max_record_bits": 3159,
+    "parts": 117
+  },
+  "negative": {
+    "cycle": {
+      "bit_offset": 7,
+      "label": "up116",
+      "reason": "invalid second colour"
+    },
+    "earlier": {
+      "bit_offset": 609,
+      "label": "up001",
+      "reason": "no lexicographic improvement"
+    },
+    "pivot": {
+      "bit_offset": 0,
+      "label": "dead000",
+      "reason": "selected an occupied pair"
+    },
+    "reference": {
+      "bit_offset": 16,
+      "label": "up116",
+      "reason": "bad pool index"
+    },
+    "trailing": {
+      "bit_offset": 81974,
+      "label": "dead000",
+      "reason": "unconsumed data"
+    }
+  },
+  "replay": {
+    "candidate_histogram": {
+      "cases": {
+        "0": 6074,
+        "1": 105945,
+        "2": 130370,
+        "3": 135536,
+        "4": 125312,
+        "5": 105257,
+        "6": 79026,
+        "7": 46758,
+        "8": 18270,
+        "9": 4498,
+        "10": 556
+      },
+      "front": {
+        "0": 614,
+        "1": 2137,
+        "2": 831,
+        "3": 1455,
+        "4": 463,
+        "5": 596,
+        "6": 148,
+        "7": 147,
+        "8": 36,
+        "9": 62,
+        "10": 16,
+        "11": 10,
+        "12": 6,
+        "13": 1
+      }
+    },
+    "child_histogram": {
+      "cases": {
+        "0": 239765,
+        "1": 335321,
+        "2": 135698,
+        "3": 38915,
+        "4": 6320,
+        "5": 1179,
+        "6": 361,
+        "7": 43
+      },
+      "front": {
+        "0": 1835,
+        "1": 1881,
+        "2": 1282,
+        "3": 878,
+        "4": 288,
+        "5": 168,
+        "6": 121,
+        "7": 44,
+        "8": 10,
+        "9": 13,
+        "10": 1,
+        "11": 1
+      }
+    },
+    "maxima": {
+      "cases": 15,
+      "front_per_record": 7,
+      "known_pairs": 8
+    },
+    "stages": {
+      "cases": {
+        "all_blocked_nonempty": 233691,
+        "bits": 21080120,
+        "byte_aligned": 2635244,
+        "candidates": 2794490,
+        "cycle4": 519595,
+        "cycle6": 1104418,
+        "cycle8": 413373,
+        "descents": 757104,
+        "empty_domain": 6074,
+        "hex_chars": 5270223,
+        "pivots": 757602,
+        "records": 498,
+        "same_tree_fixed6_bits": 22828254
+      },
+      "front": {
+        "all_blocked_nonempty": 1221,
+        "bits": 153645,
+        "byte_aligned": 19256,
+        "candidates": 16114,
+        "cycle4": 3811,
+        "cycle6": 1177,
+        "cycle8": 803,
+        "descents": 10323,
+        "earlier": 3304,
+        "empty_domain": 614,
+        "hex_chars": 38459,
+        "pivots": 6522,
+        "records": 117,
+        "references": 614,
+        "same_tree_fixed6_bits": 199469
+      }
+    }
+  },
+  "selection": {
+    "chosen": {
+      "slack0": 48,
+      "slack1": 450
+    },
+    "max_record_bits": 86536,
+    "min_record_bits": 24450,
+    "ties": 0
+  },
+  "sha256_sorted_concatenation_lf": "37cbef24110abbdd81610091aa82c0368d03d3385c507a9517587ed505899251",
+  "source_bytes_lf": {
+    "cases": 5663415,
+    "catalogue": 41452,
+    "front": 515214
+  },
+  "started_utc": "2026-12-31T03:00:09.059+00:00",
+  "strategy": {
+    "greedy": {
+      "bits": 31086572,
+      "branching": 229817,
+      "cycle4": 787719,
+      "cycle6": 1572539,
+      "cycle8": 621921,
+      "descents": 1134093,
+      "max_depth": 16,
+      "one_step_trials": 0,
+      "pivots": 1134591,
+      "rollout_placements": 0,
+      "single": 627021,
+      "terminal": 277753
+    },
+    "selected": {
+      "bits": 21080120,
+      "branching": 182516,
+      "cycle4": 519595,
+      "cycle6": 1104418,
+      "cycle8": 413373,
+      "descents": 757104,
+      "max_depth": 15,
+      "pivots": 757602,
+      "single": 335321,
+      "terminal": 239765
+    },
+    "slack0": {
+      "bits": 22399431,
+      "branching": 178631,
+      "cycle4": 565702,
+      "cycle6": 1166660,
+      "cycle8": 446895,
+      "descents": 793350,
+      "max_depth": 15,
+      "one_step_trials": 2973042,
+      "pivots": 793848,
+      "rollout_placements": 23772060,
+      "single": 395638,
+      "terminal": 219579
+    },
+    "slack1": {
+      "bits": 21134789,
+      "branching": 184421,
+      "cycle4": 519614,
+      "cycle6": 1108386,
+      "cycle8": 413358,
+      "descents": 760089,
+      "max_depth": 14,
+      "one_step_trials": 13532700,
+      "pivots": 760587,
+      "rollout_placements": 50807158,
+      "single": 332546,
+      "terminal": 243620
+    }
+  },
+  "system": {
+    "arch": "AMD64",
+    "cpu": "AMD Ryzen 7 7800X3D 8-Core Processor",
+    "logical_cpu_count": 16,
+    "modes_run_in_parallel": false,
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.14",
+    "writer_threads": 1
+  },
+  "timing": {
+    "independent_census": {
+      "cpu_s": 0.78125,
+      "peak_working_set_bytes": 5595136,
+      "wall_s": 1.041246
+    },
+    "independent_replay_wall_s": {
+      "greedy": 13.725517,
+      "selected": 12.672959,
+      "slack0": 9.759305,
+      "slack1": 10.79215
+    },
+    "median_search_wall_s": {
+      "greedy": 2.413217,
+      "slack0": 22.559324,
+      "slack1": 55.70004
+    },
+    "order": [
+      [
+        "greedy",
+        "slack0",
+        "slack1"
+      ],
+      [
+        "slack0",
+        "slack1",
+        "greedy"
+      ],
+      [
+        "slack1",
+        "greedy",
+        "slack0"
+      ]
+    ],
+    "python_front_wall_s": 1.690566,
+    "python_process": {
+      "cpu_s": 37.078125,
+      "peak_working_set_bytes": 79335424
+    },
+    "search": {
+      "greedy": [
+        {
+          "cpu_s": 1.921875,
+          "peak_working_set_bytes": 5804032,
+          "wall_s": 2.413217
+        },
+        {
+          "cpu_s": 1.90625,
+          "peak_working_set_bytes": 5799936,
+          "wall_s": 3.028419
+        },
+        {
+          "cpu_s": 1.765625,
+          "peak_working_set_bytes": 5799936,
+          "wall_s": 2.299195
+        }
+      ],
+      "slack0": [
+        {
+          "cpu_s": 18.890625,
+          "peak_working_set_bytes": 5632000,
+          "wall_s": 22.559324
+        },
+        {
+          "cpu_s": 18.28125,
+          "peak_working_set_bytes": 5632000,
+          "wall_s": 21.803537
+        },
+        {
+          "cpu_s": 18.265625,
+          "peak_working_set_bytes": 5632000,
+          "wall_s": 23.999238
+        }
+      ],
+      "slack1": [
+        {
+          "cpu_s": 42.875,
+          "peak_working_set_bytes": 5632000,
+          "wall_s": 55.771734
+        },
+        {
+          "cpu_s": 41.796875,
+          "peak_working_set_bytes": 5632000,
+          "wall_s": 55.70004
+        },
+        {
+          "cpu_s": 42.25,
+          "peak_working_set_bytes": 5632000,
+          "wall_s": 52.284561
+        }
+      ]
+    },
+    "selection_and_emit_wall_s": 0.285918,
+    "whole_command_wall_s": 297.137177
+  }
+}

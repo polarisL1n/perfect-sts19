@@ -1,0 +1,30 @@
+{
+  "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "module": "Counted.Words",
+  "declarations": [
+    "Counted.run_eq",
+    "Counted.block_eq",
+    "Counted.Checked.reads",
+    "Counted.Checked.incidenceLedger",
+    "Counted.Checked.optimum",
+    "Counted.Small.capped",
+    "Counted.seven_format",
+    "Counted.eight_format",
+    "Counted.transport",
+    "Counted.words",
+    "Counted.achieved"
+  ],
+  "threads": 1,
+  "axioms_allowed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "hard_limit": [
+    "job_commit",
+    3670016000
+  ],
+  "con_jobs": 1,
+  "bytes": 35942372,
+  "sha256": "095a44a077a9d157d0770b7a3fa328df32d69a12f2dc8a8b4e614e3fc45aa927"
+}

@@ -1,0 +1,66 @@
+[
+  {
+    "test": "EventsGood",
+    "sha256": "09207ffb1a3c4b122bbdb23eb3e3a3831988bab004cf65dd51aec1bb67edc0d7",
+    "seconds": 6.537,
+    "exit": 0,
+    "expected_acceptance": true,
+    "diagnostic": null
+  },
+  {
+    "test": "EventsWrong",
+    "sha256": "5faf0aa085a827dea9292fde50058548328f99a080bf964ca42c84d4f3b07a57",
+    "seconds": 11.7,
+    "exit": 1,
+    "expected_acceptance": false,
+    "diagnostic": "EventsWrong.lean:7:57: error: Tactic `decide` proved that the proposition"
+  },
+  {
+    "test": "PacketGood",
+    "sha256": "f076dc83fbabb086aa9114b75a0322cac56a54989ffc4efd32d41d8af44afb13",
+    "seconds": 15.312,
+    "exit": 0,
+    "expected_acceptance": true,
+    "diagnostic": null
+  },
+  {
+    "test": "PacketWrong",
+    "sha256": "dfa9ccb55aca683d1352eae27d4c3c78dd7a295b3494abf7dae4736417201d91",
+    "seconds": 27.887,
+    "exit": 1,
+    "expected_acceptance": false,
+    "diagnostic": "PacketWrong.lean:7:1994: error: Tactic `decide` proved that the proposition"
+  },
+  {
+    "test": "HistogramGood",
+    "sha256": "077983aee24b998b348c9f34dfc166b091d91f290d93f26f9122d1fb9517c8d0",
+    "seconds": 7.092,
+    "exit": 0,
+    "expected_acceptance": true,
+    "diagnostic": null
+  },
+  {
+    "test": "HistogramWrong",
+    "sha256": "9e62974c7aa4c31d2f54083114800732859a199f3de3c9142e7f479cf665009e",
+    "seconds": 14.457,
+    "exit": 1,
+    "expected_acceptance": false,
+    "diagnostic": "HistogramWrong.lean:7:392: error: Tactic `decide` proved that the proposition"
+  },
+  {
+    "test": "ReversedGood",
+    "sha256": "a86ebde0f3a354838c0c26fb7f277a0815357681e6a5616d3b072dd296c0b3fe",
+    "seconds": 21.913,
+    "exit": 0,
+    "expected_acceptance": true,
+    "diagnostic": null
+  },
+  {
+    "test": "ReversedWrong",
+    "sha256": "aee4fab9370d6d3c3ecf293aa0743d273e8f290e870b5cf6139f15560e8d54ce",
+    "seconds": 4.276,
+    "exit": 1,
+    "expected_acceptance": false,
+    "diagnostic": "ReversedWrong.lean:7:142: error: Tactic `decide` proved that the proposition"
+  }
+]

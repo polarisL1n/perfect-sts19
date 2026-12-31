@@ -1,0 +1,52 @@
+def Seed.Triple.Free.{u} : {X : Type u} → Seed.Triple X → Set X → Prop :=
+fun {X} S T => ∀ x ∈ T, ∀ (i : Seed.Colour), S.mate i x ∉ T
+def Seed.Triple.Added.{u} : {X : Type u} → Set X → Seed.Point X → Seed.Point X → Seed.Point X → Prop :=
+fun {X} T x x_1 x_2 =>
+  match x, x_1, x_2 with
+  | Sum.inr x, Sum.inr y, Sum.inr z => x ≠ y ∧ x ≠ z ∧ y ≠ z ∧ T = {x, y, z}
+  | x, x_3, x_4 => False
+def Seed.Triple.After.{u} : {X : Type u} → Seed.Triple X → Set X → Seed.Point X → Set (Seed.Point X) → Prop :=
+fun {X} S T p U => ∀ v ∈ U, ∃ w ∈ U, S.link p v w ∨ Seed.Triple.Added T p v w
+def Seed.Triple.Extend.{u} : {X : Type u} → Seed.Triple X → Set X → Prop :=
+fun {X} S T =>
+  ∀ (p q : Seed.Point X),
+    p ≠ q → ∀ (U : Set (Seed.Point X)), U.Nonempty → S.After T p U → S.After T q U → Nat.card X ≤ U.ncard
+def Seed.Triple.proposal.{u} : {X : Type u} → Seed.Triple X → X → Seed.Colour → Seed.Colour → Seed.Colour → Set X :=
+fun {X} S x i j k => {x, S.mate i (S.mate j x), S.mate i (S.mate k x)}
+def Seed.Triple.Flag.{u} : {X : Type u} → Seed.Triple X → Set X → X → Seed.Colour → Prop :=
+fun {X} S T x i => ∃ j k, i ≠ j ∧ i ≠ k ∧ j ≠ k ∧ T = S.proposal x i j k
+def Seed.Triple.Pent.{u} : {X : Type u} → Seed.Triple X → X → Seed.Colour → Seed.Colour → Seed.Colour → Prop :=
+fun {X} S x i j k => S.mate j (S.mate i (S.mate j x)) = S.mate i (S.mate k x)
+def Seed.Triple.Pentagons.{u} : {X : Type u} → Seed.Triple X → Set (Seed.Triple.Key X) :=
+fun {X} S => {(x, i, j, k) | i ≠ j ∧ i ≠ k ∧ j ≠ k ∧ S.Pent x i j k}
+def Seed.Triple.Hex.{u} : {X : Type u} → Seed.Triple X → X → Seed.Colour → Seed.Colour → Seed.Colour → Prop :=
+fun {X} S x i j k => S.mate j (S.mate i (S.mate k x)) = S.mate k (S.mate i (S.mate j x))
+def Seed.Triple.Hexagons.{u} : {X : Type u} → Seed.Triple X → Set (Seed.Triple.Key X) :=
+fun {X} S => {(x, i, j, k) | i ≠ j ∧ i ≠ k ∧ j ≠ k ∧ S.Hex x i j k}
+def Seed.Triple.allowed.{u} : {X : Type u} → Seed.Triple X → Set (Set X) :=
+fun {X} S => {T | T.ncard = 3 ∧ S.Free T ∧ S.Extend T}
+def Seed.Triple.Apart.{u} : {X : Type u} → Seed.Triple X → X → X → Prop :=
+fun {X} S x y => x ≠ y ∧ ∀ (i : Seed.Colour), S.mate i x ≠ y
+def Seed.Triple.shared.{u} : {X : Type u} → Seed.Triple X → X → X → Set X :=
+fun {X} S x y => S.neighbours x ∩ S.neighbours y
+def Seed.Triple.domain.{u} : {X : Type u} → Seed.Triple X → X → X → Set X :=
+fun {X} S x y => {z | z ∈ S.available x y ∧ S.Extend {x, y, z}}
+'Seed.Triple.after_exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seed.Triple.mixed_flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seed.Triple.Flag.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seed.Triple.extend_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seed.Triple.Flag.unique_colour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seed.Triple.identify_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seed.Triple.one_or_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seed.Triple.pentagon_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seed.Triple.hexagon_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seed.Triple.failure_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seed.Triple.independent_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seed.Triple.extension_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seed.Triple.extension_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seed.Triple.extension_count_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seed.Triple.domain_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seed.Triple.domain_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seed.Triple.domain_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seed.Triple.domain_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seed.Triple.exists_third' depends on axioms: [propext, Classical.choice, Quot.sound]

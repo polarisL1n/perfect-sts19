@@ -1,0 +1,46 @@
+{
+  "format": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "version": "4.36.0"
+    }
+  },
+  "sha256": "1fb588495f149384548bc64662d847db16065fcd47b2bdaf815bd1bd7461957a",
+  "bytes": 54409093,
+  "counts": {
+    "names": 65540,
+    "expressions": 831776,
+    "levels": 323,
+    "inductive_blocks": 360,
+    "types": 360,
+    "recs": 362,
+    "def": 3784,
+    "ctors": 417,
+    "quot": 4,
+    "thm": 7641,
+    "axiom": 3,
+    "opaque": 2
+  },
+  "declarations": 12573,
+  "targets": {
+    "no_perfect_steiner_triple_system_of_card_19": "thm",
+    "no_perfect_steiner_triple_system_19": "thm"
+  },
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "opaque": [
+    "Lean.opaqueId",
+    "String.Internal.append"
+  ],
+  "non_safe": []
+}

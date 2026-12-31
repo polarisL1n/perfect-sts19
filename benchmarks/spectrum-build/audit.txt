@@ -1,0 +1,119 @@
+def Seed.Triple.Star.splice.{u, v} : {X : Type u} →
+  {Y : Type v} → Seed.Triple X → Seed.Triple Y → (p : X) → (q : Y) → Seed.Triple (Seed.Triple.Star.Join p q) :=
+fun {X} {Y} S T p q => { mate := Seed.Triple.Star.step S T p q, inv := ⋯, ne := ⋯, disjoint := ⋯ }
+def Seed.Triple.Star.project.{u, v} : {X : Type u} → {Y : Type v} → (p : X) → (q : Y) → Seed.Triple.Star.Join p q → X :=
+fun {X} {Y} p q x =>
+  match x with
+  | Sum.inl x => ↑x
+  | Sum.inr val => p
+def Seed.Triple.fromEnd.{u_1} : {X : Type u_1} → Seed.Triple X → X → X → X → Prop :=
+fun {X} S x y z => ∃ i j k, i ≠ j ∧ i ≠ k ∧ j ≠ k ∧ y = S.mate i (S.mate j x) ∧ z = S.mate i (S.mate k x)
+def Seed.Triple.fromThird.{u_1} : {X : Type u_1} → Seed.Triple X → X → X → X → Prop :=
+fun {X} S x y z => ∃ i j k, i ≠ j ∧ i ≠ k ∧ j ≠ k ∧ z = S.mate j (S.mate i x) ∧ z = S.mate k (S.mate i y)
+def Seed.Triple.rejected.{u_1} : {X : Type u_1} → Seed.Triple X → X → X → X → Prop :=
+fun {X} S x y z => S.fromEnd x y z ∨ S.fromEnd y x z ∨ S.fromThird x y z
+def Seed.Triple.exhibits.{u_1} : {X : Type u_1} → Seed.Triple X → X → ℕ → ℕ → Prop :=
+fun {X} S p s d => ∃ x y, S.Apart x y ∧ p ∈ S.domain x y ∧ (S.shared x y).ncard = s ∧ (S.domain x y)ᶜ.ncard = d
+def Seed.Triple.rangeSD : ℕ → ℕ → Prop :=
+fun s d => s = 0 ∧ 8 ≤ d ∧ d ≤ 11 ∨ s = 1 ∧ 7 ≤ d ∧ d ≤ 11 ∨ s = 2 ∧ 8 ≤ d ∧ d ≤ 10
+def Seed.Triple.realizes : ℕ → ℕ → ℕ → Prop :=
+fun m s d => ∃ X S p, Nat.card X = m ∧ S.NoShort ∧ S.exhibits p s d
+def Seed.Triple.joint : ℕ → Prop :=
+fun m => ∃ X S p, Nat.card X = m ∧ S.NoShort ∧ ∀ (s d : ℕ), Seed.Triple.rangeSD s d → S.exhibits p s d
+def Seed.Triple.full : ℕ → Prop :=
+fun m => ∃ X S, Nat.card X = m ∧ S.NoShort ∧ ∀ (s d : ℕ), Seed.Triple.rangeSD s d → ∃ p, S.exhibits p s d
+def Seed.Triple.possible : ℕ → ℕ → ℕ → Prop :=
+fun m s k => ∃ X S x y, Nat.card X = m ∧ S.NoShort ∧ S.Apart x y ∧ (S.shared x y).ncard = s ∧ (S.domain x y).ncard = k
+def Seed.Triple.Demo.test : {m : ℕ} → Seed.Triple (Fin m) → Fin m → Fin m → Fin m → ℕ → ℕ → Prop :=
+fun {m} S x y p s d =>
+  S.Apart x y ∧
+    Seed.Triple.Demo.freeAt S x y p ∧
+      (Finset.filter (Seed.Triple.Demo.meet S x y) Finset.univ).card = s ∧
+        {z | ¬Seed.Triple.Demo.freeAt S x y z}.card = d
+def Seed.Triple.Demo.seedOK : {m : ℕ} → [NeZero m] → Seed.Triple (Fin m) → Prop :=
+fun {m} [NeZero m] S =>
+  (∀ (i j : Seed.Colour), i ≠ j → ∀ (x : Fin m), ∃ t, Seed.Triple.Demo.travel S i j ↑t = x) ∧
+    S.TriangleFree ∧ ∀ (x y : Fin m), x ≠ y → ∃ i, ∀ (j : Seed.Colour), S.mate i x ≠ S.mate j y
+theorem Seed.Triple.spectrum : ∀ (m s k : ℕ),
+  12 ≤ m →
+    Even m →
+      (Seed.Triple.possible m s k ↔
+        s = 0 ∧ m - 11 ≤ k ∧ k ≤ m - 8 ∨ s = 1 ∧ m - 11 ≤ k ∧ k ≤ m - 7 ∨ s = 2 ∧ m - 10 ≤ k ∧ k ≤ m - 8) :=
+fun m s k hm he =>
+  {
+    mp := fun a =>
+      Exists.casesOn a fun X h =>
+        Exists.casesOn h fun S h =>
+          Exists.casesOn h fun x h =>
+            Exists.casesOn h fun y h =>
+              And.casesOn h fun left right =>
+                Eq.ndrec (motive := fun m =>
+                  12 ≤ m →
+                    Even m →
+                      s = 0 ∧ m - 11 ≤ k ∧ k ≤ m - 8 ∨ s = 1 ∧ m - 11 ≤ k ∧ k ≤ m - 7 ∨ s = 2 ∧ m - 10 ≤ k ∧ k ≤ m - 8)
+                  (fun hm he =>
+                    And.casesOn right fun a right =>
+                      And.casesOn right fun xy right =>
+                        And.casesOn right fun left right =>
+                          left ▸
+                            right ▸
+                              Seed.Triple.domain_cases
+                                (Decidable.byContradiction fun a => Seed.Triple.spectrum._proof_1_1 X hm a) a xy)
+                  left hm he,
+    mpr := fun r =>
+      have sd := id (Decidable.byContradiction fun a => Seed.Triple.spectrum._proof_1_2 m s k hm r a);
+      Exists.casesOn (Seed.Triple.attainable m hm he sd) fun X h =>
+        Exists.casesOn h fun S h =>
+          Exists.casesOn h fun p h =>
+            And.casesOn h fun n right =>
+              And.casesOn right fun a right =>
+                Exists.casesOn right fun x h =>
+                  Exists.casesOn h fun y h =>
+                    And.casesOn h fun xy right =>
+                      And.casesOn right fun left right =>
+                        And.casesOn right fun u t =>
+                          have this :=
+                            Nat.finite_of_card_ne_zero
+                              (have this := fun a => Seed.Triple.spectrum._proof_1_3 m s k hm X S n x y a;
+                              this);
+                          have v :=
+                            Set.ncard_add_ncard_compl (S.domain x y) (Set.toFinite (S.domain x y))
+                              (Set.toFinite (S.domain x y)ᶜ);
+                          Exists.intro X
+                            (Exists.intro S
+                              (Exists.intro x
+                                (Exists.intro y
+                                  ⟨n,
+                                    ⟨a,
+                                      ⟨xy,
+                                        ⟨u,
+                                          Decidable.byContradiction fun a =>
+                                            Seed.Triple.spectrum._proof_1_4 m s k hm r X S n x y t v a⟩⟩⟩⟩))) }
+'MatchingPair.puncture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seed.Triple.Star.step_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seed.Triple.Star.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seed.Triple.Star.hamilton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seed.Triple.Star.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seed.Triple.Star.twins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seed.Triple.Star.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seed.Triple.domain_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seed.Triple.Star.domain_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seed.Triple.Star.shared_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seed.Triple.Star.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seed.Triple.Star.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seed.Triple.Star.grow_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seed.Triple.Demo.seed_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seed.Triple.Demo.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seed.Triple.Demo.all_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seed.Triple.Demo.all_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seed.Triple.Demo.all_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seed.Triple.Demo.all_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seed.Triple.Demo.all_20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seed.Triple.Demo.all_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seed.Triple.Demo.all_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seed.Triple.Demo.all_26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seed.Triple.joint_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seed.Triple.full_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seed.Triple.attainable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seed.Triple.defect_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seed.Triple.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]

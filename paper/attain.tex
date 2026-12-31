@@ -1,0 +1,115 @@
+\subsection{Exact ranges and simultaneous attainment}\label{sec:attain}
+
+Write \(D_H(x,y)\) for the set of allowed third points of an uncovered
+pair. Let \(d=m-|D_H(x,y)|\), so that \(d\) counts all excluded
+points, including \(x,y\) themselves. We call \((s,d)\) the type of
+the pair. The three intervals in Theorem~\ref{thm:branch} give twelve
+types in all.
+
+\begin{theorem}\label{thm:spectrum}
+For every even \(m\ge12\), every one of the twelve types is realized
+in an admissible seed. For even \(m\ge18\), a single seed suffices
+for all twelve. For even \(m\ge20\), one can also require that the
+twelve chosen pairs have a common allowed third point.
+\end{theorem}
+
+The construction uses the star product of two cubic graphs
+\cite[Sec.~4.1]{BrinkmannEtAl2021}. What matters here is its effect
+on the test for a new block.
+
+\begin{lemma}\label{lem:star}
+Let \(H,K\) be admissible exterior graphs with the same three colour
+names. Delete \(p\in D_H(x,y)\) and any \(q\in V(K)\). Join the
+former neighbours of \(p\) to those of \(q\), matching colours.
+The new graph \(G\) is admissible. If \(\pi\) fixes \(V(H)-\{p\}\)
+and sends \(V(K)-\{q\}\) to \(p\), then
+\[
+ D_G(x,y)=\pi^{-1}(D_H(x,y)).
+\]
+In particular the type of \(x,y\) is unchanged.
+\end{lemma}
+\begin{proof}
+Each two-colour Hamilton cycle becomes a spanning path after deletion.
+The two new edges of these colours join the paths into one cycle.
+No triangle crosses a cut consisting of disjoint edges. Two vertices
+in one factor with equal neighbourhoods would already have been twins,
+as one sees by contracting the other factor. Vertices on opposite
+sides have unequal neighbourhoods since each retains at least two
+neighbours on its own side. Apply Theorem~\ref{thm:local}.
+
+Neither \(x\) nor \(y\) was adjacent to \(p\), so their neighbourhoods
+are unchanged. Independence of \(\{x,y,z\}\) with three distinct
+vertices is thus equivalent to the same condition on \(x,y,\pi z\).
+For an independent triple the three possible anchors in
+Lemma~\ref{lem:flag} give exactly the following tests, each for some
+ordering \(i,j,k\) of the colours.
+\[
+ \begin{array}{lll}
+ y=ijx,& z=ikx &\text{(anchor \(x\))},\\
+ x=ijy,& z=iky &\text{(anchor \(y\))},\\
+ z=jix,& z=kiy &\text{(anchor \(z\))}.
+ \end{array}
+\]
+The last test reads the two walks backwards. Every two-step walk
+from \(x\) or \(y\) projects to the old walk of the same colours.
+Thus every equality projects, and each lifts if its old target
+differs from \(p\), which is the only vertex with a nonsingleton
+fibre. A flag above \(p\) would project to a flag on the allowed
+triple \(x,y,p\). This proves the identity. The domain and the
+vertex set both grow by \(|V(K)|-2\), while \(s\) is unchanged.
+\end{proof}
+
+\begin{table}[tb]
+\centering
+\caption{Finite certificates for Theorem~\ref{thm:spectrum}. At the
+least unpaired vertex read its partner from the next symbol, using
+\texttt{a} through \texttt{p} for \(10,\ldots,25\). A dash imposes
+no common third point. The first row supplies the second factor.}
+\label{tab:spectrum}
+\small
+\begin{tabular}{@{}rll@{}}
+\toprule
+\(m\)&Third matchings&Common point\\
+\midrule
+10&\texttt{56789}&--\\
+12&\texttt{3579ab}, \texttt{357a9b}, \texttt{3689ba}&--\\
+14&\texttt{357b9cd}, \texttt{385badc}&--\\
+16&\texttt{3579bedf}, \texttt{357dbfce}&--\\
+18&\texttt{357fdhcge}&--\\
+20&\texttt{357bicfdhj}&10\\
+22&\texttt{3579dfilkhj}&8\\
+24&\texttt{4jnlefaicgmk}&17\\
+26&\texttt{lmk6gdjicpeno}&24\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:spectrum}]
+Take the first two matchings \(A,B\) of Section~\ref{sec:chords}
+and use Table~\ref{tab:spectrum}. Here is the finite check.
+For each row follow the alternating walks for each pair of colours
+from zero, checking that all vertices occur before return. Check that
+each neighbourhood has three pairwise nonadjacent members and that
+the neighbourhoods are distinct. For each nonedge \(xy\) compute
+\(s\) and start with the vertices outside
+\(\{x,y\}\cup N(x)\cup N(y)\). Strike out the vertices satisfying
+any of the three tests above. In the last four rows keep only pairs
+for which the specified point survives. Recording \(s\) and \(m\)
+minus the number of survivors gives all twelve types at each size
+from 12 through 26, taking the union over the displayed matchings
+at that size.
+
+The last four rows represent every even residue modulo eight. Insert
+the punctured ten-vertex graph of the first row at the common allowed
+point. Lemma~\ref{lem:star} preserves all twelve types at once,
+and any inserted vertex is a new common allowed point. Iteration
+proves the theorem.
+\end{proof}
+
+The Lean module \lean{Sharp.Result} proves \lean{Seed.Triple.spectrum},
+\lean{full_even} and \lean{joint_even}. Its finite certificates check
+thirteen graphs and 96 specific pairs. An additional enumeration in
+Python gives \(7,10,11,11\) as the largest numbers of types on one
+admissible seed at \(m=10,12,14,16\), respectively. These four maxima
+are computational observations. The construction concerns local
+extensions only.

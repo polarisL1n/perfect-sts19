@@ -1,0 +1,190 @@
+\section{Checking the finite refutation}\label{sec:verification}
+
+This section gives the proof of Theorem~\ref{thm:main}. The only
+ingredients from Sections~\ref{sec:specification}--\ref{sec:enumeration}
+that it uses are the block-to-table reduction and frame construction of
+Section~\ref{sec:specification}. In particular, a wrong enumeration of
+the admissible rows would not prove the theorem. The front of the
+refutation must itself cover every compatible completion.
+
+Figure~\ref{fig:flow} shows where the two independent arguments meet.
+
+\begin{figure}[!hb]
+\centering
+\input{figures/proof}
+\caption{Logical flow of the exclusion. The left branch translates
+a hypothetical block system. On the right, the front uses the case
+proofs, its own checked streams and the equality of the root board
+with the canonical initial state.}
+\label{fig:flow}
+\end{figure}
+
+\subsection{The search state}
+Use point labels \(1,\ldots,19\) and the outside labels \(1,\ldots,16\).
+The 17 initially known blocks are the centre block and the two
+alternating matchings. The front search assigns the eight edges of the
+third matching. A completed seed leaves \(57-25=32\) triples entirely
+outside. At either stage choose an uncovered pivot pair \(i,j\).
+Its third point \(k\) must have both \(ik\) and \(jk\) uncovered.
+Placing \(ijk\) covers three unordered pairs and writes the third point
+at all six ordered pairs.
+
+The interpreter in the author's earlier proof \cite{Goldbach2026} represents a state by
+two natural numbers \(T,M\). At position \(s=20i+j\), bit \(s\) of
+\(M\) records occupancy, and bits \(5s,\ldots,5s+4\) of \(T\) store the
+third point, with zero for unknown. Columns are less than 20, so the
+index is injective, and five bits suffice for all entries. Diagonal
+pairs are occupied initially. The set of candidates is a 16-bit mask on positions 1 to 16,
+formed by complementing the union of the two occupancy rows within that
+range. The zero position is never a candidate.
+
+For a proposed triple \(xab\), choose a fourth label \(d\) distinct from
+the three. Start at \(a\) in the known table and take steps of alternating
+colours
+\[
+ d,\ x,\ d,\ x,\ d,\ x,\ d .
+\]
+If the position after step \(3,5\) or \(7\) equals \(b\), the proposed
+\(x\)-edge \(ab\) closes a forbidden short walk. The record chooses
+which of the three labels plays \(x\) and supplies \(d\). The interpreter
+computes the walk. An unknown step yields zero, which is absorbing in
+these lookups.
+
+To see the obstruction in a true system, consider the graph for the pair
+\(x,d\). The endpoint \(a\) cannot be the deleted third point \(x*d\),
+since \(x*a=b\ne d\), and likewise for \(b\). Starting at \(a\)
+along the \(d\)-edge, the first arrival at \(b\) in a single 16-cycle
+must be after fifteen steps. The frame construction proves the
+three inequalities at steps 3, 5 and 7 stored in \lean{Table.long}.
+
+\begin{example}[The first rejection of \lean{dead003}]\label{ex:trace}
+The low byte of the record is \texttt{02} in hexadecimal, selecting
+\(i=3,j=1\). The first available candidate is \(k=5\).
+The next seven bits, in reading order, are \texttt{1001001}.
+The initial one signals rejection. The other six bits give \(36\),
+which selects \(x=1\), \(d=18\). The table already contains the path
+\[
+ 3\xrightarrow{18}2\xrightarrow{1}17\xrightarrow{18}19
+ \xrightarrow{1}4\xrightarrow{18}5.
+\]
+For instance the middle step uses the distinguished block
+\(\{17,18,19\}\). Adding \(\{1,3,5\}\) closes a 6-cycle at \(1,18\).
+The reader can recover this example with
+\texttt{python scripts/trace.py --case 3}.
+\end{example}
+
+\subsection{The survivor argument}\label{sec:survivor}
+Write \(G\) for the putative complete table. Its function on natural
+numbers preserves the range \(0,\ldots,19\) and satisfies \(G(i,0)=0\).
+Symmetry and the off-diagonal pair laws hold on positive labels 1 to 19.
+The formal invariants require only the following facts about the two
+integers.
+\begin{enumerate}
+\item \lean{Fits} says that for \(0\le i,j\le19\) the read at \(i,j\)
+is zero or agrees with \(G(i,j)\). In particular reading the zero
+column always gives zero.
+\item \lean{Closed} says that whenever a pair of positive labels \(i,j\)
+is clear, \(i\ne j\) and both \((i,G(i,j))\) and \((j,G(i,j))\)
+are clear.
+\item \lean{Full} says that in an exterior row each clear column
+among \(1,\ldots,19\) is exterior. In the front stage \lean{BoundC}
+imposes this requirement on row 19 instead.
+\end{enumerate}
+
+The suffix interpreter returns the unused part of the stream. Zero
+means failure and the required final result is 1. Exhausting recursion
+fuel returns zero. At a pivot the scan loop has the following mathematical
+description, with \(s\) the candidate mask and \(c\) the input stream.
+\begin{quote}\small
+If no scan fuel remains, fail. If \(s\) is empty, return \(c\).
+Select \(k\) by the lookup in \lean{top}. For a descent, call the
+child with the extended state. For a rejection, check the indicated
+short walk and return the remaining stream on success. If the result
+\(r\) of the action is zero, fail. Otherwise toggle bit \(k\) of \(s\)
+and scan again on \(r\) with one less unit of scan fuel.
+\end{quote}
+
+\begin{lemma}[Decoder-independent soundness]\label{lem:decoder}
+Suppose that the suffix invariants hold for \(G\). For any six total
+functions giving the pivot word, the stream after that word, the
+descent flag, the stream after descent, the obstruction label and the
+stream after rejection, the interpreter returns zero for every stream
+and every recursion bound. Pivot coordinates are masked to four bits
+and incremented, and the candidate set and obstruction test are fixed.
+\end{lemma}
+\begin{proof}
+Induct on the recursion bound. The base case fails. At a positive bound,
+an occupied pivot fails immediately. For a clear pivot the true third
+point \(k_*=G(i,j)\) belongs to the candidate mask by \lean{Closed}
+and \lean{Full}. Induct on the remaining scan fuel under the invariant
+that bit \(k_*\) is present. Zero fuel fails, and the mask cannot be
+empty at positive fuel. If the selected index differs from \(k_*\),
+either the action fails or toggling its bit preserves the invariant.
+If the selected index is \(k_*\), the short-walk test cannot succeed
+by \lean{Fits} and \lean{Table.long}. A descent writes the true
+entry over zero or the same entry by bitwise union. It marks all six
+ordered pairs. Any one of them determines the same true triple, so
+\lean{Closed} is preserved. The exterior bound persists because no
+occupied pair is cleared. The child fails by the outer induction,
+whatever the stream supplied
+to it. Both cases give zero.
+\end{proof}
+
+Observe that the induction did not need to prove that the bit-index
+heuristic always selects the least candidate, or even that a malformed
+stream makes progress. The fuel bounds enforce termination. These facts
+distinguish soundness from the ability to encode a given tree successfully.
+The original \lean{verify_zero} gives the argument for its fixed format.
+We abstracted the decoder as \lean{Sts19.Decoder}, proved the general
+\lean{run_zero}, and recovered the old interpreter by definitional equality
+in \lean{legacy_eq}. The two recodings in Section~\ref{sec:coding}
+are further instances. Their acceptance also requires the mask to contain
+the precomputed exterior border, which implies \lean{Full}.
+
+\subsection{Fragments and the root}
+The earlier stage has two additional exits. One reorders the centres
+and exhibits a strictly smaller word as in Section~\ref{sec:frame}.
+A missing entry cannot certify an agreement in the compared prefix.
+The other exit points into a proved list of dead states. The interpreter
+tests equality of \emph{both} integers \(T,M\) with the referenced state.
+A wrong index cannot act as a premise. Otherwise the front pivots on
+\(19,i\) and uses the same candidate scan. The \lean{Closed} condition
+keeps \((19,G(19,i))\) clear and \lean{BoundC} places \(G(19,i)\) in
+the exterior candidate range. The original lemma
+\lean{prune_zero} proves failure under the front invariants and minimality
+of \(G\). The fuel bounds used by the stored records are 10 for a front
+fragment, 34 for a case and 16 for a scan. No bound is assumed adequate
+for all possible searches.
+
+The certificate contains 498 case records and 117 front records.
+Each case proves \lean{Dead}, excluding all compatible tables under
+\lean{Fits} and \lean{Closed}. Each front record proves
+\lean{PartialDead}, which also assumes minimality and the exterior
+bound for row 19. The former implies the latter. The catalogue assembles
+these proofs bottom up. The 614 references include 498 cases and 116
+nonroot front fragments. Numerical computations in the supplied
+records use \lean{decide +kernel}. At the root the catalogue verifies
+\(\lean{initRows 16}=\lean{node116}\). This last equality connects
+the concrete certificate to the abstract frame.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Proposition~\ref{prop:bridge} gives a space and its totality proof
+from any perfect block system of order 19. The frame theorem gives a
+canonical table. Its initial state satisfies the invariants, so the
+proved root contradiction excludes it. The entire internal bridge is
+the following Lean declaration.
+\begin{quote}\small\ttfamily
+theorem noPerfectSTS19 (D : Space) (ht : Whole D) : False := by\\
+\hspace*{1em}obtain $\langle$G, hG$\rangle$ := Frame.exists\_canon D ht\\
+\hspace*{1em}exact noCanon G hG
+\end{quote}
+The public type in \lean{PerfectSTS19.Main} is
+\begin{quote}\small\ttfamily
+theorem no\_perfect\_steiner\_triple\_system\_of\_card\_19\\
+\hspace*{1em}(V : Type u) (h : Nat.card V = 19) :\\
+\hspace*{2em}$\neg\,\exists$ S : SteinerTripleSystem V, S.Perfect
+\end{quote}
+The specialization to \lean{Fin 19} discharges the cardinality by
+simplification. An equivalent corollary exhibits some disconnected
+pair graph for every system on such a type.
+\end{proof}
