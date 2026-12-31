@@ -1,12 +1,14 @@
 # Perfect Steiner triple systems of order 19
 
-[Read the paper](paper/perfect-sts19.pdf) · [Main theorem](PerfectSTS19/Main.lean) · [Definitions](PerfectSTS19/Perfect.lean) · [Reproduction guide](REPRODUCE.md)
+[Hexagon preprint](https://hexagonmath.org/2612.13171v1) · [PDF](https://hexagonmath.org/pdf/2612.13171v1) · [BibTeX](https://hexagonmath.org/api/bibtex/2612.13171v1) · [Main theorem](PerfectSTS19/Main.lean) · [Definitions](PerfectSTS19/Perfect.lean) · [Reproduction guide](REPRODUCE.md)
 
-**Weilin Qi** · [ORCID 0009-0009-6580-5938](https://orcid.org/0009-0009-6580-5938) · Hexagon submission `hexagon:2612.13171`
+**Weilin Qi** · [ORCID 0009-0009-6580-5938](https://orcid.org/0009-0009-6580-5938) · [hexagon:2612.13171v1](https://hexagonmath.org/2612.13171v1) · 31 December 2026
 
 For any two points of a Steiner triple system, remove the block through them. Each of the two points determines a matching on the points left over. A system is *perfect* when the union of those matchings is a single Hamiltonian cycle for every pair. No such system exists on 19 points.
 
 [Kaski reported the computational exclusion in 2005](https://mathe2.uni-bayreuth.de/ALCOMA05/kaski_alcoma.pdf). This companion to *Local configurations and a Lean proof of nonexistence for perfect Steiner triple systems of order 19* gives a Lean 4 proof starting with ordinary blocks. It also studies which third points are locally possible and how to encode rejection witnesses in a finite search.
+
+Use [v1.0.0](https://github.com/polarisL1n/perfect-sts19/tree/v1.0.0) for the modular proof snapshot corresponding to the preprint. The [local paper build](paper/perfect-sts19.pdf) and [TeX sources](paper/) are included. The [Hexagon source browser](https://hexagonmath.org/src/2612.13171v1/files) also provides three self-contained refutations. Its `anc/guide.py` assembles each one from two text files. The checkout here is already organized as Lean modules.
 
 ## Check the proof
 

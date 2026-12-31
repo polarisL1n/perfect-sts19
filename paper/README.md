@@ -2,7 +2,7 @@
 
 **Local configurations and a Lean proof of nonexistence for perfect Steiner triple systems of order 19**
 
-Preprint by Weilin Qi, [ORCID 0009-0009-6580-5938](https://orcid.org/0009-0009-6580-5938). No affiliation or email was supplied. The Goldbach source cited as Qi (2026) was submitted by the same author as `polarisL1n`. The closing section documents the two stages, the use of AI in each and the outstanding human review. This 39-page manuscript was submitted to Hexagon as `hexagon:2612.13171` on 31 December 2026 under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The preprint has not undergone external peer review.
+Preprint by Weilin Qi, [ORCID 0009-0009-6580-5938](https://orcid.org/0009-0009-6580-5938). No affiliation or email was supplied. The Goldbach source cited as Qi (2026) was submitted by the same author as `polarisL1n`. The closing section documents the two stages, the use of AI in each and the outstanding human review. Hexagon published the 39-page preprint as [hexagon:2612.13171v1](https://hexagonmath.org/2612.13171v1) on 31 December 2026 under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The preprint has not undergone external peer review. [Versioned PDF](https://hexagonmath.org/pdf/2612.13171v1) · [BibTeX](https://hexagonmath.org/api/bibtex/2612.13171v1)
 
 ## Build
 
